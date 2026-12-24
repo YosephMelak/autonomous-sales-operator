@@ -1,4 +1,4 @@
-"""Regression tests for the Step 1 defects. All but three "ordinary sentence" checks fail on commit 1c9ef10.
+"""Regression tests for the Step 1 defects. On commit 1c9ef10, 38 of these 42 checks fail; the other 4 guard behaviour that already worked.
 
 They use only engine functions that exist in both versions, so the same file can be run
 against the old code to produce a real "before" result.

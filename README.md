@@ -33,16 +33,20 @@ Operator Desk is a persistent, multi-agent sales operator built from the interim
    .venv/Scripts/python.exe -m pytest -v
    ```
 
-5. **Start the Sim Hours Operator Endpoint server (for `Check health` / `Check contract`).** Set `SIMHOURS_OPERATOR_SECRET` in the environment first. `/mcp` and `/kill-switch` answer only to `Authorization: Bearer <secret>`, and stay closed if no secret is set. Run one server per data directory.
+5. **Connect to Sim Hours (Operator contract v1).** Relay needs no public address. Register an endpoint with contract `operator@1.0.0` and transport Relay, put the key in `.env` as `SIMHOURS_RELAY_KEY=...`, then keep this running:
 
    ```bash
-   .venv/Scripts/uvicorn.exe operator_desk.server.app:app --host 0.0.0.0 --port 8090
+   .venv/Scripts/python.exe -m operator_desk.simhours.relay
    ```
+
+   It currently runs in **observe-only** mode: it answers all five contract tools and records the world's tools and events under `workdir/simhours/recordings/`, but takes no sales action. Run one copy at a time.
+
+   For HTTPS instead, set `SIMHOURS_SIGNING_SECRET` and serve `operator_desk.server.app:app` with uvicorn. `/mcp` accepts only requests with a valid Standard Webhooks signature. `/kill-switch` needs `Authorization: Bearer <SIMHOURS_OPERATOR_SECRET>`.
 
 ## Framework, Models & Attribution
 
 - **Framework:** Python 3.12, Pydantic v2 (schema-enforced registries & context recipes), FastAPI + Uvicorn (JSON-RPC MCP & health/describe endpoints), SQLite WAL (durable checkpoints, idempotency, thread locks, work queues, kill switch), PyYAML, and `httpx`.
 - **Models:** Configurable `ModelGateway` ([src/operator_desk/llm/gateway.py](src/operator_desk/llm/gateway.py)) supporting OpenAI/OpenRouter-compatible gateways (`google/gemini-2.5-flash` default) and a deterministic mode that calls no model and records zero tokens and cost.
 - **Reused Work & Original Parts:**
-  - *Reused / Third-party:* `fastapi`, `uvicorn`, `pydantic`, `httpx`, `pyyaml`, `pytest`. Week 2 Factory contract v1 evidence and design patterns come from the author's Week 2 repository (`delivery-harness`), mirrored in [evidence/week2/](evidence/week2/) so this repository runs self-contained.
+  - *Reused / Third-party:* `fastapi`, `uvicorn`, `pydantic`, `httpx`, `pyyaml`, `pytest`. Week 2 Factory contract v1 evidence and design patterns come from the author's Week 2 repository (`delivery-harness`), mirrored in [evidence/week2/](evidence/week2/) so this repository runs self-contained. The relay and MCP client in [src/operator_desk/simhours/](src/operator_desk/simhours/) are rewritten from the author's Week 2 relay client.
   - *Original in this repository:* All code under [src/operator_desk/](src/operator_desk/), registry schemas and entries under [registries/](registries/), the 32-team simulated market and owner script under [market/](market/), the `pass^k` eval suite under [evals/](evals/), and all operational documentation ([OFFER.md](OFFER.md), [RULES.md](RULES.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTEXT.md](CONTEXT.md), [AUTONOMY.md](AUTONOMY.md), [FAILURES.md](FAILURES.md), [RESULTS.md](RESULTS.md), [CLAIMS.md](CLAIMS.md)).

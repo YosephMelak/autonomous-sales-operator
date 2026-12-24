@@ -202,10 +202,9 @@ def test_product_fit_comes_before_budget(tmp_path: Path) -> None:
 def test_control_endpoints_need_the_secret(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SIMHOURS_OPERATOR_SECRET", "s3cret")
     client = TestClient(create_app(repo_root=REPO_ROOT, data_dir=tmp_path / "srv"))
-    body = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
     for headers in ({}, {"Authorization": "Bearer wrong"}):
         assert client.post("/kill-switch?engaged=true", headers=headers).status_code == 401
-        assert client.post("/mcp", json=body, headers=headers).status_code == 401
-    assert client.post("/mcp", json=body, headers={"Authorization": "Bearer s3cret"}).status_code == 200
+    good = {"Authorization": "Bearer s3cret"}
+    assert client.post("/kill-switch?engaged=true", headers=good).json()["kill_switch_engaged"] is True
     monkeypatch.delenv("SIMHOURS_OPERATOR_SECRET")
-    assert client.post("/mcp", json=body).status_code == 503
+    assert client.post("/kill-switch?engaged=false", headers=good).status_code == 503

@@ -5,7 +5,6 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
 from market.owner_script import load_market_prospects
@@ -167,10 +166,9 @@ def test_crash_recovery_exactly_once_and_policy_tiers(tmp_path: Path) -> None:
     assert d_claim.allowed_now is False
 
 
-def test_endpoint_health_describe_and_mcp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_endpoint_health_and_describe(tmp_path: Path) -> None:
     app = create_app(repo_root=REPO_ROOT, data_dir=tmp_path / "srv")
-    monkeypatch.setenv("SIMHOURS_OPERATOR_SECRET", "test-secret")
-    client = TestClient(app, headers={"Authorization": "Bearer test-secret"})
+    client = TestClient(app)
 
     h = client.get("/health")
     assert h.status_code == 200
@@ -181,12 +179,3 @@ def test_endpoint_health_describe_and_mcp(tmp_path: Path, monkeypatch: pytest.Mo
     assert d.status_code == 200
     assert "delivery-harness" in d.json()["products"]
     assert "schema-audit-pack" in d.json()["products"]
-
-    init_resp = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init_resp.status_code == 200
-    assert init_resp.json()["result"]["serverInfo"]["name"] == "operator-desk"
-
-    tools_resp = client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
-    assert tools_resp.status_code == 200
-    tool_names = {t["name"] for t in tools_resp.json()["result"]["tools"]}
-    assert {"describe_operator", "run_heartbeat", "handle_event", "set_kill_switch"} <= tool_names

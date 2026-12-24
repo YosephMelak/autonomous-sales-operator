@@ -3,22 +3,20 @@
 from __future__ import annotations
 
 import hmac
+import json
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 
 from operator_desk.runtime.engine import OperatorDeskEngine
-
-
-class OperatorActionRequest(BaseModel):
-    action: str
-    payload: dict[str, Any] = {}
-    virtual_now: str = "2026-12-25T09:00:00Z"
+from operator_desk.simhours.front_door import TOOLS, FrontDoor
+from operator_desk.simhours.signing import verify
 
 
 def require_secret(authorization: str = Header(default="")) -> None:
@@ -35,6 +33,7 @@ def create_app(repo_root: Path | None = None, data_dir: Path | None = None) -> F
     work = data_dir or Path(os.environ.get("OPERATOR_WORKDIR", str(root / "workdir"))).resolve()
     trace_path = work / "traces" / "server_traces.jsonl"
     engine = OperatorDeskEngine(repo_root=root, data_dir=work, trace_file=trace_path, run_id="server")
+    door = FrontDoor(work / "simhours")
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -44,6 +43,7 @@ def create_app(repo_root: Path | None = None, data_dir: Path | None = None) -> F
 
     app = FastAPI(title="Operator Desk Endpoint", version="0.1.0", lifespan=lifespan)
     app.state.engine = engine
+    app.state.door = door
 
     @app.get("/health")
     def health() -> dict[str, Any]:
@@ -76,67 +76,56 @@ def create_app(repo_root: Path | None = None, data_dir: Path | None = None) -> F
         engine.store.set_kill_switch(engaged, reason=reason, updated_by="owner", updated_at=virtual_now)
         return {"kill_switch_engaged": engaged, "reason": reason}
 
-    @app.post("/mcp", dependencies=[Depends(require_secret)])
-    def mcp_endpoint(body: dict[str, Any]) -> dict[str, Any]:
-        """JSON-RPC 2.0 MCP entrypoint ready for Sim Hours Check contract & market-week events."""
-        req_id = body.get("id")
-        method = body.get("method", "")
-        params = body.get("params") or {}
+    @app.post("/mcp")
+    async def mcp_endpoint(request: Request) -> Response:
+        """Operator contract v1 over HTTPS. Every request must carry a valid Standard Webhooks signature."""
+        secret = os.environ.get("SIMHOURS_SIGNING_SECRET", "").strip()
+        if not secret:
+            raise HTTPException(status_code=503, detail="SIMHOURS_SIGNING_SECRET is not set on the server.")
+        raw = await request.body()
+        webhook_id = verify(secret, request.headers, raw)
+        if webhook_id is None:
+            raise HTTPException(status_code=401, detail="Bad signature or timestamp.")
+        try:
+            body = json.loads(raw)
+        except ValueError:
+            body = None
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=400, detail="Expected one JSON-RPC request.")
+        if "id" not in body:
+            return Response(status_code=202)
+        # Off the event loop, so status and stop are answered while an event is being worked on.
+        return JSONResponse(await run_in_threadpool(answer_once, webhook_id, body))
+
+    def answer_once(webhook_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        """A repeated webhook-id gets the first answer again and is not acted on twice."""
+        if body.get("method") != "tools/call":
+            return answer_rpc(body)
+        return door.once_per_message(webhook_id, lambda: answer_rpc(body))
+
+    def answer_rpc(body: dict[str, Any]) -> dict[str, Any]:
+        method, params = body.get("method"), body.get("params") or {}
+
+        def result(value: dict[str, Any]) -> dict[str, Any]:
+            return {"jsonrpc": "2.0", "id": body["id"], "result": value}
 
         if method == "initialize":
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "result": {
-                    "protocolVersion": "2024-11-05",
-                    "serverInfo": {"name": "operator-desk", "version": "0.1.0"},
-                    "capabilities": {"tools": {}},
-                },
-            }
-
+            return result({
+                "protocolVersion": "2025-03-26",
+                "serverInfo": {"name": "operator-desk", "version": "0.1.0"},
+                "capabilities": {"tools": {}},
+            })
+        if method == "ping":
+            return result({})
         if method == "tools/list":
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "result": {
-                    "tools": [
-                        {"name": "describe_operator", "description": "Return operator identity, products, and agents."},
-                        {"name": "run_heartbeat", "description": "Execute one heartbeat cycle against pending work."},
-                        {"name": "handle_event", "description": "Process an inbound reply, prospect, or owner decision."},
-                        {"name": "set_kill_switch", "description": "Engage or release the operator kill switch."},
-                    ]
-                },
-            }
-
-        if method == "tools/call":
-            tool_name = params.get("name")
-            args = params.get("arguments") or {}
-            vnow = str(args.get("virtual_now", "2026-12-25T09:00:00Z"))
-            if tool_name == "describe_operator":
-                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": describe()}}
-            if tool_name == "run_heartbeat":
-                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": engine.run_heartbeat(vnow)}}
-            if tool_name == "set_kill_switch":
-                res = toggle_kill_switch(bool(args.get("engaged", False)), str(args.get("reason", "MCP toggle")), vnow)
-                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": res}}
-            if tool_name == "handle_event":
-                event_type = args.get("event_type", "")
-                if event_type == "inbound_reply":
-                    out = engine.handle_inbound_reply(
-                        prospect=args["prospect"],
-                        reply_text=args["reply_text"],
-                        virtual_now=vnow,
-                        reply_event_id=str(args.get("event_id", f"evt-{req_id}")),
-                    )
-                    return {"jsonrpc": "2.0", "id": req_id, "result": {"content": out.model_dump()}}
-                if event_type == "reload_registries":
-                    engine.reload_registries(vnow)
-                    return {"jsonrpc": "2.0", "id": req_id, "result": {"content": {"reloaded": True}}}
-                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": {"status": "ignored", "event_type": event_type}}}
-
-            raise HTTPException(status_code=400, detail=f"Unknown MCP tool: {tool_name}")
-
-        raise HTTPException(status_code=400, detail=f"Unsupported JSON-RPC method: {method}")
+            return result({"tools": TOOLS})
+        if method != "tools/call":
+            return {"jsonrpc": "2.0", "id": body["id"], "error": {"code": -32601, "message": "Method not found"}}
+        try:
+            value = door.call(str(params.get("name")), params.get("arguments") or {})
+        except Exception as exc:  # reported to the caller, who may retry
+            return result({"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"[:500]}], "isError": True})
+        return result({"content": [{"type": "text", "text": json.dumps(value)}], "structuredContent": value, "isError": False})
 
     return app
 

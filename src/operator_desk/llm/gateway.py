@@ -99,7 +99,7 @@ class ModelGateway:
                     f"{self.base_url}/chat/completions",
                     headers={"Authorization": f"Bearer {self.api_key}"},
                     json={"model": model_name, "messages": messages, "temperature": 0.2},
-                    timeout=20.0,
+                    timeout=12.0,  # 2 calls x 2 attempts must fit in the 60 s Sim Hours allows per event
                 )
                 resp.raise_for_status()
                 data = resp.json()

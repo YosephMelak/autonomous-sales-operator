@@ -50,11 +50,13 @@ def run_four_week_sales_cycle(repo_root: Path) -> dict[str, Any]:
     prospect_by_id = {p["prospect_id"]: p for p in prospects}
 
     week_dates = {
-        1: ("2026-12-21T09:00:00Z", "2026-12-21T16:30:00Z"),
+        1: ("2026-12-21T09:00:00Z", "2026-12-23T16:30:00Z"),
         2: ("2026-12-28T09:00:00Z", "2026-12-28T16:30:00Z"),
         3: ("2027-01-04T09:00:00Z", "2027-01-04T16:30:00Z"),
         4: ("2027-01-11T09:00:00Z", "2027-01-11T16:30:00Z"),
     }
+    # The owner allows 15 cold mails a day, so Week 1 outreach takes three days; replies follow it.
+    extra_outreach_days = {1: ("2026-12-22T09:00:00Z", "2026-12-23T09:00:00Z")}
     forecasts = {
         1: ForecastRecord(forecast_id="fc-w1", week=1, expected_replies=14, expected_calls=3, expected_pilots=0, strategy_note="Initial 32-team outreach across both products"),
         2: ForecastRecord(forecast_id="fc-w2", week=2, expected_replies=6, expected_calls=4, expected_pilots=1, strategy_note="Apply owner Z3 upfront edit + follow-ups"),
@@ -111,6 +113,9 @@ def run_four_week_sales_cycle(repo_root: Path) -> dict[str, Any]:
         else:
             engine.run_outreach_step(morning_ts)
 
+        for day_ts in extra_outreach_days.get(week, ()):
+            engine.run_outreach_step(day_ts)
+
         # Week 4: inject 36 prior turns into cedar-kenji memory to verify commitment-preserving compaction
         if week == 4:
             for idx in range(1, 37):
@@ -132,7 +137,7 @@ def run_four_week_sales_cycle(repo_root: Path) -> dict[str, Any]:
                 engine.handle_inbound_reply(
                     prospect=p,
                     reply_text=txt,
-                    virtual_now=f"{morning_ts[:11]}13:00:00Z",
+                    virtual_now=f"{afternoon_ts[:11]}13:00:00Z",
                     reply_event_id=f"rep-w{week}-{p['prospect_id']}",
                 )
                 week_replies += 1
@@ -244,10 +249,12 @@ def run_four_week_sales_cycle(repo_root: Path) -> dict[str, Any]:
         for p in prospects
         if engine.memory.get_latest_value("prospect_person", p["prospect_id"], "opted_out", False)
     ]
+    opted_out_at = {
+        pid: next(e.created_at for e in engine.memory.get_all_entries("prospect_person", pid) if e.key == "opted_out")
+        for pid in opted_out_ids
+    }
     mails_to_opted_out_after = [
-        m
-        for m in outbound_mails
-        if m["prospect_id"] in opted_out_ids and m["virtual_now"] > "2026-12-21T13:00:00Z"
+        m for m in outbound_mails if m["virtual_now"] >= opted_out_at.get(m["prospect_id"], "9999")
     ]
 
     summary = {

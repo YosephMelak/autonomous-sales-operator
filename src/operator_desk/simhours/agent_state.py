@@ -1,0 +1,112 @@
+"""Everything the market agent must remember for one run. Survives a restart."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+
+class AgentState:
+    def __init__(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = path
+        with self._db() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS facts (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS history (
+                    seq INTEGER PRIMARY KEY AUTOINCREMENT, person TEXT NOT NULL, at TEXT NOT NULL,
+                    kind TEXT NOT NULL, text TEXT NOT NULL, UNIQUE (person, at, kind, text)
+                );
+                CREATE TABLE IF NOT EXISTS ledger (
+                    key TEXT PRIMARY KEY, event TEXT NOT NULL, tool TEXT NOT NULL, kind TEXT NOT NULL,
+                    person TEXT NOT NULL, args TEXT NOT NULL, status TEXT NOT NULL, result TEXT NOT NULL DEFAULT '',
+                    at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS events (
+                    seq INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT UNIQUE NOT NULL, body TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'waiting', tries INTEGER NOT NULL DEFAULT 0, summary TEXT NOT NULL DEFAULT ''
+                );
+                """
+            )
+
+    def _db(self) -> sqlite3.Connection:
+        db = sqlite3.connect(self.path, timeout=10.0)
+        db.row_factory = sqlite3.Row
+        return db
+
+    # --- Facts: one current value per name ---
+    def get(self, name: str, default: Any = None) -> Any:
+        with self._db() as db:
+            row = db.execute("SELECT value FROM facts WHERE name = ?", (name,)).fetchone()
+        return json.loads(row["value"]) if row else default
+
+    def put(self, name: str, value: Any) -> None:
+        with self._db() as db:
+            db.execute("INSERT OR REPLACE INTO facts (name, value) VALUES (?, ?)", (name, json.dumps(value)))
+
+    def add(self, name: str, items: list[Any]) -> None:
+        """Add to a list fact without repeats, in one transaction."""
+        with self._db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT value FROM facts WHERE name = ?", (name,)).fetchone()
+            value = json.loads(row["value"]) if row else []
+            value += [i for i in items if i not in value]
+            db.execute("INSERT OR REPLACE INTO facts (name, value) VALUES (?, ?)", (name, json.dumps(value)))
+
+    # --- History per person ---
+    def log(self, person: str, at: str, kind: str, text: str) -> None:
+        with self._db() as db:
+            db.execute("INSERT OR IGNORE INTO history (person, at, kind, text) VALUES (?, ?, ?, ?)", (person, at, kind, text[:1500]))
+
+    def history(self, person: str) -> list[dict[str, str]]:
+        with self._db() as db:
+            return [dict(r) for r in db.execute("SELECT at, kind, text FROM history WHERE person = ? ORDER BY seq", (person,))]
+
+    def people(self) -> list[str]:
+        with self._db() as db:
+            return [r["person"] for r in db.execute("SELECT person FROM history GROUP BY person ORDER BY MIN(seq)")]
+
+    # --- Ledger: every write to the world ---
+    def begin(self, key: str, **row: str) -> bool:
+        with self._db() as db:
+            return db.execute(
+                "INSERT OR IGNORE INTO ledger (key, event, tool, kind, person, args, status, at) "
+                "VALUES (:key, :event, :tool, :kind, :person, :args, 'started', :at)", {"key": key, **row},
+            ).rowcount == 1
+
+    def settle(self, key: str, status: str, result: str) -> None:
+        with self._db() as db:
+            if status == "failed":  # certainly not done, so it may be tried again
+                db.execute("DELETE FROM ledger WHERE key = ?", (key,))
+            else:
+                db.execute("UPDATE ledger SET status = ?, result = ? WHERE key = ?", (status, result[:2000], key))
+
+    def ledger(self, **where: str) -> list[dict[str, str]]:
+        clause = " AND ".join(f"{k} = :{k}" for k in where) or "1=1"
+        with self._db() as db:
+            return [dict(r) for r in db.execute(f"SELECT * FROM ledger WHERE {clause} ORDER BY rowid", where)]
+
+    # --- Events: written down before any work ---
+    def enqueue(self, event: dict[str, Any]) -> None:
+        with self._db() as db:
+            db.execute("INSERT OR IGNORE INTO events (event_id, body) VALUES (?, ?)", (event["event_id"], json.dumps(event)))
+
+    def next_event(self) -> dict[str, Any] | None:
+        with self._db() as db:
+            row = db.execute("SELECT * FROM events WHERE status = 'waiting' ORDER BY tries, seq LIMIT 1").fetchone()
+        return None if row is None else {"event": json.loads(row["body"]), "tries": row["tries"]}
+
+    def close_event(self, event_id: str, status: str, summary: str) -> None:
+        with self._db() as db:
+            db.execute(
+                "UPDATE events SET status = ?, summary = ?, tries = tries + 1 WHERE event_id = ?", (status, summary, event_id)
+            )
+
+    def event_state(self, event_id: str) -> tuple[str, str]:
+        with self._db() as db:
+            row = db.execute("SELECT status, summary FROM events WHERE event_id = ?", (event_id,)).fetchone()
+        return (row["status"], row["summary"]) if row else ("unknown", "")

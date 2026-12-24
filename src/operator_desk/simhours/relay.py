@@ -17,6 +17,8 @@ from typing import Any
 import httpx
 
 from operator_desk.simhours.front_door import FrontDoor
+from operator_desk.simhours.llm import OpenRouter
+from operator_desk.simhours.market_agent import MarketAgent
 from operator_desk.simhours.mcp_client import McpClient, McpError
 
 DEFAULT_RELAY_URL = "https://simhours.10academy.org/api/mcp/relay"
@@ -150,7 +152,18 @@ def main() -> int:
         print("SIMHOURS_RELAY_KEY is missing. Put it in the .env file.")
         return 2
     live = os.environ.get("OPERATOR_LLM_MODE") == "live"
-    door = FrontDoor(root / "workdir" / "simhours", models=[os.environ.get("OPERATOR_DEFAULT_MODEL", "")] if live else [])
+    data = root / "workdir" / "simhours"
+    if live:
+        try:
+            ask = OpenRouter.from_env()
+        except ValueError as exc:
+            print(f"[relay] {exc}")
+            return 2
+        agent = MarketAgent(data, ask, max_usd=float(os.environ.get("OPERATOR_MAX_RUN_USD") or 1.0))
+        door = FrontDoor(data, handler=agent, models=ask.models)
+        door.resume()
+    else:
+        door = FrontDoor(data)
     worker = RelayWorker(door, McpClient(os.environ.get("SIMHOURS_RELAY_URL") or DEFAULT_RELAY_URL, key))
     print("[relay] connected mode:", door.describe()["capabilities"][0], "- press Ctrl+C to end", flush=True)
     if door.describe()["capabilities"] == ["observe_only"]:

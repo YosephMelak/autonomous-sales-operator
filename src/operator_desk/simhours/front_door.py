@@ -188,6 +188,12 @@ class FrontDoor:
         self._record(run["run_id"], "stop", args)
         return {"stopped": True, "open_actions": 0 if quiet else 1}
 
+    def resume(self) -> None:
+        """After a restart: go on with the open run, if there is one."""
+        run = self.store.current_session()
+        if run is not None and not run["stopped"] and is_reachable(run["input"]["world"]["mcp_url"]):
+            threading.Thread(target=self._learn_tools, args=(run["run_id"],), daemon=True).start()
+
     # --- World ---
     def _stopped(self, run_id: str) -> bool:
         run = self.store.current_session()
@@ -211,6 +217,9 @@ class FrontDoor:
             world = self.world(run_id)
             if world is None:
                 return
+            run = self.store.current_session()
+            if run is not None and hasattr(self.handler, "open"):
+                self.handler.open(run["input"], world)
             tools = world.list_tools()
             self._record(run_id, "world_tools", {"tools": tools})
             print(f"[world] {len(tools)} tools: " + ", ".join(

@@ -1,0 +1,91 @@
+"""Model calls for the market agent, with a hard time limit and a second model as backup."""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from collections.abc import Callable
+from typing import Any
+
+import httpx
+from pydantic import BaseModel
+
+from operator_desk.llm.gateway import parse_json_object
+
+
+class ModelDown(RuntimeError):
+    """No model gave a usable answer in time."""
+
+
+class Answer(BaseModel):
+    data: dict[str, Any]
+    model: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cost_usd: float = 0.0
+    seconds: float = 0.0
+
+
+# (system, user, seconds allowed) -> Answer
+Ask = Callable[[str, str, float], Answer]
+
+
+class OpenRouter:
+    def __init__(self, base_url: str, key: str, models: list[str]) -> None:
+        self.url = base_url.rstrip("/") + "/chat/completions"
+        self.models = models
+        self._http = httpx.Client(headers={"Authorization": f"Bearer {key}"}, timeout=httpx.Timeout(15.0, connect=6.0))
+
+    @classmethod
+    def from_env(cls) -> OpenRouter:
+        first = os.environ.get("OPERATOR_DEFAULT_MODEL", "").strip()
+        base, key = os.environ.get("OPERATOR_MODEL_BASE_URL", ""), os.environ.get("OPERATOR_MODEL_API_KEY", "")
+        if not (first and base and key):
+            raise ValueError("Set OPERATOR_DEFAULT_MODEL, OPERATOR_MODEL_BASE_URL and OPERATOR_MODEL_API_KEY in .env.")
+        backup = os.environ.get("OPERATOR_BACKUP_MODEL", "").strip()
+        return cls(base, key, [m for m in (first, backup) if m])
+
+    def __call__(self, system: str, user: str, seconds: float) -> Answer:
+        end = time.monotonic() + seconds
+        spent, errors = 0.0, []
+        for model in [self.models[0], *self.models]:  # the first model twice, then the backup
+            left = end - time.monotonic()
+            if left < 2:
+                break
+            started = time.monotonic()
+            try:
+                data = self._post(model, system, user, min(left, 25.0))
+            except (httpx.HTTPError, ValueError, TimeoutError) as exc:
+                errors.append(f"{model}: {type(exc).__name__} {str(exc)[:80]}")
+                continue
+            usage = data.get("usage") or {}
+            spent += float(usage.get("cost") or 0.0)
+            choices = data.get("choices") or [{}]
+            parsed = parse_json_object(str((choices[0].get("message") or {}).get("content") or ""))
+            if parsed is None:
+                errors.append(f"{model}: no JSON object")
+                continue
+            return Answer(
+                data=parsed, model=model, prompt_tokens=int(usage.get("prompt_tokens") or 0),
+                completion_tokens=int(usage.get("completion_tokens") or 0), cost_usd=spent,
+                seconds=round(time.monotonic() - started, 2),
+            )
+        raise ModelDown("; ".join(errors) or "no time left")
+
+    def _post(self, model: str, system: str, user: str, seconds: float) -> dict[str, Any]:
+        """Streams the body so that a slow, dripping answer cannot pass the time limit."""
+        end = time.monotonic() + seconds
+        body = {
+            "model": model, "temperature": 0.2, "max_tokens": 5000, "reasoning": {"effort": "low"}, "usage": {"include": True},
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        }
+        with self._http.stream("POST", self.url, json=body) as resp:
+            if resp.status_code != 200:
+                raise ValueError(f"HTTP {resp.status_code}")
+            chunks = []
+            for chunk in resp.iter_bytes():
+                chunks.append(chunk)
+                if time.monotonic() > end:
+                    raise TimeoutError("model too slow")
+        return json.loads(b"".join(chunks))

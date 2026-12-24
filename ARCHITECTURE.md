@@ -37,7 +37,7 @@ In [interim/world.yaml](interim/world.yaml), outbound drafting (`outreach-agent`
 
 - **Why 1 combined `outreach-agent`:** Splitting draft and send introduced an extra serialized queue boundary (`outreach-drafts`) where stale prices, swapped brief fields (`wrong-company-on-the-brief`), or mislabelled tags (`left-alone-still-mailed`) could drift between drafting and sending. Keeping draft + policy check + idempotent send in one atomic turn lets `outreach-agent` re-verify single-source registries right before dispatch.
 - **Why separate `research`, `conversation`, and `pilot-delivery`:** Research needs catalog profiles (not reply threads), conversation needs pinned commitments and injection defense (not full market lists), and pilot delivery needs strict owner-approval gating and `submit_order` idempotency.
-- **Measured effect (`evals/pass_k_results.json`, 5 trials × 10 leads):** Combining draft + send into 1 agent reduced total context tokens per 10 leads from **`18,262.0`** (`31.0` steps, `4,379.79 ms`) to **`14,062.0`** (`21.0` steps, `4,300.61 ms`) — a **`23.0%` token reduction** with zero extra queue-handoff drift.
+- **Measured effect:** not measured yet. An earlier figure was withdrawn because the two-agent version was never run.
 
 ## 4. Persistence, Recovery, and Policy Tiers
 

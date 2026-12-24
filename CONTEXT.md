@@ -1,5 +1,9 @@
 # Context Architecture & Scoped Memory
 
+> **Out of date, do not submit.** The run figures and trace ids below come from commit `1c9ef10`, before the Step 1 fixes.
+> No model was called in that run and its token and cost figures were estimates or fixed values. This file must be
+> regenerated from a real run of the current code.
+
 ## 1. Per-Agent Context Recipes (Stored on Agent Registry Records)
 
 Every agent's context recipe is stored as the mandatory `context_recipe` field on its YAML record in [registries/entries/agents/](registries/entries/agents/), validated by `AgentRecord` ([src/operator_desk/registries/models.py](src/operator_desk/registries/models.py)), and executed by `ContextAssembler.assemble()` ([src/operator_desk/context/assembler.py](src/operator_desk/context/assembler.py)). Every step trace records `context_tokens`, `context_budget_tokens`, `context_bytes`, and `context_sources`.

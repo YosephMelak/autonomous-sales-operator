@@ -1,5 +1,9 @@
 # Sales Week Results (`RESULTS.md`)
 
+> **Out of date, do not submit.** The run figures and trace ids below come from commit `1c9ef10`, before the Step 1 fixes.
+> No model was called in that run and its token and cost figures were estimates or fixed values. This file must be
+> regenerated from a real run of the current code.
+
 > All figures below are reconciled directly from [traces/sales_week_summary.json](traces/sales_week_summary.json) and [traces/sales_week_4w.jsonl](traces/sales_week_4w.jsonl) for the compressed 4-week run (`run_id: sales-week-4w`, `32` simulated prospect teams).
 
 ## 1. Goal Measure & Pipeline Outcomes

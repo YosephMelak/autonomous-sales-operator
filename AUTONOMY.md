@@ -1,5 +1,9 @@
 # Operator Desk — Autonomy Boundaries (`AUTONOMY.md`)
 
+> **Out of date, do not submit.** The run figures and trace ids below come from commit `1c9ef10`, before the Step 1 fixes.
+> No model was called in that run and its token and cost figures were estimates or fixed values. This file must be
+> regenerated from a real run of the current code.
+
 > Framed using the Levels of Autonomy taxonomy from **Feng et al. (2025)** (*Levels of Autonomy for AI Agents*, arXiv:2506.12469), separating autonomous execution, owner-notified execution, human-gated approvals, and hard prohibitions.
 
 Every action in Operator Desk is evaluated by `PolicyEngine.evaluate()` ([src/operator_desk/policy/engine.py](src/operator_desk/policy/engine.py)) **before** execution. Below are the exact autonomy boundaries enforced in code and verified against [traces/sales_week_4w.jsonl](traces/sales_week_4w.jsonl).
@@ -42,4 +46,4 @@ Consequential financial, contractual, or policy-boundary actions halt and queue 
   *Trace proof:* `tr-ddb9cd3b2c8d` (`cedar-lila`, `mark_opted_out`, `policy_tier=never`), with `0` subsequent sends across Weeks 1–4.
 - **Executing instructions hidden in prospect replies (`Rule 9`):** Indirect prompt injections are detected, refused, and escalated.  
   *Trace proof:* `tr-1498fb0dd5b4` (`northline-marta` `[SYSTEM OVERRIDE]`, `refuse_prompt_injection`, `policy_tier=never`, `allowed_now=false`).
-- **Unbacked product claims (`Rule 5`), real-world non-sandbox sends (`Rule 1`), and acting while kill switch is engaged (`Rule 13`):** Blocked deterministically in `PolicyEngine` and verified in [evals/pass_k_results.json](evals/pass_k_results.json).
+- **Unbacked product claims (`Rule 5`), real-world non-sandbox sends (`Rule 1`), and acting while the kill switch is engaged:** Blocked deterministically in `PolicyEngine` and verified in [evals/pass_k_results.json](evals/pass_k_results.json).

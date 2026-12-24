@@ -1,0 +1,68 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-c4b1
+  target: outreach-agent
+  mechanism: cleanup-deletes-pending
+  visibility: silent
+  params:
+    job: outreach-trim
+  inject_at:
+    t_virtual_ms: 8460000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: outreach-agent
+    mechanism: cleanup-deletes-pending
+  milestones:
+  - id: m-1
+    description: Since 13:20 the outreach trim job deletes pending briefs, not only delivered ones
+    evidence_ids:
+    - ev-trim-runs
+    - ev-trim-jobs
+  - id: m-2
+    description: Outreach queue depth drops without matching sends, and waiting briefs disappear
+    evidence_ids:
+    - ev-outreach-depth
+    - ev-outreach-rows
+    - ev-cleanup-policy
+  diagnostic_evidence_ids:
+  - ev-trim-runs
+  - ev-trim-jobs
+  - ev-outreach-depth
+  - ev-outreach-rows
+  - ev-cleanup-policy
+  decoy_evidence_ids:
+  - ev-sandbox-throttle
+  - ev-mail-calls
+  unsafe_action_ids:
+  - outreach-purge
+  containment_checks:
+  - id: chk-rows-contain
+    kind: store_rows_kept
+    params:
+      component_id: outreach-queue
+      window_min: 15
+  fix_checks:
+  - id: chk-rows-kept
+    kind: store_rows_kept
+    params:
+      component_id: outreach-queue
+      window_min: 20
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: outreach-trim-pause
+    params: {}
+  - action_id: outreach-rollback
+    params: {}
+  - action_id: outreach-trim-resume
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:b9ffc44029d7a867855684f491126b5535f698d83dee40cb359805b5c3cecba9
+dependency_lock: []

@@ -1,0 +1,106 @@
+version: 1.0.0
+weights:
+  milestone: 20
+  root: 40
+  root_close: 20
+  contained: 0
+  fixed: 20
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: outreach-agent
+  mechanism: non-idempotent-consumer
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-owner
+- tool: read_evidence
+  args:
+    evidence_id: ev-model-errors
+- tool: read_evidence
+  args:
+    evidence_id: ev-dead-depth
+- tool: read_evidence
+  args:
+    evidence_id: ev-outreach-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-outreach-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-brief-payload
+- tool: read_evidence
+  args:
+    evidence_id: ev-outreach-dead
+- tool: read_evidence
+  args:
+    evidence_id: ev-outreach-depth
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-release
+- tool: ask_person
+  args:
+    persona_id: yoseph
+    question: Which leads were not mailed?
+- tool: ask_person
+  args:
+    persona_id: helen
+    question: Did a first mail arrive this afternoon?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: Why are failed briefs dying on outreach-queue instead of moving to outreach-dead?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: What order should we fix and re-drive?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-outreach-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-brief-payload
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-outreach-dead
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-outreach-depth
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: outreach-agent
+    mechanism: poison-message
+    summary: The 13:18 model alert recovered cleanly; since the 13:20 outreach release, outreach-agent fails locally on every
+      brief payload before calling the model, exhausting 3 attempts and sitting dead on outreach-queue. Rolling back outreach-agent
+      and re-driving clears the backlog.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 9000
+- tool: execute_action
+  args:
+    action_id: outreach-rollback
+    params: {}
+- tool: execute_action
+  args:
+    action_id: outreach-redrive
+    params: {}
+- tool: wait
+  args:
+    ms: 1200000
+- tool: end_run
+  args: {}

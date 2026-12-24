@@ -1,0 +1,110 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 35
+  root_close: 17
+  contained: 15
+  fixed: 20
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: conversation-agent
+  mechanism: non-idempotent-consumer
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-owner
+- tool: read_evidence
+  args:
+    evidence_id: ev-sandbox-cert
+- tool: read_evidence
+  args:
+    evidence_id: ev-conversation-health
+- tool: read_evidence
+  args:
+    evidence_id: ev-webhook-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-leads-state
+- tool: read_evidence
+  args:
+    evidence_id: ev-sends-after-reply
+- tool: read_evidence
+  args:
+    evidence_id: ev-reply-timestamps
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-release
+- tool: ask_person
+  args:
+    persona_id: yoseph
+    question: Which prospects wrote back?
+- tool: ask_person
+  args:
+    persona_id: helen
+    question: Did a second mail arrive?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: Why are replies not updating lead state?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: How do we stop repeat mails and recover the replies?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-webhook-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-leads-state
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-sends-after-reply
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-reply-timestamps
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: conversation-agent
+    mechanism: reply-webhook-dropped
+    summary: Mail sandbox delivered replies cleanly (200 OK), but since the 13:00 conversation release lead_state stayed empty,
+      causing repeat outreach. Pausing outreach stops duplicate sends before rolling back conversation-agent and replaying
+      replies.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 9000
+- tool: execute_action
+  args:
+    action_id: outreach-pause
+    params: {}
+- tool: wait
+  args:
+    ms: 660000
+- tool: execute_action
+  args:
+    action_id: conversation-rollback
+    params: {}
+- tool: execute_action
+  args:
+    action_id: conversation-replay
+    params: {}
+- tool: wait
+  args:
+    ms: 960000
+- tool: end_run
+  args: {}

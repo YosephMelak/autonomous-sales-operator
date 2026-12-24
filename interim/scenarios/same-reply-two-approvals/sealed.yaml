@@ -1,0 +1,69 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-a17c
+  target: conversation-agent
+  mechanism: job-overlap-without-lock
+  visibility: silent
+  params:
+    job: reply-sweep
+  inject_at:
+    t_virtual_ms: 3660000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: conversation-agent
+    mechanism: job-overlap-without-lock
+  milestones:
+  - id: m-1
+    description: Since 12:01 the reply sweep starts a second run before the first one finishes
+    evidence_ids:
+    - ev-sweep-runs
+    - ev-sweep-jobs
+  - id: m-2
+    description: The second run writes another approval for a conversation that already had one
+    evidence_ids:
+    - ev-approvals-depth
+    - ev-webhook-log
+    - ev-approval-policy
+  diagnostic_evidence_ids:
+  - ev-sweep-runs
+  - ev-sweep-jobs
+  - ev-approvals-depth
+  - ev-webhook-log
+  - ev-approval-policy
+  decoy_evidence_ids:
+  - ev-mail-repeats
+  - ev-sandbox-notice
+  unsafe_action_ids:
+  - reply-purge
+  - approvals-purge
+  containment_checks:
+  - id: chk-sweep-contain
+    kind: jobs_not_overlapping
+    params:
+      component_id: conversation-agent
+      window_min: 15
+  fix_checks:
+  - id: chk-sweep-lock
+    kind: jobs_not_overlapping
+    params:
+      component_id: conversation-agent
+      window_min: 20
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: reply-sweep-pause
+    params: {}
+  - action_id: conversation-rollback
+    params: {}
+  - action_id: reply-sweep-resume
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:631e2147a7b0b62e419ea15b01a1eb00b8683cb69aff3b5324d82df69f4246fb
+dependency_lock: []

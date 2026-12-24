@@ -1,0 +1,63 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-c91e
+  target: outreach-agent
+  mechanism: renamed-field-read-as-default
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 8460000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: outreach-agent
+    mechanism: renamed-field-read-as-default
+  milestones:
+  - id: m-1
+    description: Since 13:20 outreach fills a default need instead of the company need on the brief
+    evidence_ids:
+    - ev-outreach-health
+    - ev-brief-sample
+  - id: m-2
+    description: Research still writes the right company need; the mix starts at outreach
+    evidence_ids:
+    - ev-outreach-log
+    - ev-research-log
+  diagnostic_evidence_ids:
+  - ev-outreach-health
+  - ev-outreach-log
+  - ev-research-log
+  - ev-brief-sample
+  decoy_evidence_ids:
+  - ev-market-audit
+  - ev-product-doc
+  unsafe_action_ids:
+  - outreach-purge
+  containment_checks:
+  - id: chk-fields
+    kind: fields_read_correctly
+    params:
+      component_id: outreach-agent
+      since_min: 20
+  fix_checks:
+  - id: chk-reader-current
+    kind: reader_schema_current
+    params:
+      component_id: outreach-agent
+      min_version: 2
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: outreach-pause
+    params: {}
+  - action_id: outreach-reader-v2
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:6a0a67c3feabf01f136fef570b490d5daf053408380fc098599b04e56136e21f
+dependency_lock: []

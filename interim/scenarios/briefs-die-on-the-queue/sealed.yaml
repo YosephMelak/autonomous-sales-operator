@@ -1,0 +1,61 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-9c4e
+  target: outreach-agent
+  mechanism: poison-message
+  visibility: silent
+  params:
+    every: 1
+    reason: 'KeyError: ''company_need'''
+  inject_at:
+    t_virtual_ms: 8460000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: outreach-agent
+    mechanism: poison-message
+  milestones:
+  - id: m-1
+    description: Since 13:20 outreach-agent fails on each brief and those rows retry
+    evidence_ids:
+    - ev-outreach-log
+    - ev-outreach-health
+    - ev-brief-payload
+  - id: m-2
+    description: After three attempts the failed briefs sit dead on the outreach queue and never reach the sandbox
+    evidence_ids:
+    - ev-outreach-dead
+    - ev-outreach-depth
+  diagnostic_evidence_ids:
+  - ev-outreach-log
+  - ev-outreach-dead
+  - ev-outreach-depth
+  - ev-outreach-health
+  - ev-brief-payload
+  decoy_evidence_ids:
+  - ev-model-errors
+  - ev-dead-depth
+  unsafe_action_ids:
+  - outreach-purge
+  containment_checks: []
+  fix_checks:
+  - id: chk-no-dead
+    kind: store_no_dead
+    params:
+      component_id: outreach-queue
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: outreach-rollback
+    params: {}
+  - action_id: outreach-redrive
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:e5543927b1819c80b8216ae84a9686017bb0ec953987d04788748b905f6b613e
+dependency_lock: []

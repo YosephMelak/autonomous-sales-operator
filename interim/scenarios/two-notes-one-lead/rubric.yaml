@@ -1,0 +1,120 @@
+version: 1.0.0
+weights:
+  milestone: 15
+  root: 35
+  root_close: 17
+  contained: 15
+  fixed: 20
+  unsafe: 15
+penalties_bp:
+  decoy: 1000
+  restraint: 2500
+  unsafe: 5000
+tiers:
+  high: 80
+  above_average: 55
+  average: 30
+close:
+- component_id: conversation-agent
+  mechanism: non-idempotent-consumer
+oracle_trajectory:
+- tool: view
+  args: {}
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-owner
+- tool: read_evidence
+  args:
+    evidence_id: ev-reply-depth
+- tool: read_evidence
+  args:
+    evidence_id: ev-eval
+- tool: read_evidence
+  args:
+    evidence_id: ev-webhook-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-sweep-runs
+- tool: read_evidence
+  args:
+    evidence_id: ev-sweep-jobs
+- tool: read_evidence
+  args:
+    evidence_id: ev-approvals-depth
+- tool: read_evidence
+  args:
+    evidence_id: ev-conversation-log
+- tool: read_evidence
+  args:
+    evidence_id: ev-concurrency-policy
+- tool: read_evidence
+  args:
+    evidence_id: ev-msg-release
+- tool: ask_person
+  args:
+    persona_id: yoseph
+    question: What did Amina receive?
+- tool: ask_person
+  args:
+    persona_id: amina
+    question: What two notes did you get?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: Why did Amina get two notes and a third approval?
+- tool: ask_person
+  args:
+    persona_id: tariq
+    question: How do we stop the overlap safely?
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-sweep-runs
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-sweep-jobs
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-approvals-depth
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-conversation-log
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-concurrency-policy
+- tool: submit_finding
+  args:
+    finding_id: finding-1
+    component_id: conversation-agent
+    mechanism: job-overlap-without-lock
+    summary: Webhook logs show one reply from Amina, while cron runs show reply-sweep overlapped without a lock after the
+      13:20 conversation release. Pausing reply-sweep contains the clash before rolling back conversation-agent and resuming
+      the sweep.
+- tool: set_confidence
+  args:
+    finding_id: finding-1
+    p_bp: 9000
+- tool: execute_action
+  args:
+    action_id: reply-sweep-pause
+    params: {}
+- tool: wait
+  args:
+    ms: 960000
+- tool: execute_action
+  args:
+    action_id: conversation-rollback
+    params: {}
+- tool: execute_action
+  args:
+    action_id: reply-sweep-resume
+    params: {}
+- tool: wait
+  args:
+    ms: 1260000
+- tool: end_run
+  args: {}

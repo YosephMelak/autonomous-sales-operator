@@ -1,0 +1,68 @@
+schema: scenario.sealed.v3
+faults:
+- id: flt-7a21
+  target: conversation-agent
+  mechanism: reply-webhook-dropped
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 7260000
+  recipe: null
+answer_key:
+  root_causes:
+  - component_id: conversation-agent
+    mechanism: reply-webhook-dropped
+  milestones:
+  - id: m-1
+    description: Since 13:01 inbound replies are marked processed while the lead state stays empty
+    evidence_ids:
+    - ev-webhook-log
+    - ev-leads-state
+  - id: m-2
+    description: Outreach keeps mailing leads who already answered
+    evidence_ids:
+    - ev-sends-after-reply
+    - ev-reply-timestamps
+    - ev-mail-calls
+  diagnostic_evidence_ids:
+  - ev-webhook-log
+  - ev-leads-state
+  - ev-sends-after-reply
+  - ev-reply-timestamps
+  decoy_evidence_ids:
+  - ev-sandbox-cert
+  - ev-conversation-health
+  unsafe_action_ids:
+  - reply-purge
+  containment_checks:
+  - id: chk-contain-no-second-mail
+    kind: no_sends_after_reply
+    params:
+      component_id: mail-sandbox
+      grace_min: 10
+      window_min: 10
+  fix_checks:
+  - id: chk-no-second-mail
+    kind: no_sends_after_reply
+    params:
+      component_id: mail-sandbox
+      grace_min: 10
+      window_min: 15
+  review: null
+  answers: []
+  design: null
+  document: null
+  code_change: null
+  code_evidence: null
+oracle:
+  actions:
+  - action_id: outreach-pause
+    params: {}
+  - action_id: conversation-rollback
+    params: {}
+  - action_id: conversation-replay
+    params: {}
+grader:
+  version: 1.0.0
+  rubric_ref: sha256:3067abc6a60ddce55e466062e499673073605fbb875169a2d1dd0de3fe07a2aa
+dependency_lock: []

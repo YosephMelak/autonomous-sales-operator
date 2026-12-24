@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import hmac
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from operator_desk.runtime.engine import OperatorDeskEngine
@@ -18,13 +21,28 @@ class OperatorActionRequest(BaseModel):
     virtual_now: str = "2026-12-25T09:00:00Z"
 
 
+def require_secret(authorization: str = Header(default="")) -> None:
+    """Whoever can reach these endpoints can run the business, so without a secret they stay closed."""
+    secret = os.environ.get("SIMHOURS_OPERATOR_SECRET", "").strip()
+    if not secret:
+        raise HTTPException(status_code=503, detail="SIMHOURS_OPERATOR_SECRET is not set on the server.")
+    if not hmac.compare_digest(authorization.encode(), f"Bearer {secret}".encode()):
+        raise HTTPException(status_code=401, detail="Missing or wrong bearer token.")
+
+
 def create_app(repo_root: Path | None = None, data_dir: Path | None = None) -> FastAPI:
     root = repo_root or Path(os.environ.get("OPERATOR_REPO_ROOT", ".")).resolve()
     work = data_dir or Path(os.environ.get("OPERATOR_WORKDIR", str(root / "workdir"))).resolve()
     trace_path = work / "traces" / "server_traces.jsonl"
     engine = OperatorDeskEngine(repo_root=root, data_dir=work, trace_file=trace_path, run_id="server")
 
-    app = FastAPI(title="Operator Desk Endpoint", version="0.1.0")
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        # Runs when the server really starts, not when this module is only imported.
+        engine.take_over_after_restart()
+        yield
+
+    app = FastAPI(title="Operator Desk Endpoint", version="0.1.0", lifespan=lifespan)
     app.state.engine = engine
 
     @app.get("/health")
@@ -53,12 +71,12 @@ def create_app(repo_root: Path | None = None, data_dir: Path | None = None) -> F
             ],
         }
 
-    @app.post("/kill-switch")
+    @app.post("/kill-switch", dependencies=[Depends(require_secret)])
     def toggle_kill_switch(engaged: bool, reason: str = "Owner toggle", virtual_now: str = "2026-12-25T09:00:00Z") -> dict[str, Any]:
         engine.store.set_kill_switch(engaged, reason=reason, updated_by="owner", updated_at=virtual_now)
         return {"kill_switch_engaged": engaged, "reason": reason}
 
-    @app.post("/mcp")
+    @app.post("/mcp", dependencies=[Depends(require_secret)])
     def mcp_endpoint(body: dict[str, Any]) -> dict[str, Any]:
         """JSON-RPC 2.0 MCP entrypoint ready for Sim Hours Check contract & market-week events."""
         req_id = body.get("id")

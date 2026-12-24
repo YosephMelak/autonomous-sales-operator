@@ -351,6 +351,12 @@ class OperatorStore:
                 (updated_at, job_id),
             )
 
+    def expire_all_leases(self) -> None:
+        """Only for startup, when no other process uses this database: earlier claims are all dead."""
+        with self._connect() as conn:
+            conn.execute("UPDATE work_queue SET lease_expires = 0 WHERE status = 'in_flight'")
+            conn.execute("DELETE FROM job_locks")
+
     def requeue_abandoned_jobs(self, updated_at: str) -> int:
         """Return jobs claimed by a process that died to the queue, or dead-letter repeat offenders."""
         with self._connect() as conn:

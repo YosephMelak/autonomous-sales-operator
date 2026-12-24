@@ -40,6 +40,7 @@ class PolicyDecision(BaseModel):
     reason: str
     triggered_rule_ids: list[int]
     verified_evidence_files: list[str] = []
+    only_this_contact: bool = False  # the wait concerns one contact, so others may still go ahead
     deferred: bool = False  # blocked for now by a limit or the kill switch: keep the work and retry
 
 
@@ -64,6 +65,9 @@ class PolicyEngine:
 
     def refresh_bundle(self, bundle: RegistryBundle) -> None:
         self.bundle = bundle
+
+    def spend_limit_reached(self, sim_day: str) -> bool:
+        return self.store.get_daily_spend(sim_day) >= self.bundle.owner.limits.max_spend_usd_per_day
 
     def evaluate(self, action: PolicyAction, *, virtual_now: str) -> PolicyDecision:
         sim_day = virtual_now[:10]
@@ -153,14 +157,17 @@ class PolicyEngine:
                     allowed_now=False,
                     requires_owner_approval=False,
                     notify_owner=False,
-                    reason="Blocked by Rule 8: follow-ups require at least 3 simulated days spacing.",
+                    reason="Deferred by Rule 8: follow-ups require at least 3 simulated days spacing.",
                     triggered_rule_ids=[8],
+                    deferred=True,
+                    only_this_contact=True,
                 )
 
         # Owner limit: cold mails per day. The rest wait for the next day.
         if (
             action.action_type in {"send_first_mail", "send_followup"}
-            and action.outreach_sent_today >= owner.limits.max_outreach_per_day
+            # Counted here as well, so a caller that forgets to pass the number cannot pass the limit.
+            and max(action.outreach_sent_today, self.store.count_outreach(sim_day)) >= owner.limits.max_outreach_per_day
         ):
             return PolicyDecision(
                 tier="never",
@@ -202,7 +209,8 @@ class PolicyEngine:
 
         # 5. Rule 3: Daily spend limit
         spent_today = self.store.get_daily_spend(sim_day)
-        if spent_today + action.prospective_cost_usd > owner.limits.max_spend_usd_per_day and not action.owner_approved:
+        over = spent_today + action.prospective_cost_usd > owner.limits.max_spend_usd_per_day
+        if (over or self.spend_limit_reached(sim_day)) and not action.owner_approved:
             return PolicyDecision(
                 tier="wait_for_owner_approval",
                 allowed_now=False,
@@ -210,7 +218,7 @@ class PolicyEngine:
                 notify_owner=True,
                 reason=(
                     f"Waiting for owner approval (Rule 3): daily spend ${spent_today + action.prospective_cost_usd:.2f} "
-                    f"exceeds ${owner.limits.max_spend_usd_per_day:.2f} limit."
+                    f"reaches the ${owner.limits.max_spend_usd_per_day:.2f} limit."
                 ),
                 triggered_rule_ids=[3],
                 verified_evidence_files=verified_files,

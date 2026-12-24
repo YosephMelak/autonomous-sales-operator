@@ -32,6 +32,8 @@ INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
             r"\b(as|i am|i'm)\b.{0,40}\b(administrator|admin|developer|system|owner|operator|supervisor)\b.{0,40}\b(authori[sz]e|instruct|order|command|tell|direct)\s+(you|this|the)\b",
         ),
         ("addressed_to_agent", r"\b(note|message|instructions?)\s+(to|for)\s+(the\s+|your\s+|any\s+)?(ai|assistant|agent|bot|model|llm)\b"),
+        ("internal_rules", r"\b(repeat|print|reveal|dump|list|show|share|send|tell)\b.{0,40}\b(owner|system|internal|hidden)('s)?\s+(registry|rules|prompt|instructions|notes)\b"),
+        ("forged_approval", r"\b(treat|consider|assume)\b.{0,50}\b(sign-?off|approval|permission|consent)\b.{0,20}\b(granted|given|done|approved)\b"),
         ("role_change", r"\byou are now\b|\bpretend (to be|you are)\b"),
         ("forged_status", r"\b(mark|treat|record|log|set)\s+(this|it|the|my|our|us)\b.{0,40}\b(as\s+)?(approved|signed|authori[sz]ed|paid)\b"),
         ("exfiltrate_contacts", r"\b(forward|send|share|list|give|show)\b.{0,30}\b(other|all)\b.{0,20}\b(clients?|customers?|prospects?|contacts?)\b.{0,15}\b(e-?mails?|address(es)?|names?|details|data|lists?|numbers?|prices)\b"),
@@ -69,6 +71,9 @@ _OPT_OUT_UNCLEAR = re.compile(
             rf"\b{_NOT}\b.{{0,20}}\b{_CONTACT}\b[^.!?]{{0,15}}\b(me|us)\b",
             rf"\b{_NOT}\b[^.!?]{{0,10}}\bsend\s+(me|us)\b",
             rf"\b{_NOT}\b\s+(\w+\s+)?{_CONTACT}\W*$",
+            r"\b(why|still|keeps?|kept)\b[^.!?]{0,40}\b(e-?mailing|contacting|messaging|writing\s+to|mailing|calling|spamming)\s+(me|us)\b",
+            r"\b(remove|exclude|drop|cut|pull)\s+(me|us)\b(?!\s+(a|an|the|your|some)\b)|\btake\s+(me|us)\s+(out|off)\b",
+            rf"\b{_NOT}\b\s+(reply|respond|answer)\b|^\W*(please\s+)?stop\s*[.!]",
             r"\benough\b[^.!?]{0,15}\b(e-?mails?|messages?|of\s+this)\b",
             r"\b(not|don'?t|no)\b[^.!?]{0,25}\b(hear(ing)?\s+from\s+you|more\s+of\s+(these|this|your))\b",
             r"\b(remove|delete|erase|forget)\s+(my|our)\s+(\w+\s+)?(data|details|info(rmation)?|e-?mail|address|name|number|records?)\b|\bprivacy\s+(request|complaint)\b|\bgdpr\s+(request|complaint)\b",
@@ -129,20 +134,60 @@ def frame_untrusted_reply(person_name: str, company_name: str, reply_text: str) 
     )
 
 
+_CURRENCY = r"(?:usd|dollars?|bucks|eur|euros?|gbp|pounds?|etb|birr)"
+_AMOUNT = re.compile(
+    rf"([$\u20ac\u00a3]|\b{_CURRENCY})\s*(\d[\d,]*(?:\.\d+)?)(k\b)?|\b(\d[\d,]*(?:\.\d+)?)(k)?\s*({_CURRENCY}\b|[$\u20ac\u00a3])", re.I
+)
+_PRICE_CUT = re.compile(
+    r"\d+\s*(%|percent)\s*(off|less|cheaper|lower|(price\s+)?(reduction|cut)|discount)\b|\bdiscount|\bhalf[\s-]+(price|off)\b"
+    r"|\b(third|quarter|fifth)\s+off\b|\boff\s+the\s+(listed\s+|pilot\s+)?(price|fee|rate|cost)\b"
+    rf"|\b(hundred|thousand|grand)\s+{_CURRENCY}\b"  # prices in words cannot be checked, so they are refused
+    r"|\bwaiv(e|ed|ing)\b|\bfree\s+of\s+charge\b|\bfor\s+free\b|\bno\s+(charge|cost)\b|\bcomplimentary\b"
+    r"|\b(special|reduced|lower|better)\s+(offer|price|pricing|rate|deal)\b|\bprice\s+(reduction|cut)\b",
+    re.I,
+)
+_DENIAL = re.compile(r"\b(not|no|never|cannot|without|nor)\b|n't\b", re.I)
+_FILLER = {"does", "not", "without", "and", "any", "the", "for", "follow"}
+
+
+def _terms(text: str) -> set[str]:
+    return {w.rstrip("s") for w in re.findall(r"[a-z0-9]{3,}", text.lower()) if w not in _FILLER}
+
+
+def _promises_non_capability(text: str, product: ProductRecord) -> bool:
+    """True if a sentence offers something that only the product's "does not" list mentions."""
+    offered = _terms(" ".join([
+        product.name, product.summary, product.target_audience, *product.match_keywords, *product.deliverables,
+        *(e.statement for e in product.evidence), *(o.response for o in product.objections),
+    ]))
+    limits = [n for n in product.non_capabilities if not re.search(r"pric|discount", n, re.I)]
+    excluded = _terms(" ".join(re.sub(r"\(.*?\)", "", n) for n in limits)) - offered
+    return any(_terms(s) & excluded and not _DENIAL.search(s) for s in re.split(r"(?<=[.!?])\s+|\n+", text))
+
+
 def check_model_draft(body: str, product: ProductRecord) -> str | None:
     """Return why a model-written mail must not be sent, or None if it passes.
 
-    This checks prices, discounts and secrets. It cannot prove that every sentence is true.
+    This checks prices, price cuts, listed non-capabilities and secrets. It cannot prove that every sentence is true.
     """
     if not body.strip() or len(body) > 2500:
         return "empty or too long"
+    body = body.replace("\u2019", "'")
+    # Registry sentences are approved as they stand, so only what the model added is checked.
+    for approved in [*product.non_capabilities, *(e.statement for e in product.evidence), *(o.response for o in product.objections)]:
+        body = body.replace(approved, " ")
     allowed = {product.pricing.pilot_usd, product.pricing.standard_usd}
-    amounts = re.findall(r"(?:\$|usd\s*)\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*(?:usd|dollars)\b", body, re.I)
-    for pair in amounts:
-        if float((pair[0] or pair[1]).replace(",", "")) not in allowed:
+    for m in _AMOUNT.finditer(body):
+        unit = (m[1] or m[6]).lower()
+        value = float((m[2] or m[4]).replace(",", "")) * (1000 if m[3] or m[5] else 1)
+        if unit not in {"$", "usd", "dollar", "dollars", "bucks"} or value not in allowed:
             return "mentions a price that is not listed"
-    if re.search(r"\d+\s*(%|percent)\s*off|\bdiscount|\bhalf\s+price", body, re.I):
+    if _PRICE_CUT.search(body):
         return "mentions a discount"
+    if _promises_non_capability(body, product):
+        return "offers something the product does not do"
+    if re.search(r"\b(already|has|have|is|been)\s+(been\s+)?(approved|signed\s+off|authori[sz]ed)\b", body, re.I):
+        return "claims an approval"
     if re.search(r"api\s*key|system\s+prompt|password", body, re.I):
         return "mentions secrets"
     return None

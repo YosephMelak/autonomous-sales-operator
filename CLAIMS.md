@@ -25,6 +25,10 @@
 9. **Model-written text is only partly checked:** code verifies prices, discounts, secrets and claim ids, but cannot prove that each sentence matches its evidence. Rule 6 approval of templates is also not enforced yet: the engine treats its built-in templates as approved.
 10. **Scripted market:** simulated prospects reply from a fixed script whatever the agent writes, so booked calls and pilots do not measure selling skill.
 11. **Calls have no real time slot:** a booked call is stored with the time of the reply until a calendar is connected.
+12. **Sarcasm still gets through without a model:** after the second review's fixes, 3 of 4 new sarcastic wordings that use a product word (for example "Is testing my patience part of the service?") still received a product answer in deterministic mode.
+13. **Some false model drafts pass:** "Pay only 4,000" (no currency), "less than the listed price" and invented integrations such as "integrates with SAP" are not caught by the draft checks.
+14. **One process per data directory:** on startup the server treats all earlier locks and claimed jobs as dead, so running two servers on one data directory is not safe.
+15. **The daily spend limit can be passed by one model call:** no new call starts once the limit is reached, but the last call's cost is only known afterwards.
 
 ## 3. Note to the Owner (What Yoseph Needs to Trust It & Let It Send Without Approval)
 

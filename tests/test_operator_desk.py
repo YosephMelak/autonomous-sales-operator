@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from market.owner_script import load_market_prospects
@@ -166,9 +167,10 @@ def test_crash_recovery_exactly_once_and_policy_tiers(tmp_path: Path) -> None:
     assert d_claim.allowed_now is False
 
 
-def test_endpoint_health_describe_and_mcp(tmp_path: Path) -> None:
+def test_endpoint_health_describe_and_mcp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     app = create_app(repo_root=REPO_ROOT, data_dir=tmp_path / "srv")
-    client = TestClient(app)
+    monkeypatch.setenv("SIMHOURS_OPERATOR_SECRET", "test-secret")
+    client = TestClient(app, headers={"Authorization": "Bearer test-secret"})
 
     h = client.get("/health")
     assert h.status_code == 200

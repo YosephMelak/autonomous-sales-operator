@@ -40,7 +40,7 @@ _CALL = re.compile(
     r"|\bhappy\s+to\s+(talk|chat|meet)\b|\blet'?s\s+(talk|meet|chat)\b",
     re.I,
 )
-_DISCOUNT = re.compile(r"\bdiscount|\d+\s*(%|percent)\s+off|\b(lower|better|reduced?)\s+(the\s+)?price|\bcheaper\b|\bhalf\s+price\b", re.I)
+_DISCOUNT = re.compile(r"\bdiscount|\d+\s*(%|percent)\s+(off|less|lower|cheaper|reduction)|\bprice\s+(reduction|cut)|\b(lower|better|reduced?)\s+(the\s+)?price|\bcheaper\b|\bhalf\s+price\b", re.I)
 _MOBILE = re.compile(r"\b(native|mobile|ios|android|iphone|app\s+store|google\s+play)\b[^.!?]{0,20}\bapps?\b|\bapp\s+store\b", re.I)
 _DECLINE = re.compile(r"\bnot\s+interested\b|\bno,?\s+thank(s|\s+you)\b|\bwe'?ll\s+pass\b|\bnot\s+a\s+fit\b", re.I)
 _FACT = re.compile(r"\d|\b(constraint|must|never|only|cannot|can'?t|requires?|mandatory|need|budget|deadline|currently)\b", re.I)
@@ -77,6 +77,21 @@ def read_reply_with_code(text: str) -> ReplyReading:
         intent=intent,
         stated_facts=[s for s in sentences if _FACT.search(s) and not s.endswith("?")],
     )
+
+
+_NOT_ABOUT_PRODUCT = re.compile(
+    r"\b(e-?mail|mail|messag|contact|writ|repl|respond|sequence|cadence|outreach|list|stop|remove|owner|registry|rules?"
+    r"|instruct|approv|sign|contract|client|customer|password|secret|you\s+(should|must))",
+    re.I,
+)
+
+
+def code_may_answer(text: str, objection_topics: list[str]) -> bool:
+    """Without a model, answer a question only if it names a topic the registry has an answer for."""
+    if _NOT_ABOUT_PRODUCT.search(text):
+        return False
+    stems = {w[:4] for topic in objection_topics for w in topic.split("_") if len(w) > 3}
+    return any(w[:4] in stems for w in re.findall(r"[a-z]{4,}", text.lower()))
 
 
 def _squash(text: str) -> str:

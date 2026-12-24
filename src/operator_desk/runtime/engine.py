@@ -28,7 +28,7 @@ from operator_desk.policy.guards import (
 )
 from operator_desk.registries.loader import load_registries
 from operator_desk.registries.models import AgentRecord, PolicyTier, ProductRecord, RegistryBundle
-from operator_desk.runtime.intent import CLASSIFY_TASK, combine, read_reply_with_code
+from operator_desk.runtime.intent import CLASSIFY_TASK, code_may_answer, combine, read_reply_with_code
 from operator_desk.runtime.learning import ForecastRecord, GoalStatusReport, compute_goal_status
 
 # The only prospect fields an agent may see. Simulated prospects also carry hidden facts and
@@ -122,6 +122,10 @@ class _Paused(Exception):
     """The kill switch or a limit stopped a step part-way. Keep the work and retry it later."""
 
 
+class ThreadBusy(RuntimeError):
+    """Another worker is already handling this conversation."""
+
+
 class OperatorDeskEngine:
     """Runs lead, research, outreach, conversation, and pilot-delivery agents under policy & context limits."""
 
@@ -195,15 +199,16 @@ class OperatorDeskEngine:
         if not live:
             raise ValueError("No live product is registered.")
         budget = float(prospect.get("budget_usd") or 0.0)
-        candidates = [p for p in live if p.pricing.pilot_usd <= budget] or live
         need = _words(f"{prospect.get('need', '')} {prospect.get('builds', '')}")
 
-        def score(p: ProductRecord) -> tuple[int, float, str]:
+        def score(p: ProductRecord) -> tuple[int, bool, int, float, str]:
+            # What the product is for comes first; budget only decides between products that fit equally.
             keywords = _words(" ".join(p.match_keywords))
             described = _words(" ".join([p.name, p.summary, p.target_audience, *p.deliverables]))
-            return (3 * len(need & keywords) + len(need & described), p.pricing.pilot_usd, p.id)
+            affordable = p.pricing.pilot_usd <= budget
+            return (len(need & keywords), affordable, len(need & described), p.pricing.pilot_usd, p.id)
 
-        return max(candidates, key=score)
+        return max(live, key=score)
 
     def _remember(self, pid: str, key: str, value: Any, source: str, now: str, *, pinned: bool = False) -> None:
         self.memory.append_entry(
@@ -223,6 +228,8 @@ class OperatorDeskEngine:
     def _ask_model(
         self, usage: _Usage, agent: AgentRecord, ctx: ContextPack, task: str, fallback: str, now: str
     ) -> LLMResponse:
+        if self.llm.live and self.policy.spend_limit_reached(now[:10]):
+            raise _Paused("The owner's daily spend limit is reached (Rule 3); no model was called.")
         resp = self.llm.generate(
             system_prompt=agent.instructions, user_prompt=task, context_pack=ctx, deterministic_reply=fallback
         )
@@ -471,6 +478,7 @@ class OperatorDeskEngine:
         """Send queued first mails and follow-ups until the queue, the daily limit or the kill switch stops it."""
         agent = self.bundle.agents["outreach-agent"]
         sent_count = 0
+        waiting: list[str] = []  # kept claimed until the end so this loop does not pick them up again
         while not self.store.is_kill_switch_engaged()[0]:
             jobs = self.store.claim_pending_jobs("outreach_queue", limit=1)
             if not jobs:
@@ -569,6 +577,8 @@ class OperatorDeskEngine:
                         product_id=product.id, evidence_files=decision.verified_evidence_files, written_by=author,
                     )
                     continue
+            elif decision.only_this_contact:
+                waiting.append(job["job_id"])
             else:
                 self._settle_blocked_job(job["job_id"], decision, virtual_now)
 
@@ -578,8 +588,10 @@ class OperatorDeskEngine:
                 tier=decision.tier, allowed=False, reason=decision.reason, usage=usage, pid=pid,
                 product_id=product.id, evidence_files=decision.verified_evidence_files,
             )
-            if decision.deferred:
+            if decision.deferred and not decision.only_this_contact:
                 break
+        for job_id in waiting:
+            self.store.defer_job(job_id, virtual_now)
         return sent_count
 
     def _outreach_facts(self, pid: str, brief: ResearchBriefV2, now: str) -> dict[str, Any]:
@@ -669,29 +681,38 @@ class OperatorDeskEngine:
         reply_text: str,
         virtual_now: str,
         reply_event_id: str,
+        replay: str = "",
     ) -> ProspectOutcome:
-        """Process one reply exactly once. If it cannot be finished now, it is kept and retried."""
+        """Process one reply exactly once. If it cannot be finished now, it is kept and retried.
+
+        `replay` is set when the owner clears a hold: "owner_cleared" for the reply they read, or
+        "after_hold" for one that only waited behind it. It gives the second reading its own record.
+        """
         prospect = public_prospect_view(prospect)
+        source_event = reply_event_id
+        if replay:
+            reply_event_id = f"{reply_event_id}:{replay}"
         cached = self.store.get_idempotent_result("inbound_reply", reply_event_id)
         if cached is not None:
             return ProspectOutcome.model_validate(cached)
 
+        # Written down before any work, so a killed process cannot lose the reply.
+        job_id, _ = self.store.enqueue_job(
+            queue_name="reply_queue",
+            dedup_key=reply_event_id,
+            payload={"prospect": prospect, "reply_text": reply_text, "reply_event_id": source_event, "replay": replay},
+            created_at=virtual_now,
+        )
         lock_key = f"thread:{prospect['prospect_id']}:{prospect['person_id']}"
         holder = f"{self.run_id}:{uuid.uuid4().hex[:8]}"
         engaged, why = self.store.is_kill_switch_engaged()
         if not engaged and not self.store.acquire_lock(lock_key, holder, virtual_now):
-            raise RuntimeError(f"Concurrent reply overlap detected on {lock_key}; lock prevented double handling.")
+            raise ThreadBusy(f"Concurrent reply overlap detected on {lock_key}; lock prevented double handling.")
         try:
             if engaged:
                 raise _Paused(f"Kill switch engaged: {why}")
-            outcome = self._process_reply(prospect, reply_text, virtual_now, reply_event_id)
+            outcome = self._process_reply(prospect, reply_text, virtual_now, reply_event_id, source_event, replay)
         except _Paused as pause:
-            self.store.enqueue_job(
-                queue_name="reply_queue",
-                dedup_key=reply_event_id,
-                payload={"prospect": prospect, "reply_text": reply_text, "reply_event_id": reply_event_id},
-                created_at=virtual_now,
-            )
             agent = self.bundle.agents["conversation-agent"]
             ctx = self.assembler.assemble(agent=agent, virtual_now=virtual_now, prospect_id=prospect["prospect_id"])
             self._trace(
@@ -704,6 +725,7 @@ class OperatorDeskEngine:
             if not engaged:
                 self.store.release_lock(lock_key, holder)
         self.store.record_idempotent_result("inbound_reply", reply_event_id, outcome.model_dump(), virtual_now)
+        self.store.complete_job(job_id, virtual_now)
         return outcome
 
     def _product_for_thread(self, prospect: dict[str, Any]) -> ProductRecord:
@@ -725,7 +747,9 @@ class OperatorDeskEngine:
             discovered_facts=facts or [],
         )
 
-    def _process_reply(self, prospect: dict[str, Any], reply_text: str, now: str, event_id: str) -> ProspectOutcome:
+    def _process_reply(
+        self, prospect: dict[str, Any], reply_text: str, now: str, event_id: str, source_event: str, replay: str
+    ) -> ProspectOutcome:
         agent = self.bundle.agents["conversation-agent"]
         pid, person_id, name = prospect["prospect_id"], prospect["person_id"], prospect["person_name"]
         company = prospect["company_name"]
@@ -736,7 +760,7 @@ class OperatorDeskEngine:
         usage = _Usage()
 
         self.store.save_sandbox_mail(
-            idempotency_key=f"inbound:{event_id}",
+            idempotency_key=f"inbound:{source_event}",
             direction="inbound",
             prospect_id=pid,
             person_id=person_id,
@@ -761,7 +785,7 @@ class OperatorDeskEngine:
             end_state: str, action: str, reason: str, *, tier: PolicyTier, allowed: bool = True,
             facts: list[str] | None = None, evidence: list[str] | None = None, **extra: Any,
         ) -> ProspectOutcome:
-            if end_state != "active":
+            if end_state != "active" or replay:
                 self._remember(pid, "end_state", end_state, agent.id, now)
             self._trace(
                 now, "mail.inbound_reply", agent, ctx, action, tier=tier, allowed=allowed, reason=reason,
@@ -769,9 +793,11 @@ class OperatorDeskEngine:
             )
             return self._outcome(prospect, product, end_state, reason, facts)
 
-        def ask_owner(kind: str, payload: dict[str, Any]) -> str:
+        this_reply = {"prospect": prospect, "reply_text": reply_text, "reply_event_id": source_event}
+
+        def ask_owner(kind: str, payload: dict[str, Any], deal_id: str | None = None) -> str:
             return self.store.enqueue_approval(
-                deal_id=f"{kind}-{pid}" if kind != "pilot_order" else f"deal-{pid}",
+                deal_id=deal_id or (f"{kind}-{pid}" if kind != "pilot_order" else f"deal-{pid}"),
                 prospect_id=pid, person_id=person_id, product_id=product.id, kind=kind, payload=payload, created_at=now,
             )[0]
 
@@ -828,15 +854,22 @@ class OperatorDeskEngine:
             reading = merged
         if reading.opt_out == "yes":
             return opt_out()
-        if reading.opt_out == "unclear":
+        if reading.opt_out == "unclear" and replay != "owner_cleared":
             self._remember(pid, "contact_hold", True, agent.id, now, pinned=True)
-            ask_owner("possible_opt_out", {"prospect_message": reply_text[:500]})
+            # One question per reply: clearing an old one must not clear a new one.
+            ask_owner(
+                "possible_opt_out", {"prospect_message": reply_text[:500], "held_reply": this_reply},
+                deal_id=f"possible_opt_out-{pid}-{source_event}",
+            )
             return finish(
                 "handoff_to_owner", "hold_possible_opt_out",
                 "The contact may be asking to be left alone; nothing is sent until the owner decides.",
                 tier="wait_for_owner_approval", allowed=False,
             )
         if self._recall(pid, "contact_hold", False):
+            self.store.enqueue_job(
+                queue_name=f"held:{pid}", dedup_key=source_event, payload=this_reply, created_at=now
+            )
             return finish(
                 "handoff_to_owner", "contact_on_hold", "Waiting for the owner to clear a possible opt-out.",
                 tier="wait_for_owner_approval", allowed=False,
@@ -868,7 +901,10 @@ class OperatorDeskEngine:
                     source=f"prospect:{person_id}", created_at=now, pinned_commitment=True,
                 )
 
-        if reading.intent == "other" and not self.llm.live:
+        if not self.llm.live and (
+            reading.intent == "other"
+            or (reading.intent == "question" and not code_may_answer(reply_text, [o.topic for o in product.objections]))
+        ):
             # Patterns miss most rewordings, so without a model an unrecognised reply is never answered.
             ask_owner("unread_reply", {"prospect_message": reply_text[:500]})
             return finish(
@@ -1042,8 +1078,18 @@ class OperatorDeskEngine:
             job = jobs[0]
             try:
                 outcome = self.handle_inbound_reply(virtual_now=virtual_now, **job["payload"])
-            except RuntimeError:  # another worker holds the thread
+            except ThreadBusy:
                 self.store.defer_job(job["job_id"], virtual_now)
+                continue
+            except Exception as exc:  # one bad reply must not stop every later heartbeat
+                if self.store.fail_or_dead_letter_job(job["job_id"], repr(exc), virtual_now) == "dead_letter":
+                    who = job["payload"]["prospect"]
+                    self.store.enqueue_approval(
+                        deal_id=f"failed_reply-{job['job_id']}", prospect_id=who["prospect_id"],
+                        person_id=who["person_id"], product_id=self._product_for_thread(who).id, kind="unread_reply",
+                        payload={"prospect_message": job["payload"]["reply_text"][:500], "error": repr(exc)[:200]},
+                        created_at=virtual_now,
+                    )
                 continue
             if outcome.end_state == "halted":
                 self.store.defer_job(job["job_id"], virtual_now)
@@ -1055,14 +1101,32 @@ class OperatorDeskEngine:
     def apply_contact_decisions(self, virtual_now: str) -> int:
         """Apply the owner's answer to 'did this person ask to be left alone?'. Approved means contact is fine."""
         applied = 0
-        for status in ("approved", "rejected"):
+
+        def requeue(reply: dict[str, Any], replay: str) -> None:
+            self.store.enqueue_job(
+                queue_name="reply_queue", dedup_key=f"{reply['reply_event_id']}:{replay}",
+                payload={**reply, "replay": replay}, created_at=virtual_now,
+            )
+
+        for status in ("rejected", "approved"):  # a "no" for this person wins over a "yes"
             for apr in self.store.list_approvals(status):
-                pid = apr["prospect_id"]
-                if apr["kind"] != "possible_opt_out" or not self._recall(pid, "contact_hold", False):
+                pid, approval_id = apr["prospect_id"], apr["approval_id"]
+                if apr["kind"] != "possible_opt_out" or self.store.get_idempotent_result("contact_decision", approval_id):
                     continue
                 if status == "rejected":
                     self._remember(pid, "opted_out", True, "owner", virtual_now, pinned=True)
-                self._remember(pid, "contact_hold", False, "owner", virtual_now)
+                elif not self._recall(pid, "opted_out", False):
+                    requeue(apr["payload"]["held_reply"], "owner_cleared")
+                still_open = any(
+                    a["kind"] == "possible_opt_out" and a["prospect_id"] == pid for a in self.store.list_approvals("pending")
+                )
+                if status == "rejected" or not still_open:
+                    self._remember(pid, "contact_hold", False, "owner", virtual_now)
+                    for job in self.store.claim_pending_jobs(f"held:{pid}"):
+                        requeue(job["payload"], "after_hold")
+                        self.store.complete_job(job["job_id"], virtual_now)
+                # Written last, so a crash part-way repeats these steps; each is safe to repeat.
+                self.store.record_idempotent_result("contact_decision", approval_id, {"status": status}, virtual_now)
                 applied += 1
         return applied
 
@@ -1191,6 +1255,13 @@ class OperatorDeskEngine:
         return updates
 
     # --- Crash Recovery & Heartbeat ---
+    def take_over_after_restart(self) -> None:
+        """Call once at startup. Only one process may use a data directory, so every old claim is dead.
+
+        The next heartbeat finishes the work, because only it knows the simulated time.
+        """
+        self.store.expire_all_leases()
+
     def recover_in_flight(self, virtual_now: str) -> dict[str, int]:
         """Finish work a crash interrupted, under the same policy checks as new work."""
         counts = {"recovered_mails": 0, "recovered_pilots": 0}

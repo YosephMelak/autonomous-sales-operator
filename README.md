@@ -33,7 +33,7 @@ Operator Desk is a persistent, multi-agent sales operator built from the interim
    .venv/Scripts/python.exe -m pytest -v
    ```
 
-5. **Start the Sim Hours Operator Endpoint server (for `Check health` / `Check contract`):**
+5. **Start the Sim Hours Operator Endpoint server (for `Check health` / `Check contract`).** Set `SIMHOURS_OPERATOR_SECRET` in the environment first. `/mcp` and `/kill-switch` answer only to `Authorization: Bearer <secret>`, and stay closed if no secret is set. Run one server per data directory.
 
    ```bash
    .venv/Scripts/uvicorn.exe operator_desk.server.app:app --host 0.0.0.0 --port 8090

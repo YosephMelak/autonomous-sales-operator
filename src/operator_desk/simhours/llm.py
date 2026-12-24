@@ -49,14 +49,21 @@ class OpenRouter:
     def __call__(self, system: str, user: str, seconds: float) -> Answer:
         end = time.monotonic() + seconds
         spent, errors = 0.0, []
+        slow: set[str] = set()
         for model in [self.models[0], *self.models]:  # the first model twice, then the backup
             left = end - time.monotonic()
             if left < 2:
                 break
+            if model in slow:  # a second slow try would use up the backup's time
+                continue
+            if model != self.models[-1]:
+                left *= 0.6
             started = time.monotonic()
             try:
                 data = self._post(model, system, user, min(left, 25.0))
             except (httpx.HTTPError, ValueError, TimeoutError) as exc:
+                if isinstance(exc, (TimeoutError, httpx.TimeoutException)):
+                    slow.add(model)
                 errors.append(f"{model}: {type(exc).__name__} {str(exc)[:80]}")
                 continue
             usage = data.get("usage") or {}

@@ -1,0 +1,74 @@
+id: delivery-harness
+version: "1.0.0"
+status: live
+owner: Yoseph
+name: Verified Delivery Harness
+summary: >
+  A Factory contract v1 dark-factory service that discovers client rules with domain
+  personas, synthesizes a versioned Mold, builds and gates the app with an isolated
+  holdout examiner + Z3 invariants, and runs zero-downtime blue-green change-overs.
+target_audience: >
+  Engineering and operations teams (8-100 staff) with backlogged internal or client
+  workflow tools (dispatch boards, clinic intake, client portals) needing fast,
+  rule-verified software delivery.
+deliverables:
+  - Structured multi-wave discovery with logged Q&A transcripts (conversations/)
+  - Versioned MOLD.yaml & MOLD.md mapping every rule to source citations
+  - Isolated holdout examiner checks, Z3 invariant proofs, and mutation gate
+  - Idempotent Factory contract v1 Front Door (describe, submit_order, order_status, deliver)
+  - Blue-green zero-downtime change-over for post-launch rule changes
+pricing:
+  standard_usd: 12000.0
+  pilot_usd: 4500.0
+  currency: USD
+  discount_policy: Listed price only; any discount requires written owner approval.
+evidence:
+  - claim_id: dh-factory-v1-idempotency
+    statement: "Exposes Factory contract v1 tools (describe, submit_order, order_status, deliver) with per-(product_id, request_id) locking and SQLite idempotency."
+    file_path: evidence/week2/factory_contract_v1.md
+    source_repo_ref: "delivery-harness:src/harness/front_door/handler.py,models.py"
+    measured_at: "2026-12-19"
+  - claim_id: dh-discovery-mold-trace
+    statement: "Runs bounded two-wave discovery (<=500 chars, <=60 questions) and verifies cited turns against conversation logs."
+    file_path: evidence/week2/architecture_and_gate.md
+    source_repo_ref: "delivery-harness:MOLD_TRACE.md,src/harness/discovery/mold.py"
+    measured_at: "2026-12-19"
+  - claim_id: dh-holdout-z3-gate
+    statement: "Enforces an isolated holdout examiner gate with 100% rule coverage, Z3 SMT invariants, and mutation testing (3/5 mutants killed on Larkspur v1 & v3)."
+    file_path: evidence/week2/friday_results_and_claims.md
+    source_repo_ref: "delivery-harness:CLAIMS.md,evidence/checks/gates/larkspur-pantry-01a28f38-0c68-768d-bd0d-07a0f3282335_v3.json"
+    measured_at: "2026-12-19"
+  - claim_id: dh-friday-benchmark
+    statement: "Achieved Sim Hours score 79 (above_average; no-app baseline 46) on Larkspur Pantry with safety 100, exactly_once 100 (312/312), availability 100 (311/312), and non-disruptive v2 failure isolation."
+    file_path: evidence/week2/friday_results_and_claims.md
+    source_repo_ref: "delivery-harness:RESULTS.md,RELEASES.md"
+    measured_at: "2026-12-19"
+non_capabilities:
+  - Does not build native iOS or Android mobile applications.
+  - Does not modify listed pricing or approve discounts autonomously.
+  - Does not guarantee 100% discovery of undisclosed hidden rules without follow-up questioning (Larkspur scored discovery 71, 5/7).
+delivery_channel:
+  channel_type: factory_contract_v1
+  service_name: Verified Delivery Harness Front Door
+  endpoint_env_var: DELIVERY_HARNESS_URL
+  tools:
+    - describe
+    - submit_order
+    - order_status
+    - deliver
+capacity:
+  max_concurrent_pilots: 4
+  typical_lead_days: 5
+objections:
+  - topic: security_and_testing
+    response: "Every build passes an isolated holdout examiner that cannot read builder code, plus Z3 invariant checks and mutation testing before traffic switches."
+    evidence_claim_ids:
+      - dh-holdout-z3-gate
+  - topic: downtime_on_changes
+    response: "Change orders build beside the running v1 service and swap traffic only after passing the holdout gate and /health check; failed v2 builds leave v1 serving uninterrupted."
+    evidence_claim_ids:
+      - dh-friday-benchmark
+  - topic: idempotency_and_retries
+    response: "Duplicate deliveries with the same (product_id, request_id) are serialized under lock and return the cached SQLite response with zero repeated side effects."
+    evidence_claim_ids:
+      - dh-factory-v1-idempotency

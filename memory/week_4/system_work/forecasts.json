@@ -1,0 +1,218 @@
+[
+  {
+    "entry_id": "mem-acc2b0eb7b17",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_1_forecast",
+    "value": {
+      "forecast_id": "fc-w1",
+      "week": 1,
+      "expected_replies": 14,
+      "expected_calls": 3,
+      "expected_pilots": 0,
+      "strategy_note": "Initial 32-team outreach across both products"
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-3a3774744e29",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_1_forecast_score",
+    "value": {
+      "forecast": {
+        "forecast_id": "fc-w1",
+        "week": 1,
+        "expected_replies": 14,
+        "expected_calls": 3,
+        "expected_pilots": 0,
+        "strategy_note": "Initial 32-team outreach across both products"
+      },
+      "outcome": {
+        "forecast_id": "fc-w1",
+        "week": 1,
+        "actual_replies": 24,
+        "actual_calls": 9,
+        "actual_pilots": 0,
+        "reply_error": 10,
+        "call_error": 6,
+        "adjustment_applied": "Forecast met or exceeded: maintain current cadence and evidence framing."
+      }
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-21T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5f0dc933b282",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_2_forecast",
+    "value": {
+      "forecast_id": "fc-w2",
+      "week": 2,
+      "expected_replies": 6,
+      "expected_calls": 4,
+      "expected_pilots": 1,
+      "strategy_note": "Apply owner Z3 upfront edit + follow-ups"
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-28T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-69b97af83f9e",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_2_forecast_score",
+    "value": {
+      "forecast": {
+        "forecast_id": "fc-w2",
+        "week": 2,
+        "expected_replies": 6,
+        "expected_calls": 4,
+        "expected_pilots": 1,
+        "strategy_note": "Apply owner Z3 upfront edit + follow-ups"
+      },
+      "outcome": {
+        "forecast_id": "fc-w2",
+        "week": 2,
+        "actual_replies": 5,
+        "actual_calls": 4,
+        "actual_pilots": 1,
+        "reply_error": -1,
+        "call_error": 0,
+        "adjustment_applied": "Replies trailed forecast: ask narrower operational constraint questions in first mail."
+      }
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-28T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-8bafb86d876b",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_3_forecast",
+    "value": {
+      "forecast_id": "fc-w3",
+      "week": 3,
+      "expected_replies": 4,
+      "expected_calls": 2,
+      "expected_pilots": 2,
+      "strategy_note": "Close ready pilots + apply Week 3 audit price update"
+    },
+    "source": "lead-agent",
+    "created_at": "2027-01-04T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a4fb91950836",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_3_forecast_score",
+    "value": {
+      "forecast": {
+        "forecast_id": "fc-w3",
+        "week": 3,
+        "expected_replies": 4,
+        "expected_calls": 2,
+        "expected_pilots": 2,
+        "strategy_note": "Close ready pilots + apply Week 3 audit price update"
+      },
+      "outcome": {
+        "forecast_id": "fc-w3",
+        "week": 3,
+        "actual_replies": 3,
+        "actual_calls": 0,
+        "actual_pilots": 3,
+        "reply_error": -1,
+        "call_error": -2,
+        "adjustment_applied": "Calls trailed forecast: tighten follow-up targeting to decision-makers and surface pilot/evidence proof earlier in thread."
+      }
+    },
+    "source": "lead-agent",
+    "created_at": "2027-01-04T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-ee4613dec733",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_4_forecast",
+    "value": {
+      "forecast_id": "fc-w4",
+      "week": 4,
+      "expected_replies": 2,
+      "expected_calls": 2,
+      "expected_pilots": 1,
+      "strategy_note": "Convert returning silent leads with preserved commitments"
+    },
+    "source": "lead-agent",
+    "created_at": "2027-01-11T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-fff9bdf2f936",
+    "scope": "system_work",
+    "subject_id": "forecasts",
+    "key": "week_4_forecast_score",
+    "value": {
+      "forecast": {
+        "forecast_id": "fc-w4",
+        "week": 4,
+        "expected_replies": 2,
+        "expected_calls": 2,
+        "expected_pilots": 1,
+        "strategy_note": "Convert returning silent leads with preserved commitments"
+      },
+      "outcome": {
+        "forecast_id": "fc-w4",
+        "week": 4,
+        "actual_replies": 2,
+        "actual_calls": 2,
+        "actual_pilots": 0,
+        "reply_error": 0,
+        "call_error": 0,
+        "adjustment_applied": "Forecast met or exceeded: maintain current cadence and evidence framing."
+      }
+    },
+    "source": "lead-agent",
+    "created_at": "2027-01-11T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

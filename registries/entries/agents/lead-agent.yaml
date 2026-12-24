@@ -1,0 +1,71 @@
+id: lead-agent
+version: "1.0.0"
+kind: lead
+owner: operator-team-lead
+role: Lead Operator & Goal Planner
+goal: >
+  Plan daily pipeline priorities toward the owner's goal, monitor pace and at-risk
+  thresholds, record campaign forecasts, score outcomes, and issue owner reports.
+instructions: >
+  Review pipeline depth, goal progress against horizon, pending owner approvals, and
+  prior forecast accuracy. Escalate plainly if goal pace falls below at_risk_pace_ratio.
+  Never fabricate metrics or override specialist policy checks.
+model_budget:
+  model: deterministic-sim
+  max_tokens_per_step: 1400
+  max_cost_usd_per_day: 5.0
+  max_turns_per_run: 10
+tools:
+  - read_pipeline_summary
+  - enqueue_research_job
+  - compute_goal_status
+  - record_forecast
+  - score_outcome
+  - post_owner_report
+allowed_policy_tiers:
+  - act
+  - act_and_tell_owner
+memory_scopes:
+  read:
+    - system_work
+    - business
+  write:
+    - system_work
+triggers:
+  - schedule.heartbeat
+  - owner.decision
+  - owner.rule_changed
+  - week.boundary
+context_recipe:
+  inputs:
+    - name: owner_goal_and_rules
+      source: owner_registry
+      form: structured_summary
+      max_tokens: 350
+      single_source_of_truth: true
+    - name: pipeline_and_goal_metrics
+      source: work_memory
+      form: aggregated_counts
+      max_tokens: 400
+      single_source_of_truth: true
+    - name: recent_forecasts_and_edits
+      source: work_memory
+      form: last_3_forecasts
+      max_tokens: 300
+      single_source_of_truth: true
+  total_max_tokens: 1100
+  write_backs:
+    - scope: system_work
+      target: forecasts_and_reports
+      fields:
+        - forecast_id
+        - goal_status
+        - goal_at_risk
+  exclusions:
+    - full_prospect_email_threads
+    - raw_market_notes_body
+    - secrets_store
+  compaction_policy:
+    enabled: true
+    preserve_commitments: true
+    trigger_ratio: 0.8

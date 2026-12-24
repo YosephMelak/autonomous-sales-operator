@@ -1,0 +1,77 @@
+id: pilot-delivery-agent
+version: "1.0.0"
+kind: specialist
+owner: operator-team-delivery
+role: Pilot Handoff & Order Status Specialist
+goal: >
+  Submit owner-approved pilot orders idempotently to the product's named delivery
+  channel (such as Factory contract v1), poll order_status, and keep the customer
+  informed in the mail sandbox.
+instructions: >
+  Verify explicit owner approval exists on the approvals queue before calling
+  submit_order. Use deterministic idempotency key derived from (deal_id, product_id)
+  so crash/restart never creates duplicate pilot orders. Track order_status until live
+  and notify the customer with the deployment status.
+model_budget:
+  model: deterministic-sim
+  max_tokens_per_step: 1000
+  max_cost_usd_per_day: 4.0
+  max_turns_per_run: 1
+tools:
+  - verify_owner_approval
+  - delivery_submit_order
+  - delivery_order_status
+  - send_sandbox_reply
+allowed_policy_tiers:
+  - act
+  - act_and_tell_owner
+  - wait_for_owner_approval
+memory_scopes:
+  read:
+    - prospect_person
+    - system_work
+    - business
+  write:
+    - prospect_person
+    - system_work
+triggers:
+  - owner.approval_granted
+  - delivery.status_poll
+context_recipe:
+  inputs:
+    - name: approved_deal_record
+      source: approvals_queue
+      form: approved_order_payload
+      max_tokens: 300
+      single_source_of_truth: true
+    - name: product_delivery_channel
+      source: product_registry
+      form: channel_tools_and_capacity
+      max_tokens: 300
+      single_source_of_truth: true
+    - name: prospect_contact_and_commitments
+      source: prospect_memory
+      form: contact_and_pinned_commitments
+      max_tokens: 250
+      single_source_of_truth: true
+  total_max_tokens: 900
+  write_backs:
+    - scope: system_work
+      target: pilot_orders
+      fields:
+        - order_id
+        - delivery_state
+        - customer_notified_stage
+    - scope: prospect_person
+      target: pilot_status
+      fields:
+        - pilot_order_id
+        - pilot_state
+  exclusions:
+    - other_companies_threads
+    - marketing_templates
+    - secrets_store
+  compaction_policy:
+    enabled: true
+    preserve_commitments: true
+    trigger_ratio: 0.8

@@ -1,0 +1,16 @@
+[
+  {
+    "entry_id": "mem-7c0040a13b46",
+    "scope": "system_work",
+    "subject_id": "owner_feedback",
+    "key": "latest_edit",
+    "value": "mention Z3 invariant proof and holdout isolation upfront",
+    "source": "owner:yoseph",
+    "created_at": "2026-12-21T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

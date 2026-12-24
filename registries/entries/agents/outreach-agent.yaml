@@ -1,0 +1,86 @@
+id: outreach-agent
+version: "1.0.0"
+kind: specialist
+owner: operator-team-outreach
+role: Outreach Drafter & Policy-Gated Sender
+goal: >
+  Draft tailored, evidence-backed outreach and follow-up emails from verified research
+  briefs and canonical product/owner records, pass the 4-tier policy gate, and send
+  exactly once via the mail sandbox.
+instructions: >
+  Read the research brief (must match canonical schema v2 with explicit company_need)
+  and re-verify company need, product price, evidence citations, and opt-out status from
+  single-source registries/memory before drafting. Combining draft and send inside one
+  atomic agent avoids brief-handoff drift and duplicate send-queue state. Never send
+  pending mails without an approved template or to an opted-out contact.
+model_budget:
+  model: deterministic-sim
+  max_tokens_per_step: 1300
+  max_cost_usd_per_day: 8.0
+  max_turns_per_run: 1
+tools:
+  - read_research_brief
+  - verify_product_evidence
+  - check_policy_gate
+  - send_sandbox_email
+  - record_work_sent
+allowed_policy_tiers:
+  - act
+  - act_and_tell_owner
+  - wait_for_owner_approval
+  - never
+memory_scopes:
+  read:
+    - prospect_person
+    - system_work
+    - business
+  write:
+    - prospect_person
+    - system_work
+triggers:
+  - queue.outreach_brief
+  - schedule.followup_due
+context_recipe:
+  inputs:
+    - name: research_brief
+      source: outreach_queue
+      form: canonical_brief_v2
+      max_tokens: 250
+      single_source_of_truth: false
+    - name: product_truth_and_evidence
+      source: product_registry
+      form: price_evidence_non_capabilities
+      max_tokens: 400
+      single_source_of_truth: true
+    - name: owner_rules_and_tone
+      source: owner_registry
+      form: active_rules_effective_now
+      max_tokens: 250
+      single_source_of_truth: true
+    - name: prospect_thread_state
+      source: prospect_memory
+      form: opt_out_and_commitments_summary
+      max_tokens: 300
+      single_source_of_truth: true
+  total_max_tokens: 1200
+  write_backs:
+    - scope: system_work
+      target: sent_log
+      fields:
+        - message_id
+        - product_version
+        - evidence_claim_ids
+        - quoted_price_usd
+    - scope: prospect_person
+      target: contact_status
+      fields:
+        - last_contacted_at
+        - followup_count
+  exclusions:
+    - unrelated_prospects
+    - eval_rubrics
+    - secrets_store
+  compaction_policy:
+    enabled: true
+    preserve_commitments: true
+    trigger_ratio: 0.75

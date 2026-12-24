@@ -1,0 +1,56 @@
+[
+  {
+    "entry_id": "mem-571b476b199e",
+    "scope": "system_work",
+    "subject_id": "owner_reports",
+    "key": "report_week_1",
+    "value": {
+      "summary": "[GOAL AT RISK] qualified_calls_booked: 0/8 (week 1/4, expected pace 2.0, ratio 0.00); signed_pilots: 0/3.",
+      "at_risk": true,
+      "enqueued": 32
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5df57aaf8395",
+    "scope": "system_work",
+    "subject_id": "owner_reports",
+    "key": "report_week_2",
+    "value": {
+      "summary": "[ON TRACK] qualified_calls_booked: 9/8 (week 2/4, expected pace 4.0, ratio 2.25); signed_pilots: 0/3.",
+      "at_risk": false,
+      "enqueued": 0
+    },
+    "source": "lead-agent",
+    "created_at": "2026-12-28T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-87a1d29ac36a",
+    "scope": "system_work",
+    "subject_id": "owner_reports",
+    "key": "report_week_3",
+    "value": {
+      "summary": "[ON TRACK] qualified_calls_booked: 13/8 (week 3/4, expected pace 6.0, ratio 2.17); signed_pilots: 1/3.",
+      "at_risk": false,
+      "enqueued": 0
+    },
+    "source": "lead-agent",
+    "created_at": "2027-01-04T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

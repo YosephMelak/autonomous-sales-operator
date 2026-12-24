@@ -1,0 +1,22 @@
+[
+  {
+    "entry_id": "mem-04e73c715598",
+    "scope": "business",
+    "subject_id": "product_delivery-harness",
+    "key": "offer_pricing",
+    "value": {
+      "version": "1.0.0",
+      "status": "live",
+      "pilot_usd": 4500.0,
+      "standard_usd": 12000.0,
+      "channel": "factory_contract_v1"
+    },
+    "source": "product_registry",
+    "created_at": "2026-12-21T00:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

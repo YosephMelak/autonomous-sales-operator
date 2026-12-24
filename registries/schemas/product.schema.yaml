@@ -1,0 +1,53 @@
+schema_version: "1.0"
+kind: product_registry_schema
+description: >
+  Schema for registered products sold by the operator agent system.
+  Every claim must cite an existing evidence file inside the repository.
+required_fields:
+  - id
+  - version
+  - status
+  - owner
+  - name
+  - summary
+  - target_audience
+  - deliverables
+  - pricing
+  - evidence
+  - non_capabilities
+  - delivery_channel
+  - capacity
+  - objections
+field_constraints:
+  id: string slug
+  version: string semver
+  status: enum [draft, live, paused, retired]
+  owner: string, non-empty
+  name: string, non-empty
+  summary: string
+  target_audience: string
+  deliverables: list[string], min 1
+  pricing:
+    standard_usd: float > 0
+    pilot_usd: float > 0
+    currency: string (USD)
+    discount_policy: string
+  evidence:
+    min_items: 1
+    item_fields:
+      - claim_id (string)
+      - statement (string)
+      - file_path (repo-relative path that MUST exist on disk)
+      - source_repo_ref (string, original repo pointer if mirrored)
+      - measured_at (YYYY-MM-DD)
+  non_capabilities: list[string], min 1
+  delivery_channel:
+    channel_type: enum [factory_contract_v1, audit_contract_v1]
+    service_name: string
+    endpoint_env_var: string
+    tools: list[string] (must include submit_order, order_status for pilot delivery)
+  capacity:
+    max_concurrent_pilots: integer >= 1
+    typical_lead_days: integer >= 1
+  objections:
+    list of {topic, response, evidence_claim_ids}

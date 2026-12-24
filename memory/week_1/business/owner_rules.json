@@ -1,0 +1,21 @@
+[
+  {
+    "entry_id": "mem-b9747ceedd16",
+    "scope": "business",
+    "subject_id": "owner_rules",
+    "key": "active_owner_policy",
+    "value": {
+      "owner": "Yoseph",
+      "spend_limit_usd_per_day": 25.0,
+      "rule_count": 12,
+      "effective_at": "2026-12-21T00:00:00Z"
+    },
+    "source": "owner_registry",
+    "created_at": "2026-12-21T00:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

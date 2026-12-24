@@ -1,0 +1,103 @@
+[
+  {
+    "entry_id": "mem-b28068a50091",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-fba18f2bfbfa",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "company_need",
+    "value": "dispatch API integration and rule check",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-50ba9aeb057e",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "matched_product_id",
+    "value": "delivery-harness",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-4fab141a1c9f",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-8d87fb878592",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-9b0e63ade1ac",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-d66a8171432f",
+    "scope": "prospect_person",
+    "subject_id": "northline-tomasz",
+    "key": "discovered_fact",
+    "value": "Current dispatch tool has no REST API and exports CSV only.",
+    "source": "prospect:tomasz",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  }
+]

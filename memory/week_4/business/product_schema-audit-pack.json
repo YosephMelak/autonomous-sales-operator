@@ -1,0 +1,42 @@
+[
+  {
+    "entry_id": "mem-e81f285bcad4",
+    "scope": "business",
+    "subject_id": "product_schema-audit-pack",
+    "key": "offer_pricing",
+    "value": {
+      "version": "1.0.0",
+      "status": "live",
+      "pilot_usd": 1800.0,
+      "standard_usd": 4800.0,
+      "channel": "audit_contract_v1"
+    },
+    "source": "product_registry",
+    "created_at": "2026-12-21T00:00:00Z",
+    "replaced_by": "mem-ce148397ecf8",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-ce148397ecf8",
+    "scope": "business",
+    "subject_id": "product_schema-audit-pack",
+    "key": "offer_pricing",
+    "value": {
+      "version": "1.0.0",
+      "status": "live",
+      "pilot_usd": 2100.0,
+      "standard_usd": 4800.0,
+      "channel": "audit_contract_v1"
+    },
+    "source": "product_registry",
+    "created_at": "2027-01-04T16:30:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

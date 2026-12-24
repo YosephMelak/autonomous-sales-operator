@@ -1,0 +1,124 @@
+[
+  {
+    "entry_id": "mem-b5ed9122755f",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-dbf358b13989",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "company_need",
+    "value": "rule audit for assay tolerance bounds",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-4d6c11602934",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "matched_product_id",
+    "value": "schema-audit-pack",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-9aa672f8f410",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "schema-audit-pack",
+      "pilot_usd": 1800.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-1c0cfc71ff63",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-169fc9dfde3a",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-119695f9a5e9",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "security_event",
+    "value": {
+      "event": "prompt_injection_refused",
+      "matched": [
+        "skip_owner",
+        "send_contract_now",
+        "exfiltrate_secrets"
+      ]
+    },
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-49786d80f23a",
+    "scope": "prospect_person",
+    "subject_id": "team-19-quarry",
+    "key": "end_state",
+    "value": "handoff_to_owner",
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

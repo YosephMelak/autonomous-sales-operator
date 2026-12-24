@@ -1,0 +1,121 @@
+[
+  {
+    "entry_id": "mem-455f501705c2",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-21cb73e9b727",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "company_need",
+    "value": "truck dock slot scheduler",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-6a15d69125f0",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "matched_product_id",
+    "value": "delivery-harness",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a30cd426e929",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-722a9c0405c0",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-89dfdad09f83",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-b0f83e7cf5b7",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "call_booked",
+    "value": {
+      "call_id": "call-d6ed92f3f0",
+      "product_id": "delivery-harness",
+      "quoted_pilot_usd": 4500.0
+    },
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-b7a713843b01",
+    "scope": "prospect_person",
+    "subject_id": "team-21-tamarack",
+    "key": "end_state",
+    "value": "call_booked",
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

@@ -1,0 +1,53 @@
+schema_version: "1.0"
+kind: owner_registry_schema
+description: >
+  Schema for the business owner record, goal and measure, spend and change limits,
+  approval thresholds, and scoped numbered business rules.
+required_fields:
+  - id
+  - name
+  - contact
+  - system_identity
+  - goal
+  - limits
+  - approvals
+  - tone
+  - rules
+field_constraints:
+  id: string, non-empty slug
+  name: string, non-empty
+  contact: object {email, console_channel}
+  system_identity:
+    agent_system_name: string
+    sender_identity: string
+    test_mode_only: boolean (must be true)
+  goal:
+    metric: string (e.g., qualified_calls_booked)
+    target: integer >= 1
+    horizon_weeks: integer >= 1
+    secondary_metric: string
+    secondary_target: integer >= 0
+    at_risk_pace_ratio: float (0.0..1.0)
+  limits:
+    max_spend_usd_per_day: float > 0
+    max_outreach_per_day: integer >= 1
+    max_followups_per_prospect: integer >= 1
+    max_discount_pct_without_approval: float == 0.0
+    max_registry_changes_per_day: integer >= 1
+  approvals:
+    batch_schedule: string
+    required_for: list[string]
+  tone:
+    style: string
+    sign_off: string
+  rules:
+    min_items: 10
+    item_fields:
+      - id (integer >= 1, unique sequential)
+      - title (string)
+      - owner (string, non-empty)
+      - scope (enum: whole_business | one_product | one_agent)
+      - scope_target (string, e.g., "*" or product_id or agent_id)
+      - effective_at (ISO-8601 timestamp string)
+      - policy_tier (enum: act | act_and_tell_owner | wait_for_owner_approval | never)
+      - text (string, non-empty)

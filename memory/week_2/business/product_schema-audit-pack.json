@@ -1,0 +1,22 @@
+[
+  {
+    "entry_id": "mem-e81f285bcad4",
+    "scope": "business",
+    "subject_id": "product_schema-audit-pack",
+    "key": "offer_pricing",
+    "value": {
+      "version": "1.0.0",
+      "status": "live",
+      "pilot_usd": 1800.0,
+      "standard_usd": 4800.0,
+      "channel": "audit_contract_v1"
+    },
+    "source": "product_registry",
+    "created_at": "2026-12-21T00:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

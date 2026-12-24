@@ -1,0 +1,72 @@
+[
+  {
+    "entry_id": "mem-6867750ecbc8",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a4c07e47a097",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "company_need",
+    "value": "live night-shift dispatch board",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5f31a8c6574b",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "matched_product_id",
+    "value": "delivery-harness",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-924aade3b0c7",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-98909d455f2d",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "discovered_fact",
+    "value": "Night-shift dispatch runs 22:00-06:00 with 14 regional drivers.",
+    "source": "prospect:amina",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  }
+]

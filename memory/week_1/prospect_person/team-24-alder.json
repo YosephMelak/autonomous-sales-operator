@@ -1,0 +1,75 @@
+[
+  {
+    "entry_id": "mem-7cc33e9bd7a1",
+    "scope": "prospect_person",
+    "subject_id": "team-24-alder",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-1634ef7a4d91",
+    "scope": "prospect_person",
+    "subject_id": "team-24-alder",
+    "key": "company_need",
+    "value": "substitution approval workflow",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-53c0c7f39cce",
+    "scope": "prospect_person",
+    "subject_id": "team-24-alder",
+    "key": "matched_product_id",
+    "value": "delivery-harness",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-06f112d09b6a",
+    "scope": "prospect_person",
+    "subject_id": "team-24-alder",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-ecabffd6f277",
+    "scope": "prospect_person",
+    "subject_id": "team-24-alder",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

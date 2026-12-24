@@ -1,0 +1,121 @@
+[
+  {
+    "entry_id": "mem-09fc4a9eff2b",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-6cbedb9231ab",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "company_need",
+    "value": "deposit forfeiture rule audit",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-dde175dfc861",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "matched_product_id",
+    "value": "schema-audit-pack",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5d7b0892c4eb",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "schema-audit-pack",
+      "pilot_usd": 1800.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-ce750ee534d1",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a0711c01f83e",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-d04918d106e1",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "call_booked",
+    "value": {
+      "call_id": "call-338dc4eeb2",
+      "product_id": "schema-audit-pack",
+      "quoted_pilot_usd": 1800.0
+    },
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-b6f9fd69e4fd",
+    "scope": "prospect_person",
+    "subject_id": "team-25-driftwood",
+    "key": "end_state",
+    "value": "call_booked",
+    "source": "conversation-agent",
+    "created_at": "2026-12-21T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

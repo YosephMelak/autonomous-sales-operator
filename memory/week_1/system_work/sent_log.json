@@ -1,0 +1,684 @@
+[
+  {
+    "entry_id": "mem-1c17e467df88",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-e78f9463eb28",
+    "value": {
+      "prospect_id": "northline-tomasz",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-3c450ae9d9d8",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-a323c7a3305e",
+    "value": {
+      "prospect_id": "northline-marta",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-3c694d6044eb",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-c245e9346c65",
+    "value": {
+      "prospect_id": "cedar-lila",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-0083ff4f4480",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-cf743ad0472e",
+    "value": {
+      "prospect_id": "cedar-omar",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-113867fe7f30",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-584c9f2b20bb",
+    "value": {
+      "prospect_id": "cedar-kenji",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-b6877c82f88c",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-2d6920ca8d83",
+    "value": {
+      "prospect_id": "harbor-priya",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-7d44a9e60a73",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-d84f61797f62",
+    "value": {
+      "prospect_id": "harbor-jonah",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-2e74afcd41c3",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-3209d5e77406",
+    "value": {
+      "prospect_id": "harbor-helen",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-d6ac54fe5f1a",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-f23bbac47e8d",
+    "value": {
+      "prospect_id": "team-10-kestrel",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-efdc22db5e58",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-a176394de2fd",
+    "value": {
+      "prospect_id": "team-11-bramble",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a5ad73b85a3e",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-4ec97dd4ccd6",
+    "value": {
+      "prospect_id": "team-12-solstice",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-b49170beb62f",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-f4957734d406",
+    "value": {
+      "prospect_id": "team-13-redwood",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-cd3dd04bb674",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-67af4093cb2e",
+    "value": {
+      "prospect_id": "team-14-veridian",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-6b840a903b12",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-cbfc7ae55b41",
+    "value": {
+      "prospect_id": "team-15-cobalt",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-c9b792f58d3a",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-3f080cc88f51",
+    "value": {
+      "prospect_id": "team-16-lumen",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-c27a09407804",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-1177aff285db",
+    "value": {
+      "prospect_id": "team-17-ironwood",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-e0a918c5dcba",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-477354162c83",
+    "value": {
+      "prospect_id": "team-18-aurora",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-49a4862b431a",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-35040208779e",
+    "value": {
+      "prospect_id": "team-19-quarry",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-0a6559353548",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-bf0ee091c80b",
+    "value": {
+      "prospect_id": "team-20-marigold",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-de361694e5ea",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-fabfc145837c",
+    "value": {
+      "prospect_id": "team-21-tamarack",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-0a5d8e01134e",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-d500c85ad676",
+    "value": {
+      "prospect_id": "team-22-finwatch",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-470c07252646",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-4ccecdb14587",
+    "value": {
+      "prospect_id": "team-23-pelican",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a95455a6b0fd",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-9979574be758",
+    "value": {
+      "prospect_id": "team-24-alder",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-d17b3a6c55b4",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-bb634b54a584",
+    "value": {
+      "prospect_id": "team-25-driftwood",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-4799a1090eab",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-5e2bf3825225",
+    "value": {
+      "prospect_id": "team-26-granite",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-9bcd29d8af38",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-b43094182477",
+    "value": {
+      "prospect_id": "team-27-cypress",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-ed1256f67657",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-c36294e43ce3",
+    "value": {
+      "prospect_id": "team-28-opal",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5e9ae9f44a9e",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-98f4b47c71de",
+    "value": {
+      "prospect_id": "team-29-spruce",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-4b72543150b5",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-8b80a2c57de6",
+    "value": {
+      "prospect_id": "team-30-beacon",
+      "product_id": "schema-audit-pack",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 1800.0,
+      "evidence_claim_ids": [
+        "sap-rule-coverage"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-c38adc5f2262",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-2951283485e0",
+    "value": {
+      "prospect_id": "team-31-harborline",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-825755e35c3b",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-3643bac4e7b0",
+    "value": {
+      "prospect_id": "team-32-meadow",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

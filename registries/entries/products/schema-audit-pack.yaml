@@ -1,0 +1,65 @@
+id: schema-audit-pack
+version: 1.0.0
+status: live
+owner: Yoseph
+name: Schema & Invariant Audit Pack
+summary: 'A lightweight pre-build verification engagement that turns a team''s written
+  business policies into holdout rule coverage matrices, Z3 SMT boundary proofs, and
+  mutation-tested regression checks before software ships.
+
+  '
+target_audience: 'Small engineering and compliance teams wanting mathematical proof
+  of pricing, refund, and threshold invariants without replacing their existing deployment
+  stack.
+
+  '
+deliverables:
+- Rule-to-check coverage matrix for all stated policy rules
+- Z3 SMT invariant model verifying threshold and conservation bounds
+- Mutation test report quantifying bug-detection strength
+pricing:
+  standard_usd: 4800.0
+  pilot_usd: 2100.0
+  currency: USD
+  discount_policy: Listed price only; any discount requires written owner approval.
+evidence:
+- claim_id: sap-rule-coverage
+  statement: Maps every numbered business rule to executable holdout checks and blocks
+    release below 100% rule coverage.
+  file_path: evidence/audit_pack_spec.md
+  source_repo_ref: delivery-harness:src/harness/examiner/gate.py
+  measured_at: '2026-12-19'
+- claim_id: sap-z3-invariants
+  statement: Uses Z3 SMT proofs to verify boundary thresholds, refund caps, and proration
+    conservation across policy states.
+  file_path: evidence/week2/architecture_and_gate.md
+  source_repo_ref: delivery-harness:DESIGN.md
+  measured_at: '2026-12-19'
+- claim_id: sap-mutation-testing
+  statement: Runs targeted mutation tests to measure holdout suite strength (verified
+    at 3/5 killed mutants on Larkspur v1 & v3).
+  file_path: evidence/week2/friday_results_and_claims.md
+  source_repo_ref: delivery-harness:CLAIMS.md
+  measured_at: '2026-12-19'
+non_capabilities:
+- Does not build, deploy, or host production web applications.
+- Does not build native iOS or Android mobile applications.
+- Does not grant custom pricing or SLA changes without owner approval.
+delivery_channel:
+  channel_type: audit_contract_v1
+  service_name: Audit Pack Intake Service
+  endpoint_env_var: AUDIT_SERVICE_URL
+  tools:
+  - describe
+  - submit_order
+  - order_status
+capacity:
+  max_concurrent_pilots: 6
+  typical_lead_days: 3
+objections:
+- topic: no_stack_replacement
+  response: The Audit Pack delivers standalone rule matrices, Z3 invariant checks,
+    and mutation reports without replacing your hosting or CI stack.
+  evidence_claim_ids:
+  - sap-rule-coverage
+  - sap-z3-invariants

@@ -1,0 +1,120 @@
+[
+  {
+    "entry_id": "mem-10b701176db7",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-4345c2da3638",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "company_need",
+    "value": "credit expiry invariant audit",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-d18c4963333c",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "matched_product_id",
+    "value": "schema-audit-pack",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-cd82658171b3",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "schema-audit-pack",
+      "pilot_usd": 1800.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": "mem-2478dde14cae",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-87fdacf47f3d",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": "mem-b4ba0502772e",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-2478dde14cae",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "schema-audit-pack",
+      "pilot_usd": 1800.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-b4ba0502772e",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "last_contacted_at",
+    "value": "2026-12-28T14:05:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-85905c56f98f",
+    "scope": "prospect_person",
+    "subject_id": "team-30-beacon",
+    "key": "followup_count",
+    "value": 1,
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

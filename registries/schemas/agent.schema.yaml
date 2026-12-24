@@ -1,0 +1,49 @@
+schema_version: "1.0"
+kind: agent_registry_schema
+description: >
+  Schema for lead and specialist agents in the operator system.
+  The context_recipe field is mandatory on every agent record and is read
+  directly by context assembly before every turn.
+required_fields:
+  - id
+  - version
+  - kind
+  - owner
+  - role
+  - goal
+  - instructions
+  - model_budget
+  - tools
+  - allowed_policy_tiers
+  - memory_scopes
+  - triggers
+  - context_recipe
+field_constraints:
+  id: string slug
+  version: string
+  kind: enum [lead, specialist]
+  owner: string
+  role: string
+  goal: string
+  instructions: string
+  model_budget:
+    model: string
+    max_tokens_per_step: integer > 0
+    max_cost_usd_per_day: float > 0
+    max_turns_per_run: integer >= 1
+  tools: list[string]
+  allowed_policy_tiers: list[enum [act, act_and_tell_owner, wait_for_owner_approval, never]]
+  memory_scopes:
+    read: list[enum [prospect_person, system_work, business]]
+    write: list[enum [prospect_person, system_work, business]]
+  triggers: list[string]
+  context_recipe:
+    required_subfields:
+      - inputs: list[{name, source, form, max_tokens, single_source_of_truth}]
+      - total_max_tokens: integer > 0
+      - write_backs: list[{scope, target, fields}]
+      - exclusions: list[string]
+      - compaction_policy:
+          enabled: boolean
+          preserve_commitments: boolean
+          trigger_ratio: float (0.5..0.95)

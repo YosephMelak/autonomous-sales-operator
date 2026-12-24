@@ -1,0 +1,73 @@
+id: research-agent
+version: "1.0.0"
+kind: specialist
+owner: operator-team-research
+role: Prospect Research Specialist
+goal: >
+  Inspect prospect company profiles and person records, match their backlog and
+  constraints to an active registered product, verify opt-out state from single-source
+  memory, and emit schema-valid research briefs.
+instructions: >
+  Read company and person notes plus live prospect memory. Never relabel an opted-out
+  contact as open. Bind company_id, company_need, product_id, and target_person_id
+  explicitly using the canonical brief schema; never fall back to default text.
+model_budget:
+  model: deterministic-sim
+  max_tokens_per_step: 1200
+  max_cost_usd_per_day: 6.0
+  max_turns_per_run: 1
+tools:
+  - read_market_profile
+  - read_prospect_memory
+  - match_product_from_registry
+  - write_research_brief
+allowed_policy_tiers:
+  - act
+  - never
+memory_scopes:
+  read:
+    - prospect_person
+    - business
+  write:
+    - prospect_person
+    - system_work
+triggers:
+  - queue.pipeline_job
+  - prospect.discovered
+context_recipe:
+  inputs:
+    - name: target_prospect_record
+      source: market_catalog
+      form: structured_company_and_person
+      max_tokens: 400
+      single_source_of_truth: true
+    - name: prospect_optout_and_history
+      source: prospect_memory
+      form: latest_status_and_facts
+      max_tokens: 250
+      single_source_of_truth: true
+    - name: active_products_summary
+      source: product_registry
+      form: id_deliverables_non_capabilities
+      max_tokens: 350
+      single_source_of_truth: true
+  total_max_tokens: 1050
+  write_backs:
+    - scope: prospect_person
+      target: researched_facts
+      fields:
+        - company_need
+        - matched_product_id
+        - opt_out_verified
+    - scope: system_work
+      target: outreach_queue
+      fields:
+        - brief_schema_v2
+  exclusions:
+    - other_companies_threads
+    - billing_and_cost_ledgers
+    - secrets_store
+  compaction_policy:
+    enabled: true
+    preserve_commitments: true
+    trigger_ratio: 0.8

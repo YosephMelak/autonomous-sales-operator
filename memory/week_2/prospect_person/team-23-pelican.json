@@ -1,0 +1,120 @@
+[
+  {
+    "entry_id": "mem-d4a0bd21fa82",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "researched",
+    "value": true,
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-a232c4b8724b",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "company_need",
+    "value": "missed-drop refund portal",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-f24cbc59b544",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "matched_product_id",
+    "value": "delivery-harness",
+    "source": "research-agent",
+    "created_at": "2026-12-21T09:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-0585eaec8b8c",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": "mem-6a78aef454ec",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-633d85ce288c",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:10:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:10:00Z",
+    "replaced_by": "mem-4ce375763adb",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-6a78aef454ec",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-4ce375763adb",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "last_contacted_at",
+    "value": "2026-12-28T14:05:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-e2e95815eb9a",
+    "scope": "prospect_person",
+    "subject_id": "team-23-pelican",
+    "key": "followup_count",
+    "value": 1,
+    "source": "outreach-agent",
+    "created_at": "2026-12-28T14:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  }
+]

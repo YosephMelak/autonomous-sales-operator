@@ -41,7 +41,7 @@ context_recipe:
     - name: owner_goal_and_rules
       source: owner_registry
       form: structured_summary
-      max_tokens: 350
+      max_tokens: 600
       single_source_of_truth: true
     - name: pipeline_and_goal_metrics
       source: work_memory
@@ -53,7 +53,7 @@ context_recipe:
       form: last_3_forecasts
       max_tokens: 300
       single_source_of_truth: true
-  total_max_tokens: 1100
+  total_max_tokens: 1300
   write_backs:
     - scope: system_work
       target: forecasts_and_reports

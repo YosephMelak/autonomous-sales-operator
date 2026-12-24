@@ -49,9 +49,9 @@ context_recipe:
     - name: active_products_summary
       source: product_registry
       form: id_deliverables_non_capabilities
-      max_tokens: 350
+      max_tokens: 800
       single_source_of_truth: true
-  total_max_tokens: 1050
+  total_max_tokens: 1450
   write_backs:
     - scope: prospect_person
       target: researched_facts

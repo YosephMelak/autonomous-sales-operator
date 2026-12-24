@@ -11,6 +11,7 @@ target_audience: >
   Engineering and operations teams (8-100 staff) with backlogged internal or client
   workflow tools (dispatch boards, clinic intake, client portals) needing fast,
   rule-verified software delivery.
+match_keywords: [board, portal, workflow, scheduler, queue, tracker, tool, integration]
 deliverables:
   - Structured multi-wave discovery with logged Q&A transcripts (conversations/)
   - Versioned MOLD.yaml & MOLD.md mapping every rule to source citations

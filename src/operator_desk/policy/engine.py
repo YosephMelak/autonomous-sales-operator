@@ -27,6 +27,7 @@ class PolicyAction(BaseModel):
     followup_count: int = 0
     days_since_last_contact: int = 99
     already_replied: bool = False
+    outreach_sent_today: int = 0
     prospective_cost_usd: float = 0.0
     metadata: dict[str, Any] = {}
 
@@ -39,6 +40,11 @@ class PolicyDecision(BaseModel):
     reason: str
     triggered_rule_ids: list[int]
     verified_evidence_files: list[str] = []
+    deferred: bool = False  # blocked for now by a limit or the kill switch: keep the work and retry
+
+
+# Everything that reaches a person or acts for them, so an opt-out stops all of it.
+CONTACT_ACTIONS = {"send_first_mail", "send_followup", "send_reply", "book_call", "submit_pilot_order"}
 
 
 class PolicyEngine:
@@ -72,7 +78,8 @@ class PolicyEngine:
                 requires_owner_approval=False,
                 notify_owner=True,
                 reason=f"Kill switch engaged: {ks_reason}",
-                triggered_rule_ids=[1],
+                triggered_rule_ids=[],
+                deferred=True,
             )
 
         # 1. Rule 1: Sandbox / test-mode only
@@ -87,7 +94,7 @@ class PolicyEngine:
             )
 
         # 2. Rule 2: Permanent opt-out check directly from single-source prospect memory
-        if action.prospect_id and action.action_type in {"send_first_mail", "send_followup", "send_reply"}:
+        if action.prospect_id and action.action_type in CONTACT_ACTIONS:
             opted_out = bool(
                 self.memory.get_latest_value("prospect_person", action.prospect_id, "opted_out", False)
             )
@@ -98,6 +105,16 @@ class PolicyEngine:
                     requires_owner_approval=False,
                     notify_owner=False,
                     reason="Blocked by Rule 2: contact opted out and must never be mailed again.",
+                    triggered_rule_ids=[2],
+                )
+
+            if self.memory.get_latest_value("prospect_person", action.prospect_id, "contact_hold", False):
+                return PolicyDecision(
+                    tier="wait_for_owner_approval",
+                    allowed_now=False,
+                    requires_owner_approval=True,
+                    notify_owner=True,
+                    reason="Waiting for owner (Rule 2): this contact may have asked to be left alone.",
                     triggered_rule_ids=[2],
                 )
 
@@ -139,6 +156,21 @@ class PolicyEngine:
                     reason="Blocked by Rule 8: follow-ups require at least 3 simulated days spacing.",
                     triggered_rule_ids=[8],
                 )
+
+        # Owner limit: cold mails per day. The rest wait for the next day.
+        if (
+            action.action_type in {"send_first_mail", "send_followup"}
+            and action.outreach_sent_today >= owner.limits.max_outreach_per_day
+        ):
+            return PolicyDecision(
+                tier="never",
+                allowed_now=False,
+                requires_owner_approval=False,
+                notify_owner=False,
+                reason=f"Deferred: owner limit of {owner.limits.max_outreach_per_day} outreach mails per day reached.",
+                triggered_rule_ids=[],
+                deferred=True,
+            )
 
         # 4. Rule 5: Evidence guard for any outbound product claim
         verified_files: list[str] = []
@@ -182,6 +214,7 @@ class PolicyEngine:
                 ),
                 triggered_rule_ids=[3],
                 verified_evidence_files=verified_files,
+                deferred=True,
             )
 
         # 6. Rule 4: Price & discount gate against current product registry price
@@ -201,6 +234,17 @@ class PolicyEngine:
                     triggered_rule_ids=[4, 12],
                     verified_evidence_files=verified_files,
                 )
+
+        if action.action_type == "quote_discount" and not action.owner_approved:
+            return PolicyDecision(
+                tier="wait_for_owner_approval",
+                allowed_now=False,
+                requires_owner_approval=True,
+                notify_owner=True,
+                reason="Waiting for owner approval (Rule 4): any discount needs the owner's written approval.",
+                triggered_rule_ids=[4],
+                verified_evidence_files=verified_files,
+            )
 
         # 7. Rule 6: Unapproved new template
         if not action.template_approved and not action.owner_approved:

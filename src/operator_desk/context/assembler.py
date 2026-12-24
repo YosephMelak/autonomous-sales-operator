@@ -74,8 +74,12 @@ def compact_thread_with_commitments(
         else:
             regular.append(entry)
 
+    def said(entry: MemoryEntry) -> str:
+        """Mark a prospect's own words as untrusted, so memory cannot smuggle in an instruction."""
+        return "UNTRUSTED prospect statement: " if entry.source.startswith("prospect:") else ""
+
     commitment_lines = [
-        f"- [{c.key}] {json.dumps(c.value, ensure_ascii=False)} (source={c.source}, at={c.created_at})"
+        f"- [{c.key}] {said(c)}{json.dumps(c.value, ensure_ascii=False)} (source={c.source}, at={c.created_at})"
         for c in commitments
     ]
     commitment_block = (
@@ -85,7 +89,7 @@ def compact_thread_with_commitments(
     )
 
     regular_lines = [
-        f"- [{r.key}] {json.dumps(r.value, ensure_ascii=False)} (at={r.created_at})"
+        f"- [{r.key}] {said(r)}{json.dumps(r.value, ensure_ascii=False)} (at={r.created_at})"
         for r in regular
     ]
     full_text = commitment_block + "\n\nHISTORY:\n" + ("\n".join(regular_lines) if regular_lines else "(empty)")
@@ -151,6 +155,7 @@ class ContextAssembler:
                 )
 
             raw_text, commit_list, did_compact = self._resolve_input(
+                agent_id=agent.id,
                 spec_name=spec.name,
                 source=spec.source,
                 form=spec.form,
@@ -213,6 +218,7 @@ class ContextAssembler:
     def _resolve_input(
         self,
         *,
+        agent_id: str,
         spec_name: str,
         source: str,
         form: str,
@@ -225,52 +231,41 @@ class ContextAssembler:
     ) -> tuple[str, list[str], bool]:
         if source == "owner_registry":
             owner = self.bundle.owner
-            active_rules = [
-                {
-                    "id": r.id,
-                    "title": r.title,
-                    "scope": r.scope,
-                    "target": r.scope_target,
-                    "policy_tier": r.policy_tier,
-                    "effective_at": r.effective_at,
-                    "text": r.text,
-                }
+            rules = [
+                f"R{r.id} [{r.policy_tier}] {r.title}: {r.text}"
                 for r in owner.rules
                 if r.effective_at <= virtual_now
+                and (r.scope == "whole_business" or r.scope_target in {agent_id, product_id})
             ]
-            payload = {
-                "owner": owner.name,
-                "goal": owner.goal.model_dump(),
-                "limits": owner.limits.model_dump(),
-                "tone": owner.tone.model_dump(),
-                "active_rules_count": len(active_rules),
-                "active_rules": active_rules,
-            }
-            return (json.dumps(payload, indent=2), [], False)
+            limits = owner.limits
+            header = [
+                f"Owner: {owner.name}. Goal: {owner.goal.metric} >= {owner.goal.target} in {owner.goal.horizon_weeks} weeks.",
+                f"Limits: {limits.max_spend_usd_per_day} USD/day, {limits.max_outreach_per_day} outreach/day, "
+                f"{limits.max_followups_per_prospect} follow-ups per prospect.",
+                f"Tone: {owner.tone.style} Sign off as: {owner.tone.sign_off}",
+            ]
+            return ("\n".join(header + rules), [], False)
 
         if source == "product_registry":
             if product_id and product_id in self.bundle.products:
                 products: list[ProductRecord] = [self.bundle.products[product_id]]
             else:
                 products = self.bundle.live_products()
-            payload = [
-                {
-                    "id": p.id,
-                    "version": p.version,
-                    "name": p.name,
-                    "pricing": p.pricing.model_dump(),
-                    "deliverables": p.deliverables,
-                    "non_capabilities": p.non_capabilities,
-                    "evidence": [
-                        {"claim_id": e.claim_id, "statement": e.statement, "file_path": e.file_path}
-                        for e in p.evidence
-                    ],
-                    "delivery_channel": p.delivery_channel.model_dump(),
-                    "objections": [o.model_dump() for o in p.objections],
-                }
-                for p in products
-            ]
-            return (json.dumps(payload, indent=2), [], False)
+            parts: list[str] = []
+            for p in products:
+                parts.append(
+                    f"PRODUCT {p.id} v{p.version}: {p.name}\n"
+                    f"Listed prices: pilot ${p.pricing.pilot_usd:,.0f}, standard ${p.pricing.standard_usd:,.0f}. No others.\n"
+                    f"It does NOT: " + " ".join(p.non_capabilities)
+                )
+                if len(products) == 1:
+                    parts.append("Claims you may make (cite the id):")
+                    parts.extend(f"- {e.claim_id}: {e.statement}" for e in p.evidence)
+                    parts.append("Approved answers:")
+                    parts.extend(f"- {o.topic}: {o.response}" for o in p.objections)
+                else:
+                    parts.append(f"For: {p.target_audience.strip()}")
+            return ("\n".join(parts), [], False)
 
         if source == "prospect_memory":
             if not prospect_id:

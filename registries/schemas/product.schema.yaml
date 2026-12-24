@@ -26,6 +26,7 @@ field_constraints:
   name: string, non-empty
   summary: string
   target_audience: string
+  match_keywords: list[string], optional (words in a prospect need that point to this product)
   deliverables: list[string], min 1
   pricing:
     standard_usd: float > 0

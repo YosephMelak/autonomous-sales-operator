@@ -4,9 +4,15 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
 import uuid
 from pathlib import Path
 from typing import Any
+
+
+# Locks and claimed jobs belong to a process that can die. Leases use the real clock, because
+# simulated time says nothing about whether a process is alive. Longer than any one model turn.
+LEASE_SECONDS = 180.0
 
 
 class OperatorStore:
@@ -48,7 +54,8 @@ class OperatorStore:
                 CREATE TABLE IF NOT EXISTS job_locks (
                     lock_key TEXT PRIMARY KEY,
                     owner_run_id TEXT NOT NULL,
-                    acquired_at TEXT NOT NULL
+                    acquired_at TEXT NOT NULL,
+                    lease_expires REAL NOT NULL DEFAULT 0
                 );
 
                 CREATE TABLE IF NOT EXISTS work_queue (
@@ -60,6 +67,7 @@ class OperatorStore:
                     attempts INTEGER NOT NULL DEFAULT 0,
                     max_attempts INTEGER NOT NULL DEFAULT 3,
                     dead_letter_reason TEXT,
+                    lease_expires REAL NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
@@ -136,6 +144,10 @@ class OperatorStore:
                 );
                 """
             )
+            for table in ("job_locks", "work_queue"):  # databases created before leases existed
+                columns = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
+                if "lease_expires" not in columns:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN lease_expires REAL NOT NULL DEFAULT 0")
             conn.execute(
                 """
                 INSERT OR IGNORE INTO kill_switch (id, engaged, reason, updated_by, updated_at)
@@ -241,10 +253,19 @@ class OperatorStore:
             return cur.rowcount == 1
 
     def acquire_lock(self, lock_key: str, owner_run_id: str, acquired_at: str) -> bool:
+        """Take the lock, or take it over if its holder's lease has run out (the process died)."""
+        now = time.time()
         with self._connect() as conn:
             cur = conn.execute(
-                "INSERT OR IGNORE INTO job_locks (lock_key, owner_run_id, acquired_at) VALUES (?, ?, ?)",
-                (lock_key, owner_run_id, acquired_at),
+                """
+                INSERT INTO job_locks (lock_key, owner_run_id, acquired_at, lease_expires) VALUES (?, ?, ?, ?)
+                ON CONFLICT(lock_key) DO UPDATE SET
+                    owner_run_id = excluded.owner_run_id,
+                    acquired_at = excluded.acquired_at,
+                    lease_expires = excluded.lease_expires
+                WHERE job_locks.lease_expires < ?
+                """,
+                (lock_key, owner_run_id, acquired_at, now + LEASE_SECONDS, now),
             )
             return cur.rowcount == 1
 
@@ -285,6 +306,7 @@ class OperatorStore:
 
     def claim_pending_jobs(self, queue_name: str, limit: int = 50) -> list[dict[str, Any]]:
         with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")  # two workers must not claim the same job
             rows = conn.execute(
                 """
                 SELECT * FROM work_queue
@@ -297,8 +319,8 @@ class OperatorStore:
             jobs = []
             for r in rows:
                 conn.execute(
-                    "UPDATE work_queue SET status = 'in_flight', attempts = attempts + 1 WHERE job_id = ?",
-                    (r["job_id"],),
+                    "UPDATE work_queue SET status = 'in_flight', attempts = attempts + 1, lease_expires = ? WHERE job_id = ?",
+                    (time.time() + LEASE_SECONDS, r["job_id"]),
                 )
                 jobs.append(
                     {
@@ -317,6 +339,32 @@ class OperatorStore:
                 "UPDATE work_queue SET status = 'done', updated_at = ? WHERE job_id = ?",
                 (updated_at, job_id),
             )
+
+    def defer_job(self, job_id: str, updated_at: str) -> None:
+        """Put a claimed job back untouched; waiting for a limit is not a failed attempt."""
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE work_queue SET status = 'pending', attempts = MAX(attempts - 1, 0), updated_at = ?
+                WHERE job_id = ?
+                """,
+                (updated_at, job_id),
+            )
+
+    def requeue_abandoned_jobs(self, updated_at: str) -> int:
+        """Return jobs claimed by a process that died to the queue, or dead-letter repeat offenders."""
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                UPDATE work_queue
+                SET status = CASE WHEN attempts >= max_attempts THEN 'dead_letter' ELSE 'pending' END,
+                    dead_letter_reason = CASE WHEN attempts >= max_attempts THEN 'abandoned by crashed workers' END,
+                    updated_at = ?
+                WHERE status = 'in_flight' AND lease_expires < ?
+                """,
+                (updated_at, time.time()),
+            )
+            return cur.rowcount
 
     def fail_or_dead_letter_job(self, job_id: str, reason: str, updated_at: str) -> str:
         with self._connect() as conn:
@@ -417,6 +465,27 @@ class OperatorStore:
                 return (str(row["message_id"]), False)
             return (msg_id, True)
 
+    def has_mail(self, idempotency_key: str) -> str | None:
+        """Return the message id if this mail was already saved."""
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT message_id FROM mail_sandbox WHERE idempotency_key = ?", (idempotency_key,)
+            ).fetchone()
+            return str(row["message_id"]) if row else None
+
+    def count_outreach(self, sim_day: str) -> int:
+        """First mails and follow-ups sent on one simulated day. Answers to replies do not count."""
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT COUNT(*) AS c FROM mail_sandbox
+                WHERE direction = 'outbound' AND substr(virtual_now, 1, 10) = ?
+                  AND (idempotency_key LIKE 'first:%' OR idempotency_key LIKE 'followup:%')
+                """,
+                (sim_day,),
+            ).fetchone()
+            return int(row["c"])
+
     def list_sandbox_mails(self, prospect_id: str | None = None, direction: str | None = None) -> list[dict[str, Any]]:
         query = "SELECT * FROM mail_sandbox WHERE 1=1"
         params: list[Any] = []
@@ -444,6 +513,7 @@ class OperatorStore:
     ) -> tuple[str, bool]:
         """Enqueue owner approval idempotently per (deal_id, kind)."""
         with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute(
                 "SELECT approval_id FROM approvals_queue WHERE deal_id = ? AND kind = ?",
                 (deal_id, kind),

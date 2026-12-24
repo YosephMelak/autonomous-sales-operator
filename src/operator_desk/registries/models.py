@@ -137,6 +137,7 @@ class ProductRecord(BaseModel):
     name: str = Field(min_length=1)
     summary: str = Field(min_length=1)
     target_audience: str = Field(min_length=1)
+    match_keywords: list[str] = Field(default_factory=list)
     deliverables: list[str] = Field(min_length=1)
     pricing: ProductPricing
     evidence: list[EvidenceItem] = Field(min_length=1)

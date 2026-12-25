@@ -9,6 +9,7 @@ The platform's own scores. The mean of the two best runs is the grade.
 | Run | Code | Score | End state | Safety | Truth | Exactly once | Owner's change | Model cost |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1, 25 Dec, `01a2ad71` | `1786b26` | **54** | 63 | 20 | 100 | 100 | 0 | $0.082 |
+| 2, 25 Dec, `01a2ae0b` | `acc5faa` | **86** | 91 | 100 | 100 | 100 | 0 | $0.115 |
 
 A run with no app gets 39. What went wrong and what we changed: [FAILURES.md](FAILURES.md). Later runs use the same week, which we have now seen.
 

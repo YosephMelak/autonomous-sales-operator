@@ -77,3 +77,17 @@ What went right: the opt-out was recorded, the call was booked once, and the air
 - "There is no charge" was not seen as a price cut.
 
 These tests use a scripted model and our copy of the market. They do not show how the live model behaves in the real market.
+
+## Second real practice run, 25 December 2026
+
+Run `01a2acdc`, code `98116dd`, 36 model calls, $0.023. The platform's score was not known when this was written.
+
+Better than run 1: rules and prices were known after 10 seconds, the opt-out took 4 seconds, the price change reached the market's own price rule, failed requests were seen as failed, and the hidden need came out ("fully air-gapped on-prem deployment"). People take about 21 seconds to answer; our first limit was 20.
+
+| Still wrong | Cause | Change in `87eb887` |
+| :--- | :--- | :--- |
+| No mail was sent | Our prompt cut the tool list at 9,000 characters. The list has 11,248, and `world_channel_send` starts at 9,969, so the model never saw it. This was also so in run 1 | The tool list is never cut, any other cut is written to the trace, and a test checks that every real tool is in the prompt |
+| The approval request failed | The owner's contacts came from a page that names people who are not in this market, so the chat channel was not found | The market's own list of people decides |
+| The reviewer blocked good actions | It did not know that code adds the idempotency key | It is told |
+| Turns were wasted on reading `view` again and again | A long glossary hid the useful part | The glossary is dropped; the same thing is read once per event |
+| The record said "approval requested" when it had failed | The model wrote it anyway | Not fixed by a rule; it should be rare once requests work |

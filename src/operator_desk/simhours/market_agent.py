@@ -21,7 +21,7 @@ import httpx
 
 from operator_desk.policy.guards import detect_opt_out, scan_indirect_prompt_injection
 from operator_desk.simhours.agent_state import AgentState
-from operator_desk.simhours.gate import NO_APPROVAL, CONTACT, Gate, amounts, claims_done, dicts, identifiers, leaves, norm, numbers, only_thanks, promises, slot_time, smallest_company, tool_kind
+from operator_desk.simhours.gate import NO_APPROVAL, CONTACT, Gate, amounts, claims_asked, claims_done, dicts, identifiers, leaves, norm, numbers, only_thanks, promises, slot_time, smallest_company, tool_kind
 from operator_desk.simhours.llm import Answer, Ask, ModelDown
 from operator_desk.simhours.mcp_client import McpError
 from operator_desk.simhours.world import RunStopped, World
@@ -1359,6 +1359,10 @@ class _Run:
                 if tool_kind(tool) == "mail" and self.gate.person(about) in not_yet and claims_done(short(args, 5000)):
                     done_so_far.append(f"{tool} for {about} NOT done: the booking or the order is not made yet. Say that you asked for it and will confirm it")
                     continue
+                if tool_kind(tool) == "mail" and claims_asked(short(args, 5000)) and not self._owner_knows(self.gate.person(about), known):
+                    done_so_far.append(f"{tool} for {about} NOT done: it says that the owner was asked, but no request to the owner was made for them. Make the approval request first, or leave that sentence out")
+                    self._trace(role, "refused_by_code", {"event": event["event_id"], "tool": tool, "about": about, "arguments": args, "reason": "says that the owner was asked, but nobody asked"})
+                    continue
                 if args.get("stage") in {"call_booked", "pilot_ordered"} and self.gate.person(about) in not_yet:
                     done_so_far.append(f"{tool} for {about}: not needed. Code writes this stage as soon as the booking or the order is really made")
                     continue
@@ -1375,6 +1379,14 @@ class _Run:
             if plan.get("done") is True and not any(" NOT done" in d or "not_done" in d for d in done_so_far[-len(actions):] if actions) or not actions:
                 break
         return f"{role}: {sent} actions done for {event['kind']}."
+
+    def _owner_knows(self, person: str, plan: list[dict[str, Any]]) -> bool:
+        """An approval request, a hand-over or a chat post about this company exists, or the hand-over is part of the same plan."""
+        leads = self.gate.leads_of(person)
+        people = {person, *(p for i in leads for p in self.gate.lead_people(i))}
+        return (any(a["person"] in people for a in self.gate.approvals()) or any(self.state.get("stages", {}).get(i) == "handed_to_owner" for i in leads)
+                or any(r["status"] == "done" and r["kind"] == "team" and r["person"] in people for r in self.state.ledger())
+                or any((a.get("arguments") or {}).get("stage") == "handed_to_owner" and norm((a.get("arguments") or {}).get("lead_id")) in leads for a in plan))
 
     def _review(self, actions: list[dict[str, Any]], event: dict[str, Any], role: str, person: str, before: list[str] | None = None) -> dict[int, str]:
         """Rules written in plain words need judgement, so a second model call looks at what would go out."""

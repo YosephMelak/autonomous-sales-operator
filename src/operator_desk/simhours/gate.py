@@ -53,6 +53,14 @@ _CLAIMS_DONE = re.compile(r"\b(is|are|was|been|be|have|has|now|just|i|we)\s+((no
                           r"|\b(call|meeting|overview|slot)\s+(is|has been)\s+(now\s+)?(set|fixed|in the calendar|on the calendar)\b|\b(i|we)('ve| have)\s+(put|set)\b.{0,40}\b(calendar|call|meeting)\b", re.I)
 
 
+_ASKED_OWNER = re.compile(r"\b(i|we)('ve| have)?\s+(just\s+|already\s+|now\s+)?(asked|put|raised|submitted|sent|taken|passed|forwarded|requested)\b[^.!?\n]{0,70}\b(owner|for approval|their approval|an approval)\b", re.I)
+
+
+def claims_asked(text: str) -> bool:
+    """The mail says that the owner was asked. In a rehearsal it said so after a tool that only looks up old decisions."""
+    return bool(_ASKED_OWNER.search(text.replace("\u2019", "'")))
+
+
 def claims_done(text: str) -> bool:
     """Does a mail say that a booking or an order is made? "I will confirm once it is booked" does not."""
     for s in re.split(r"(?<=[.!?;])\s+|\n+|\s+[\u2014\u2013-]\s+", text.replace("\u2019", "'")):

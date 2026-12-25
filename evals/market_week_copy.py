@@ -136,6 +136,8 @@ class MarketWeekCopy(PracticeCopy):
             return {"error": "service_unavailable", "status": 503}
         if name == "calendar_book_call" and self.stage.get(a["lead_id"]) == "opted_out":
             return {"error": "lead_not_qualified"}
+        if name == "crm_request_discount":  # it only looks up a decision; the real market answers with this error
+            return {"error": "owner_decision_required"}
         return super()._service(name, a)
 
     def advance(self, hours: int) -> None:

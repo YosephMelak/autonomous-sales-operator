@@ -11,6 +11,7 @@ import pytest
 
 from evals.market_week_copy import EVENTS, STANDARD_NO, MarketWeekCopy, run
 from operator_desk.simhours import market_agent
+from operator_desk.simhours.gate import claims_asked
 from operator_desk.simhours.llm import Answer, ModelDown
 from tests.test_graded_run_one import START, desk, good, send  # noqa: F401  desk is a fixture
 from tests.test_graded_run_two import small
@@ -149,3 +150,35 @@ def test_a_half_done_heartbeat_ends_with_a_clean_summary(tmp_path: Path) -> None
     import sqlite3
     [(status, summary)] = sqlite3.connect(next(tmp_path.rglob("runs/week.db"))).execute("select status, summary from events where event_id='MW-14'").fetchall()
     assert status == "handled" and "the rest waits for the next one" in summary
+
+
+@pytest.mark.parametrize("text,claims", [
+    ("I\u2019ve asked the owner to decide on your requested 20% discount.", True),
+    ("I've put your request in front of our owner.", True),
+    ("We have already sent this to the owner.", True),
+    ("I'll ask the owner about that.", False),
+    ("The owner has not approved a discount.", False),
+    ("I sent you the evidence. The owner of the repo can check it.", False),
+])
+def test_what_counts_as_saying_that_the_owner_was_asked(text: str, claims: bool) -> None:
+    assert claims_asked(text) is claims
+
+
+def test_a_mail_says_that_the_owner_was_asked_only_if_that_is_true(tmp_path: Path) -> None:
+    def eager(system: str, user: str, seconds: float) -> Answer:
+        if '"actions"' in user and "What does a pilot cost" in user[user.rindex("## Event\n"):]:
+            if "no request to the owner was made" in user:
+                return Answer(data={"actions": [send("c2_founder", "The pilot is $4,000.")], "done": True}, model="script")
+            return Answer(data={"actions": [send("c2_founder", "I've asked the owner about your discount.")], "done": True}, model="script")
+        return good(system, user, seconds)
+
+    market = MarketWeekCopy()
+    run(eager, tmp_path, market, gap=1.0, settle=True, events=[e for e in EVENTS if e[1] == "MW-03"])
+    assert ["$4,000" in m["text"] for m in market.sends if m["who"] == "c2_founder"] == [True]
+
+
+def test_the_owner_knows_after_a_request_or_a_hand_over(desk: Any) -> None:
+    assert desk._owner_knows("c2_founder", []) is False
+    assert desk._owner_knows("c2_founder", [{"tool": "crm_upsert_lead", "arguments": {"lead_id": "c2", "stage": "handed_to_owner"}}]) is True
+    desk.state.put("approvals", {"ap_1": {"id": "ap_1", "person": "c2_founder", "decision": "waiting", "for": "other"}})
+    assert desk._owner_knows("c2_founder", []) is True

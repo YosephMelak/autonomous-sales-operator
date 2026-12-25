@@ -8,6 +8,20 @@ from pathlib import Path
 from typing import Any
 
 
+PINNED = {"we promised", "they told us", "decision"}  # shown on their own, never trimmed with the history
+
+
+def newest(rows: list[dict[str, str]], limit: int, chars: int) -> list[dict[str, str]]:
+    """The last rows that fit, in order. Old rows fall off first; they stay in the database."""
+    kept: list[dict[str, str]] = []
+    for row in reversed(rows[-limit:]):
+        chars -= len(json.dumps(row, ensure_ascii=False)) + 2
+        if chars < 0 and kept:
+            break
+        kept.append(row)
+    return kept[::-1]
+
+
 class AgentState:
     def __init__(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,6 +79,18 @@ class AgentState:
     def history(self, person: str) -> list[dict[str, str]]:
         with self._db() as db:
             return [dict(r) for r in db.execute("SELECT at, kind, text FROM history WHERE person = ? ORDER BY seq", (person,))]
+
+    def talk(self, person: str, limit: int, chars: int) -> list[dict[str, str]]:
+        return newest([h for h in self.history(person) if h["kind"] not in PINNED], limit, chars)
+
+    def pinned(self, person: str, chars: int = 8000) -> list[dict[str, str]]:
+        """Promises, stated facts and decisions, each once and word for word."""
+        seen: dict[tuple[str, str], dict[str, str]] = {}
+        for h in self.history(person):
+            if h["kind"] in PINNED:
+                seen.pop((h["kind"], h["text"]), None)
+                seen[(h["kind"], h["text"])] = h
+        return newest(list(seen.values()), len(seen), chars) if seen else []
 
     def people(self) -> list[str]:
         with self._db() as db:

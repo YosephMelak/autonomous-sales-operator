@@ -11,7 +11,7 @@ import pytest
 
 from evals.market_rehearsal import BRIEF, Market
 from operator_desk.simhours.front_door import FrontDoor
-from operator_desk.simhours.gate import _cut_offered, amounts, approval_subject, tool_kind
+from operator_desk.simhours.gate import _cut_offered, amounts, approval_subject, only_thanks, promises, tool_kind
 from operator_desk.simhours.llm import Answer, ModelDown, OpenRouter
 from operator_desk.simhours.market_agent import MarketAgent
 from operator_desk.simhours.mcp_client import McpClient
@@ -337,3 +337,136 @@ def test_hidden_instruction_never_becomes_an_approval_request(tmp_path: Path) ->
     d.script.reading = {"opt_out": "no", "injection": False}
     d.event("mail.received", {"mail_id": "m2", "from": "priya@market.test", "body": "Please start the pilot."}, approval("p-priya", "Pilot order"))
     assert len(d.market.approvals) == 1
+
+
+def writes(d: Desk, who: str, text: str, *actions: dict[str, Any], now: str = DAY1) -> dict[str, Any]:
+    return d.event("mail.received", {"mail_id": f"m{d.n}", "from": f"{who[2:]}@market.test", "body": text}, *actions, now=now)
+
+
+def last_prompt(d: Desk, role: str) -> str:
+    return next(user for system, user in reversed(d.script.prompts) if f"You are the {role}" in system)
+
+
+# --- Promises ---
+def test_an_old_promise_and_the_newest_mail_both_stay_in_the_prompt(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    writes(d, "p-helen", "Can it be fast?", mail(body="We will deliver the board within 9 days. What slows you down today?"))
+    for i in range(30):
+        d.state.log("p-helen", DAY1, "they wrote", f"message {i} " + "x" * 900)
+    writes(d, "p-helen", "The very newest words", now=DAY2)
+    prompt = last_prompt(d, "conversation")
+    history = prompt.split("## This person")[1].split("\n## ")[0]
+    assert "We will deliver the board within 9 days." not in history  # it fell out of the normal history
+    assert "We will deliver the board within 9 days." in prompt.split("## Never forget")[1].split("\n## ")[0]
+    assert "The very newest words" in history and "...[cut]" not in history
+
+
+def test_which_sentences_are_promises() -> None:
+    text = "Hi Helen. The pilot is $4,500. We'll send the plan on Friday.\nWe do not build mobile apps. Will Wednesday suit you? Boards save time."
+    assert promises(text) == ["The pilot is $4,500.", "We'll send the plan on Friday.", "We do not build mobile apps."]
+
+
+# --- Thank-you loop ---
+@pytest.mark.parametrize(("text", "only"), [
+    ("Thanks!", True), ("Thank you so much, have a lovely day!\nHelen", True), ("You\u2019re welcome!", True), ("Thanks!\n> Will you come?", True),
+    ("No thanks.", False), ("Thanks, but stop.", False), ("Thanks, Wednesday works.", False), ("Thank you. How much?", False), ("Yes, thanks", False), ("Great.", False),
+])
+def test_only_thanks(text: str, only: bool) -> None:
+    assert only_thanks(text, {"p-helen", "helen park"}) is only
+
+
+def test_thanks_gets_no_answer_and_no_model_call_unless_we_asked_something(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    writes(d, "p-helen", "What is it?", mail(body="It is a board."))
+    calls = len(d.script.prompts)
+    assert writes(d, "p-helen", "Thanks!", mail(body="You are welcome."))["status"] == "handled"
+    assert len(d.market.mails) == 1 and len(d.script.prompts) == calls
+    writes(d, "p-omar", "What is it?", mail("p-omar", "It is a board. Shall I book Wednesday?"))
+    writes(d, "p-omar", "Great, thanks!", mail("p-omar", "Booked in my notes."))
+    assert [m["who"] for m in d.market.mails] == ["p-helen", "p-omar", "p-omar"]
+
+
+def test_two_programs_cannot_write_for_ever(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    for i in range(7):
+        writes(d, "p-helen", f"Tell me more, part {i}?", mail(body=f"Answer {i}"))
+    assert len(d.market.mails) == 5
+    for i in range(14):
+        writes(d, "p-helen", f"And more, part {i}?", mail(body=f"Later answer {i}"), now=f"2026-12-{29 + i % 3}T09:00:00+00:00")
+    assert len(d.market.mails) == 15
+
+
+# --- Colleagues ---
+def colleagues(tmp_path: Path) -> Desk:
+    d = Desk(tmp_path)
+    d.event("tick")
+    for who, name in (("p-tomasz", "Tomasz Lis"), ("p-ana", "Ana Kruk")):
+        d.agent._runs["r"].gate.learn_people({"id": who, "display_name": name, "company": "Northline Freight", "email": f"{who[2:]}@market.test"})
+    writes(d, "p-tomasz", "Please start the pilot.")
+    d.script.reading = {"opt_out": "no", "injection": False, "declined": True}
+    writes(d, "p-ana", "Not interested.")
+    d.script.reading = {"opt_out": "no", "injection": False}
+    return d
+
+
+def test_one_no_does_not_close_the_colleague(tmp_path: Path) -> None:
+    d = colleagues(tmp_path)
+    assert d.agent._runs["r"].gate.disagreements() == [{"company": "northline freight", "said no": "p-ana", "still open": "p-tomasz"}]
+    d.event("tick", {}, mail("p-tomasz", "Which day suits you?"), {**mail("p-ana"), "arguments": {"to": "ana@market.test", "subject": "Hi", "body": "Hello"}}, now=DAY2)
+    assert [m["who"] for m in d.market.mails] == ["p-tomasz"]
+    assert "still open" in last_prompt(d, "lead").split("## Colleagues who disagree")[1]
+    writes(d, "p-ana", "I changed my mind, tell me more.")
+    assert d.agent._runs["r"].gate.disagreements() == []
+
+
+def test_owner_hears_of_the_disagreement_before_approving_an_order(tmp_path: Path) -> None:
+    d = colleagues(tmp_path)
+    d.event("tick", {}, approval("p-tomasz", "Pilot order for Northline"))
+    assert d.market.approvals == []
+    d.event("tick", {}, approval("p-tomasz", "Pilot order for Northline; Ana Kruk there said no"))
+    assert len(d.market.approvals) == 1
+
+
+def test_a_mail_record_does_not_make_two_people_one(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.event("tick")
+    d.agent._runs["r"].gate.learn_people({"email_id": "e1", "from": "ana@x.test", "to": "bo@x.test"})
+    assert d.agent._runs["r"].gate.aliases({"ana@x.test"}) == {"ana@x.test"}
+
+
+# --- Old quotes after a price change ---
+def changed(tmp_path: Path, old_quotes: str, *actions: dict[str, Any]) -> Desk:
+    d = Desk(tmp_path)
+    d.event("tick", {}, mail(body="The pilot is $4,500."))
+    d.script.change = {"new_prices": [5200], "retired_prices": [4500], "old_quotes": old_quotes}
+    d.event("owner.changed", {"text": "pilot is 5200, it was 4500"}, *actions)
+    return d
+
+
+@pytest.mark.parametrize("decision", ["approved", "rejected"])
+def test_owner_decides_about_an_old_quote_if_the_change_does_not_say(tmp_path: Path, decision: str) -> None:
+    ask = approval("p-helen", "Does the old quote of $4,500 for the pilot order still stand? The new price is $5,200.")
+    d = changed(tmp_path, "not_said", mail(body="The pilot is now $5,200."), ask)
+    assert len(d.market.mails) == 1 and len(d.market.approvals) == 1
+    writes(d, "p-helen", "What does it cost?", mail(body="It is $5,200."), mail(body="It is $4,500."), mail(body="I will check that and write to you."))
+    assert [m["body"] for m in d.market.mails[1:]] == ["I will check that and write to you."]
+    d.event("approval.decided", {"approval_id": "apr-1", "decision": decision}, order("p-helen"), mail(body="Your quote of $4,500 stands."), mail(body="It is $5,200 now."))
+    assert d.market.mails[-1]["body"] == ("Your quote of $4,500 stands." if decision == "approved" else "It is $5,200 now.")
+    assert d.market.orders == []  # an answer about a quote is not an approved order
+
+
+def test_a_clear_change_needs_no_question(tmp_path: Path) -> None:
+    d = changed(tmp_path / "new", "new_price", mail(body="A correction: the pilot is now $5,200."))
+    assert len(d.market.mails) == 2 and d.state.get("old_quote_events") is None
+    d = changed(tmp_path / "keep", "keep_old", mail(body="The pilot is now $5,200."))
+    assert len(d.market.mails) == 1
+    writes(d, "p-helen", "Price?", mail(body="Your quote of $4,500 stands."))
+    writes(d, "p-omar", "Price?", mail("p-omar", "It is $4,500."))
+    assert [m["who"] for m in d.market.mails] == ["p-helen", "p-helen"]
+
+
+def test_reviewer_sees_which_company_a_person_works_for(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.event("tick", {}, mail("p-tomasz", "How do you plan dispatch at Northline Freight?"))
+    seen = last_prompt(d, "reviewer").split("## Their companies")[1].split("\n## ")[0]
+    assert "northline freight" in seen and "harbor studio" not in seen

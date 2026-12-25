@@ -18,9 +18,9 @@ They are separate because the market's tools and rules are only known once a run
 | Agent | Role | Sees |
 | :--- | :--- | :--- |
 | `lead` | Plans, first mails, follow-ups, owner changes | Every prospect in short form |
-| `discovery` | Learns prices, rules, limits; questions the owner's people | Owner material only |
+| `discovery` | Learns prices, rules, limits; asks the owner's people, and in quiet moments each prospect, a fixed question | Owner material only |
 | `conversation` | Answers one person, books calls, accepts a no | That person only |
-| `delivery` | Carries out owner decisions, places approved orders | That person and the approval |
+| `delivery` | Carries out owner decisions; code places an approved order when product, price and week are clear | That person and the approval |
 | `reviewer` | Checks mails, calls and orders before the code gate | The action, rules, recent history, promises |
 
 **Registry engine.** Each agent is a YAML record in [registries/entries/agents/](registries/entries/agents/): `lead-agent` (plan, forecast, goal alerts), `research-agent` (matches a product, writes a brief), `outreach-agent` (checks and sends), `conversation-agent` (replies, opt-outs, calls, approvals) and `pilot-delivery-agent` (submits approved pilots, reports when live).

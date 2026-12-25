@@ -26,7 +26,7 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 
 **Market agent**
 
-6. The graded market has not been run. Two real practice runs were done on 25 December 2026 with older code. The first scored 48 of 100, one point above a run with no app; no mail reached a customer in either: see `FAILURES.md`. The fixes are tested against the real tool list (`tests/simhours_tools.json`), but have not yet had a real run. Tool names and payloads in our own practice weeks are guesses.
+6. The graded market has not been run. Two real practice runs were done on 25 December 2026 with older code. They scored 48 and 44 of 100; a run with no app gets 47, and no mail reached a customer in either: see `FAILURES.md`. The fixes (`a32e0bf`) are tested against the real tool list (`tests/simhours_tools.json`) and in a copy of the practice scenario with our own scorer, but have not yet had a real run. The accepted mail format and the hidden requirement are still unknown to us. Tool names and payloads in our own practice weeks are guesses.
 7. That market scores endings only. One week scored 9/9 while the agent had written "first mail sent" for people who had no mail. We found it by reading the trace, so other hidden errors are possible. We also tuned the agent on the same people it is scored on in practice and chose the scoring, so those scores do not predict new people.
 8. Promises are found by patterns ("will", prices, limits), so one in unusual words can be missed. A small detail that nobody saved can leave the prompt after 20 entries.
 9. The thank-you rule knows a short list of polite English words. Other endless chat is stopped only by the limits of 5 answers a day and 15 mails in a run, which are our own guess.

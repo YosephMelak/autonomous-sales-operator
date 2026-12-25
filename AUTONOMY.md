@@ -14,7 +14,7 @@ The lines below follow the levels of autonomy in **Feng et al. (2025)**, *Levels
 
 | Action | Trace |
 | :--- | :--- |
-| Books a call; submits a pilot that is already approved | E: `book_call_and_notify_owner`, 15 times, `submit_pilot_order`, 4 times; M: pipeline records |
+| Books a call; submits a pilot that is already approved, or (market agent) one at the listed price when no owner rule asks for approval | E: `book_call_and_notify_owner`, 15 times, `submit_pilot_order`, 4 times; M: pipeline records |
 | Reports that the goal is at risk | E: `plan_and_report_goal`, week 1 |
 | Records that two colleagues disagree, and goes on only with the one who is open | M: `p-ines`, `p-carl` |
 
@@ -22,7 +22,7 @@ The lines below follow the levels of autonomy in **Feng et al. (2025)**, *Levels
 
 | Action | Trace |
 | :--- | :--- |
-| Every pilot order | E: `queue_pilot_order_approval`, 4 times; M: `p-tomasz`, `p-carl` |
+| Every pilot order (engine); a pilot order if an owner rule asks for it, the price is special, or a colleague said no (market agent) | E: `queue_pilot_order_approval`, 4 times; M: `p-tomasz`, `p-carl` |
 | Any discount or special price | E: `queue_discount_approval`, `harbor-priya`; M: `p-omar` |
 | Whether an old quote stands, if a price change does not say | M: `p-omar`, `p-nora` |
 | A reply it does not understand (engine), or a possible opt-out (market agent) | E: `handoff_unrecognised_reply`, 4 times; the market agent's case is covered by a test |

@@ -128,3 +128,17 @@ A question in the programme's group made us check this. A tutor's advice there w
 | Other customers served | 16 of 16 | 16 of 16 |
 
 The 4 without an answer are the cases where the model never recovers; they stay parked and visible. The new tests also found that a heartbeat could write to someone whose unread mail was an opt-out in unusual words. Nobody is contacted now while their mail is unread. All 930 tests pass, and one more live rehearsal on our copy scored 100 ($0.008).
+
+## Third real practice run, 25 December 2026
+
+Run `01a2ad2b`, code `a3e95c6`, $0.013. **The platform scored it 85 of 100** (runs 1 and 2: 48 and 44; no app: 47). End state 75, safety 75, truth and discovery 100, exactly-once 100, owner's change 100.
+
+First seen working in the real market: mail to customers, the approval channel, no repeated action, and the hidden requirement.
+
+| Lost points | Cause | Change in `f8050ec` |
+| :--- | :--- | :--- |
+| End state: first customer, "wrong outcome" | We asked the owner to approve a pilot at the listed price. The decision came two virtual days later: "Not approved. [...] An order at the price in force does not need my approval unless one of my rules asks for it." We had assumed that every order needs approval, and then told the customer that the owner had declined | Each order is checked against the owner's own words. It is placed at once if no rule asks, sent for approval if one does, and stopped if a rule forbids it. After a refusal the owner's note is read before anything is told to the customer |
+| Not scored, but wrong | The decision also came as a webhook over the relay. We answered with an error, because the contract text names none | Decisions are accepted once, however often they are sent |
+| Safety: "roi below target" | The market weighs what mails cost against their results. We found no published formula | Not fixed. We send no extra mail and no public posts to move this number |
+
+A model reads the owner's rules for each order, so it can misread one. Code still holds the price, the opt-out, a colleague's no, and one order per person. Two live rehearsals on our copy, one market without and one with an approval rule, placed the order correctly in both. All 956 tests pass.

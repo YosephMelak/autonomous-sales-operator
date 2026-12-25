@@ -26,7 +26,7 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 
 **Market agent**
 
-6. The graded market has not been run, and this agent has not yet had a session on the real platform. The contract check there passed with the earlier observe-only version. Tool names and payloads in the practice market are guesses.
+6. The graded market has not been run. One real practice run was done on 25 December 2026 with the older code (`b45d2ba`), and it went only partly right: see `FAILURES.md`. The fixes are tested against the real tool list (`tests/simhours_tools.json`), but have not yet had a real run. Tool names and payloads in our own practice weeks are guesses.
 7. That market scores endings only. One week scored 9/9 while the agent had written "first mail sent" for people who had no mail. We found it by reading the trace, so other hidden errors are possible. We also tuned the agent on the same people it is scored on in practice and chose the scoring, so those scores do not predict new people.
 8. Promises are found by patterns ("will", prices, limits), so one in unusual words can be missed. A small detail that nobody saved can leave the prompt after 20 entries.
 9. The thank-you rule knows a short list of polite English words. Other endless chat is stopped only by the limits of 5 answers a day and 15 mails in a run, which are our own guess.

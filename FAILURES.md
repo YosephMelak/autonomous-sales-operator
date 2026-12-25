@@ -48,3 +48,19 @@ Round 6 had no failure. Round 8 is the "after" of round 7, and round 10 the "aft
 | A mail record naming sender and recipient could join two people into one | Those fields no longer identify a person | Test |
 
 Tests: [tests/test_market_agent.py](tests/test_market_agent.py).
+
+## First real practice run on Sim Hours, 25 December 2026
+
+Run `01a2ac9c`, code `b45d2ba`, six events, 23 model calls, $0.011. The platform's own score is not recorded here.
+
+What went right: the opt-out was recorded, the call was booked once, and the air-gap request was handed to the owner with the reason.
+
+| What went wrong | Cause | Change in `32c3a3f` |
+| :--- | :--- | :--- |
+| The pilot approval was never made, but the agent believed it was | The market answers `ok: true` with the refusal inside (`channel_unknown`) | The inner status counts; the owner's chat channel is found from the channel list |
+| The owner's rules and prices were not read at the start | They are in policy pages, not in the brief | All pages are read before selling and again after every owner change |
+| The first customer waited over 4 minutes | Every `ask_person` call passed our 20 s limit with no answer, and other calls waited meanwhile | Asking first is limited to 35 s; the rest waits for quiet moments and ends after two failures |
+| The new price was stored as 450000 | The market counts in cents | Amounts are kept in whole units |
+| The market's own price rule was not updated | The agent did not call `crm_apply_owner_policy` | Code calls it after every price change |
+| The person who asked about air-gap got no answer | The model only changed the record | The instructions now ask for the truthful mail first; not yet proven in a real run |
+| Run secrets were written to the local, git-ignored recording | Only the token was hidden | Everything except the address and expiry is hidden |

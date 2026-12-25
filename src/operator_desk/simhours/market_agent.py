@@ -1251,6 +1251,7 @@ class _Run:
             known.sort(key=lambda a: {"approval": 0, "call": 1, "order": 1, "record": 3}.get(tool_kind(a["tool"]), 2))
             asking_failed: set[str] = set()
             order_failed: set[str] = set()
+            call_refused: set[str] = set()
             not_yet: set[str] = set()  # a booking or an order that is not made; a mail may not say that it is
             for a in actions:
                 if a.get("tool") not in self.tools:
@@ -1284,6 +1285,9 @@ class _Run:
                 if tool_kind(tool) == "mail" and (self.gate.person(about) in asking_failed or says_order and self.gate.person(about) in order_failed):
                     done_so_far.append(f"{tool} for {about} NOT done: the request to the owner or the order did not go through, so do not say that it did. Fix that first")
                     continue
+                if tool_kind(tool) == "mail" and self.gate.person(about) in call_refused:
+                    done_so_far.append(f"{tool} for {about} NOT done: it was written before the booking was refused, see above. Write it again so that it fits what really happened")
+                    continue
                 if tool_kind(tool) == "mail" and self.gate.person(about) in not_yet and claims_done(short(args, 5000)):
                     done_so_far.append(f"{tool} for {about} NOT done: the booking or the order is not made yet. Say that you asked for it and will confirm it")
                     continue
@@ -1294,6 +1298,8 @@ class _Run:
                 down = isinstance(result, dict) and "service is down" in str(result.get("not_done"))
                 if tool_kind(tool) in {"call", "order"} and isinstance(result, dict) and "not_done" in result:
                     not_yet.add(self.gate.person(about))
+                    if tool_kind(tool) == "call" and not down:
+                        call_refused.add(self.gate.person(about))
                 if not down and tool_kind(tool) in {"approval", "order"} and isinstance(result, dict) and "not_done" in result and not re.search("already has this question|already placed", str(result["not_done"])):
                     (asking_failed if tool_kind(tool) == "approval" else order_failed).add(self.gate.person(about))
                 sent += not (isinstance(result, dict) and result.get("not_done"))

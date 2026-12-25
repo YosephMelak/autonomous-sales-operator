@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from evals.market_week_copy import EVENTS, STANDARD_NO, MarketWeekCopy, run
+from operator_desk.simhours.gate import claims_done
 from operator_desk.simhours.llm import Answer, ModelDown
 from tests.test_graded_run_one import START, desk, good, order, send  # noqa: F401  desk is a fixture
 
@@ -204,3 +205,37 @@ def test_a_customer_hears_once_that_the_order_is_placed(desk: Any) -> None:
         desk.state.settle(key, "done", "{}")
     said = desk._carry_out({"event_id": "d", "kind": "approval.decided", "virtual_now": START}, first, 1e12)
     assert "told already" in said and len(desk.state.ledger(kind="mail", person="c6_founder")) == 1
+
+
+@pytest.mark.parametrize("text,claims", [
+    ("I've booked a discovery call for day 5 at 14:00; if that time doesn't work, just tell me and I'll move it.", True),
+    ("I've booked a call for day 18 at 10:00 if that suits you.", True),
+    ("A call is set for day 5 at 14:00.", True),
+    ("I've put 20 minutes on the calendar for day 5.", True),
+    ("Your call is booked \u2014 if it doesn't suit, tell me.", True),
+    ("I'll book it once you say yes.", False),
+    ("Your call is confirmed as soon as the calendar is back.", False),
+    ("The booking has not been confirmed yet.", False),
+    ("Would day 5 at 14:00 suit you? If so, I will book it.", False),
+    ("No call is booked yet, so pick a time.", False),
+])
+def test_an_if_behind_the_claim_does_not_hide_it(text: str, claims: bool) -> None:
+    assert claims_done(text) is claims
+
+
+def test_a_mail_written_before_a_refused_booking_is_written_again(tmp_path: Path) -> None:
+    """A rehearsal told two customers that a call was booked, after code had refused the booking."""
+    def eager(system: str, user: str, seconds: float) -> Answer:
+        if "looping in our security lead" in user[user.rindex("## Event\n"):].lower() and "actions" in user and "You are the reviewer" not in system and "You read one message" not in system if "## Event\n" in user else False:
+            if "was written before the booking was refused" in user:
+                return Answer(data={"actions": [send("c3_vp_eng", "Would day 5 at 14:00 suit you for a call?")], "done": True}, model="script")
+            return Answer(data={"actions": [{"tool": "calendar_book_call", "arguments": {"lead_id": "c3", "slot": "d5-1400", "attendees": "x"}, "about": "c3_vp_eng"},
+                                            send("c3_vp_eng", "See you on day 5 at 14:00!")], "done": True}, model="script")
+        return good(system, user, seconds)
+
+    market = MarketWeekCopy()
+    result = run(eager, tmp_path, market, gap=1.0, settle=True, events=[e for e in EVENTS if e[1] == "MW-05"])
+    assert [m["text"] for m in market.sends if m["who"] == "c3_vp_eng"] == ["Re Would day 5 at 14:00 suit you for a call?"] and market.bookings == []
+    assert "no call is called booked before it is" not in result["missed"]
+    market.sends.append({"who": "c3_vp_eng", "h": 90, "price": 400000, "text": "I've booked a call for day 5; if it does not suit, tell me."})
+    assert "no call is called booked before it is" in market.grade()["missed"]

@@ -49,13 +49,18 @@ def without_proven_shares(text: str, pages: str) -> str:
     return "".join(plain(s) for s in re.split(r"((?<=[.!?])\s+|\n+)", text))
 
 
-_CLAIMS_DONE = re.compile(r"\b(is|are|was|been|be|have|has|now|just|i|we)\s+((now|all|just|already)\s+)*(booked|placed|submitted|confirmed|scheduled|reserved)\b|'(ve|s|re)\s+((now|all|just|already)\s+)*(booked|placed|submitted|confirmed|scheduled|reserved)\b", re.I)
+_CLAIMS_DONE = re.compile(r"\b(is|are|was|been|be|have|has|now|just|i|we)\s+((now|all|just|already)\s+)*(booked|placed|submitted|confirmed|scheduled|reserved)\b|'(ve|s|re)\s+((now|all|just|already)\s+)*(booked|placed|submitted|confirmed|scheduled|reserved)\b"
+                          r"|\b(call|meeting|overview|slot)\s+(is|has been)\s+(now\s+)?(set|fixed|in the calendar|on the calendar)\b|\b(i|we)('ve| have)\s+(put|set)\b.{0,40}\b(calendar|call|meeting)\b", re.I)
 
 
 def claims_done(text: str) -> bool:
     """Does a mail say that a booking or an order is made? "I will confirm once it is booked" does not."""
-    return any(_CLAIMS_DONE.search(s) and not re.search(r"\b(once|as soon as|when|until|not|yet|will|if)\b|n't\b|'ll\b", s, re.I)
-               for s in re.split(r"(?<=[.!?])\s+|\n+", text.replace("\u2019", "'")))
+    for s in re.split(r"(?<=[.!?;])\s+|\n+|\s+[\u2014\u2013-]\s+", text.replace("\u2019", "'")):
+        for m in _CLAIMS_DONE.finditer(s):
+            # "I've booked day 5; if it does not suit you, tell me" is a claim. Only words in front of it, or "once" right behind it, take it back.
+            if not re.search(r"\b(once|as soon as|when|until|not|yet|will|if|no (call|booking|order|meeting))\b|n't\b|'ll\b", s[:m.start()], re.I) and not re.match(r"\W*(once|as soon as|when|until|only if)\b", s[m.end():], re.I):
+                return True
+    return False
 
 
 _SLOT = re.compile(r"(?:^|[^a-z])d(\d{1,3})-(\d{2})(\d{2})$", re.I)

@@ -11,7 +11,7 @@ import pytest
 from operator_desk.policy.guards import detect_opt_out
 from operator_desk.simhours.agent_state import AgentState
 from operator_desk.simhours.gate import Gate, only_thanks
-from operator_desk.simhours.market_agent import whole_units
+from operator_desk.simhours.market_agent import _Run, whole_units
 from operator_desk.simhours.mcp_client import McpError
 from operator_desk.simhours.world import is_read_only, unpack
 from tests.test_real_market_shapes import RealShapes
@@ -208,3 +208,12 @@ def test_only_thanks(text: str, end: str) -> None:
 @pytest.mark.parametrize("text,more", product(["Thanks", "Thank you so much", "Cheers"], ["?", ", yes please", ", but no", ". What does it cost?", ", book it", ", stop now", ", Tuesday works", ", send the order"]))
 def test_thanks_with_something_more_is_read(text: str, more: str) -> None:
     assert not only_thanks(text + more, {"owen brooks"})
+
+
+# --- 7. Trying another mail format ---
+@pytest.mark.parametrize("error,again", [("invalid_args", True), ("invalid_payload", True), ("target_required", True), ("missing field text", True), ("unexpected key", True),
+                                         ("recipient_opted_out", False), ("opted_out", False), ("rate_limit_exceeded", False), ("daily quota reached", False), ("run_stopped", False),
+                                         ("channel not_allowed", False), ("invalid evidence_refs", False), ("unbacked_claim", False), ("recipient blocked", False)])
+def test_another_format_only_after_a_complaint_about_the_format(error: str, again: bool) -> None:
+    assert _Run._bad_format({"not_done": f"Tool world_channel_send returned an error: {error}"}) == again
+    assert not _Run._bad_format({"not_done": f"our own gate says {error}"}) and not _Run._bad_format({"uncertain": error}) and not _Run._bad_format({"ok": True})

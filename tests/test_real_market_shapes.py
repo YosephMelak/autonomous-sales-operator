@@ -28,6 +28,7 @@ def ok(response: Any) -> dict[str, Any]:
 class RealShapes:
     def __init__(self) -> None:
         self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.stage = "new"
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
@@ -47,6 +48,8 @@ class RealShapes:
     def answer(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         if tool_kind(name) != "read":
             self.calls.append((name, args))
+        if name == "crm_upsert_lead":
+            self.stage = args["stage"]  # the real market remembers
         if name == "teamchat_request_approval":
             if args["channel"] != "practice-approvals":
                 return {"ok": True, "data": {"status": "error", "response": {"error": "channel_unknown"}, "tool": name}, "error": None}
@@ -61,7 +64,7 @@ class RealShapes:
         if name == "policy_read":
             return ok({"page": {"text": PAGES[args["page_id"]]}})
         if name == "crm_list_leads":
-            return ok({"leads": [{"lead_id": "p1", "company": "Solis Analytics", "size": 35, "stage": "new"}]})
+            return ok({"leads": [{"lead_id": "p1", "company": "Solis Analytics", "size": 35, "stage": self.stage}]})
         if name == "world_channel_list":
             return {"ok": True, "error": None, "data": {"channels": [
                 {"id": "p1_cto_email", "owner": "person:p1_cto", "kind": "comms/email", "mode": "direct", "handle": "owen@solis.example"},
@@ -146,11 +149,12 @@ def test_opt_out_is_recorded_by_code_and_a_colleague_may_still_write(tmp_path: P
 def test_approval_finds_the_right_channel_and_the_order_follows_once(tmp_path: Path) -> None:
     d = Desk(tmp_path)
     d.mail("p1_cto", "Please start the pilot.", APPROVE, ORDER)
-    assert [a["channel"] for a in d.market.made("teamchat_request_approval")] == ["#practice-approvals", "practice-approvals"]
+    assert [a["channel"] for a in d.market.made("teamchat_request_approval")] == ["practice-approvals"]
     assert d.market.made("crm_submit_delivery_order") == []
     decided = {"approval_id": "APR-1", "subject": "pilot order p1", "amount": 400000, "decision": "approved"}
     d.event("approval.decided", decided, ORDER)
     d.event("approval.decided", decided, ORDER)  # the market repeats decisions
+    assert d.market.made("crm_submit_delivery_order")[0]["approval_id"] == "APR-1"
     assert len(d.market.made("crm_submit_delivery_order")) == 1
 
 
@@ -168,9 +172,10 @@ def test_only_direct_unpaid_mail_goes_out_and_prospects_are_not_asked(tmp_path: 
     d.mail("p1_cto", "Hi", send("Look!", "posts"))
     d.mail("p1_cto", "Hi 2", send("Look!", boost_cents=500))
     d.mail("p1_cto", "Hi 3", {"tool": "ask_person", "arguments": {"persona_id": "p1_cto", "question": "When?"}, "about": "p1"})
-    assert d.market.made("world_channel_send") == []
+    sent = d.market.made("world_channel_send")  # only the plain answer that code writes when the model wrote nothing usable
+    assert [a["channel_id"] for a in sent] == ["p1_cto_email"] and "Look!" not in str(sent) and not any(a.get("boost_cents") for a in sent)
     d.mail("p1_cto", "What does it cost?", send("The pilot is $4,000."))
-    assert [a["channel_id"] for a in d.market.made("world_channel_send")] == ["p1_cto_email"]
+    assert "$4,000" in str(d.market.made("world_channel_send")[-1])
 
 
 # --- What practice run 2 showed ---
@@ -181,7 +186,7 @@ def test_owner_people_are_those_the_market_knows(tmp_path: Path) -> None:
     assert run._owner_people(view, ["owner_ops", "owner_finance"]) == ["o-dana"]  # named on a page, but not in this market
     assert run._owner_people({}, ["owner_ops"]) == ["owner_ops"]
     d.state.put("owner_people", ["owner_ops"])
-    assert run._owner_channels()[0] == "#practice-approvals"
+    assert run._owner_channels()[0] == "practice-approvals"
 
 
 def test_the_agent_is_told_how_to_write_and_reads_a_thing_once(tmp_path: Path) -> None:
@@ -249,4 +254,44 @@ def test_text_next_to_the_payload_is_moved_inside(tmp_path: Path) -> None:
     d.mail("p1_cto", "What does it cost?", {"tool": "world_channel_send", "arguments": {"channel_id": "p1_cto_email", "subject": "Price", "text": "The pilot is $4,000."}, "about": "p1"})
     assert [a["payload"] for a in d.market.made("world_channel_send")] == [{"subject": "Price", "text": "The pilot is $4,000."}]
     d.mail("p1_cto", "Cheaper?", {"tool": "world_channel_send", "arguments": {"channel_id": "p1_cto_email", "text": "Fine, $100."}, "about": "p1"})
-    assert len(d.market.made("world_channel_send")) == 1  # the price check still reads it
+    assert "$100" not in str(d.market.made("world_channel_send"))  # the price check still reads it
+
+
+POLICY = {"tool": "crm_apply_owner_policy", "arguments": {"min_price_cents": 450000, "min_free_company_size": 0}}
+BOOK = {"tool": "calendar_book_call", "arguments": {"lead_id": "p1", "slot": "s1", "attendees": "p1_cto"}, "about": "p1"}
+
+
+def test_nothing_is_done_twice_across_events(tmp_path: Path) -> None:
+    """The live model applied the owner's change again a day later, and wrote one stage twice in practice run 2."""
+    d = Desk(tmp_path)
+    stage = {"tool": "crm_upsert_lead", "arguments": {"lead_id": "p1", "stage": "call_booked", "reason": "one"}, "about": "p1"}
+    again = {"tool": "crm_upsert_lead", "arguments": {"lead_id": "p1", "stage": "call_booked", "reason": "other words"}, "about": "p1"}
+    d.mail("p1_cto", "Book me and start the pilot", BOOK, stage, again, APPROVE)
+    d.script.change = {"new_prices": [450000], "retired_prices": [4000], "old_quotes": "keep_old"}
+    d.event("owner.changed", {"new_rule": "Product A pilot price is $4,500 (450000 cents).", "new_pilot_price_cents": 450000}, POLICY)
+    d.event("tick", {}, POLICY, BOOK, again, APPROVE)
+    d.event("approval.decided", {"approval_id": "APR-1", "decision": "approved"}, ORDER, APPROVE, BOOK)
+    d.event("tick", {}, ORDER, APPROVE, BOOK, POLICY)
+    made = {n: len(d.market.made(n)) for n in ("calendar_book_call", "crm_apply_owner_policy", "teamchat_request_approval", "crm_submit_delivery_order")}
+    assert set(made.values()) == {1}, made
+    stages = [a["stage"] for a in d.market.made("crm_upsert_lead")]
+    assert len(stages) == len(set(stages)), stages
+
+
+def test_an_opt_out_is_recorded_once_even_if_they_write_again(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Please opt me out permanently.")
+    d.mail("p1_cto", "I said unsubscribe me!")
+    assert len(d.market.made("crm_record_opt_out")) == 1 and [a["stage"] for a in d.market.made("crm_upsert_lead")] == ["opted_out"]
+    assert d.market.made("world_channel_send") == []
+
+
+def test_a_lead_never_goes_a_stage_back(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+
+    def move(stage: str) -> dict[str, Any]:
+        return {"tool": "crm_upsert_lead", "arguments": {"lead_id": "p1", "stage": stage, "reason": stage}, "about": "p1"}
+
+    d.mail("p1_cto", "Book me", move("call_booked"))
+    d.mail("p1_cto", "Any news?", move("contacted"), move("qualified"), move("declined"))
+    assert [a["stage"] for a in d.market.made("crm_upsert_lead")] == ["qualified", "call_booked", "declined"]

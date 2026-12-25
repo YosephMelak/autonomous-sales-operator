@@ -346,6 +346,13 @@ class Gate:
                     return f"{pair['said no']} at the same company said no; name them in this request, so the owner decides knowing that"
         if kind == "call" and self.state.ledger(kind="call", person=person, event=event["event_id"]):
             return "a call for this person was already changed during this event"
+        if kind == "call" and event.get("kind") not in {"mail.received", "call.updated"} and any(r["status"] == "done" for r in self.state.ledger(kind="call", person=person)):
+            return "this person has a booked call already; change it only if they ask"
+        if subject == "order" and (self.state.ledger(kind="order", person=person) or any(
+                a["person"] == person and a["decision"] == "approved" and a["for"] == "order" for a in self.approvals())):
+            return "the owner approved this order already"
+        if re.search(r"owner_policy", tool) and event.get("kind") != "owner.changed":
+            return "code applies the owner's changes when they arrive; nothing to do"
         return None
 
     def _finished(self, person: str) -> str | None:

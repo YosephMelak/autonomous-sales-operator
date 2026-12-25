@@ -180,6 +180,9 @@ def approval_subject(args: Any) -> str:
     return "order" if re.search(r"\b(pilot[\s_-]*orders?|orders?|(start|submit|place)\b.{0,20}\bpilot)\b", " ".join(str(v) for _, v in leaves(args)), re.I) else "other"
 
 
+_CALL_WORDS = re.compile(
+    r"\b(calls?|meet(ing)?s?|slots?|calendar|book(ing|ed)?|schedul\w+|talk|chat|speak|appointment|zoom|video|walk.?through|overview|introduction|minutes?|mins?|availab\w+|tomorrow|next week|this week"
+    r"|(mon|tues|wednes|thurs|fri)day|\d{1,2}(:\d\d|\s?(am|pm))|(see|get|give|show|have|want|like)\b.{0,20}\bdemo|day \d+)\b", re.I)
 _COLD = re.compile(r"\b(outreach|first (mail|message|contact)|cold|contact(ing)? (them|this company))\b", re.I)
 _SIZE = re.compile(r"\b(under|below|fewer than|less than|smaller than|only|has|with)\s+\d+\b", re.I)
 NO_APPROVAL = "the owner has not approved an order for this person yet; request approval first"
@@ -371,6 +374,8 @@ class Gate:
             return why
         if person and kind in {"mail", "call"} and (why := self._contact_refused(person)):
             return why
+        if kind == "call" and person and not self.wants_a_call(person):
+            return "nobody at this company asked for a call or named a time; offer one or two free times in your mail and book when they agree"
         if event.get("kind") == "tick" and kind in {"mail", "call", "order"} and self.state.get("owner_change_pending"):
             return "the owner has just changed something; nothing new goes out until that is read"
         if event.get("kind") == "tick" and kind in {"mail", "record", "call"} and person:
@@ -430,6 +435,11 @@ class Gate:
             return None
         return (f"this company has {small[0]} people and the owner allows no contact and no order below {least} without written approval; "
                 "request approval first, and write to them only after the owner said yes")
+
+    def wants_a_call(self, person: str) -> bool:
+        """In a rehearsal someone who only wanted to learn more got a call in their calendar. Any word about a call or a time is enough here."""
+        people = {person, *(p for i in self.leads_of(person) for p in self.lead_people(i) if not self.said_no(p))}
+        return any(h["kind"] in {"they wrote", "they told us"} and _CALL_WORDS.search(h["text"]) for p in people for h in self.state.history(p))
 
     def _size_rule_now(self) -> bool:
         """The owner's pages or rules set a smallest size without a later start day."""

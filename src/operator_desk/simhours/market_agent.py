@@ -1311,6 +1311,7 @@ class _Run:
             "Owner's brief": {k: self.session.get(k) for k in ("brief", "goal", "products")}, "Owner's pages": self.state.get("pages"), "Current prices": self.state.get("prices", []),
             "Rules": self.state.get("rules", []), "What the owner's people said": self.state.get("owner_answers", []),
             "Owner's changes": self.state.get("owner_changes", []), "Approvals": self.gate.approvals(),
+            "Company size, checked by code": {p: self.gate.too_small(p) or "no size rule stops contact with them today; a rule with a later start day does not count yet" for p in people if self.gate.leads_of(p)},
             "What the market's records say about them (true, may be used in a mail)": {p: self.gate.records(p) for p in people},
             "History": {p: self.state.talk(p, 8, max(1500, 8400 // len(people))) for p in people},
             "Pipeline stage now (handed_to_owner means that the hand-over is made)": {p: {i: self.state.get("stages", {}).get(i) for i in sorted(self.gate.leads_of(p))} for p in people if p},

@@ -152,3 +152,30 @@ def test_a_refused_discount_does_not_silence_us(desk: Any) -> None:
     desk.state.put("approvals", {"a": {"id": "a", "raw_id": "a", "order_id": "x", "person": "c2_founder", "decision": "rejected", "for": "other", "amounts": [], "asked": asked, "at": START}})
     desk.state.log("c2_founder", START, "they wrote", "Give us 20% off.")
     assert desk.gate.refuse("world_channel_send", send("c2_founder", "The listed price is $4,000.")["arguments"], "c2_founder", {"event_id": "m", "kind": "mail.received", "virtual_now": START}) is None
+
+
+@pytest.mark.parametrize("text,asked", [
+    ("I saw your demo and want to learn about it for our internal tools. Please reply only to me.", False),
+    ("Interested in a pilot for our 200-person fintech org. Looping in our Security Lead.", False),
+    ("Can we book a discovery call this week?", True),
+    ("Can we grab a calendar slot for a 20-minute technical overview?", True),
+    ("Tuesday at 10:00 works for me.", True),
+    ("Could you give me a demo?", True),
+    ("Do you have 15 minutes?", True),
+])
+def test_a_call_is_booked_only_when_they_want_one(desk: Any, text: str, asked: bool) -> None:
+    desk.state.log("c4_engineer", START, "they wrote", text)
+    event = {"event_id": "m", "kind": "mail.received", "virtual_now": START}
+    refusal = desk.gate.refuse("calendar_book_call", {"lead_id": "c4", "slot": "d18-1000", "attendees": "mateo@x.example"}, "c4_engineer", event)
+    assert (refusal is None) is asked, refusal
+
+
+def test_the_reviewer_knows_that_a_later_rule_does_not_hold_yet(desk: Any, monkeypatch: Any) -> None:
+    seen: dict[str, Any] = {}
+    monkeypatch.setattr(desk, "_model", lambda role, system, blocks, task, seconds: seen.update(blocks) or {"reviews": [{"n": 1, "ok": True}]})
+    event = {"event_id": "t", "kind": "tick", "virtual_now": START}
+    desk._review([send("c6_founder", "Hello")], event, "lead", "")
+    assert "no size rule stops contact" in seen["Company size, checked by code"]["c6_founder"]
+    small(desk, "")
+    desk._review([send("c6_founder", "Hello")], event, "lead", "")
+    assert "8 people" in seen["Company size, checked by code"]["c6_founder"]

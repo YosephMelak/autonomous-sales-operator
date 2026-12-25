@@ -257,6 +257,7 @@ def test_quiet_time_does_not_undo_a_booked_call(tmp_path: Path) -> None:
     def stage(value: str) -> dict[str, Any]:
         return {"tool": "pipeline_update", "arguments": {"prospect_id": "p-helen", "stage": value}, "about": "p-helen"}
 
+    d.state.log("p-helen", DAY1, "they told us", "A call this week is fine.")  # a call is booked only for someone who wants one
     d.event("tick", {}, call)
     d.event("tick", {}, stage("call_booked"))  # still missing, so allowed
     d.event("tick", {}, stage("handed_to_owner"), mail(), now=DAY2)

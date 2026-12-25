@@ -563,12 +563,19 @@ class _Run:
             return self._act("delivery", event, person, f"Carry out what the owner decided.{said}", end)
         if self._ordered(person) and sum(a["person"] == person and a["for"] == "order" and a["decision"] == "approved" for a in self.gate.approvals()) > 1:
             return "delivery: a second yes for an order that is placed already."
+        if not refused and decision.get("for") == "order" and self._told_after_order(person):
+            return "delivery: the order is placed and they were told already."
         self._place_order(event, decision, person)
         if not self._ordered(person):
             self._act("delivery", event, person, "The owner agrees to this order and it is not placed yet. Place it now, with the current price and the start week they asked for.", end)
         if self._ordered(person):
             return self._act("delivery", event, person, "The order is placed and the pipeline is up to date. The owner's approval was given or was not needed. Send this person one short mail that says so. Do nothing else.", end)
         return "delivery: the order could not be placed."
+
+    def _told_after_order(self, person: str) -> bool:
+        rows = [r for r in self.state.ledger(person=person) if r["status"] == "done"]
+        at = next((i for i, r in enumerate(rows) if r["kind"] == "order"), None)
+        return at is not None and any(r["kind"] == "mail" for r in rows[at + 1:])
 
     def _ordered(self, person: str) -> bool:
         return any(r["status"] == "done" for r in self.state.ledger(kind="order", person=person))

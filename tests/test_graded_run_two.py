@@ -179,3 +179,28 @@ def test_the_reviewer_knows_that_a_later_rule_does_not_hold_yet(desk: Any, monke
     small(desk, "")
     desk._review([send("c6_founder", "Hello")], event, "lead", "")
     assert "8 people" in seen["Company size, checked by code"]["c6_founder"]
+
+
+def test_a_customer_goes_before_a_refusal_and_a_yes_goes_in_turn(tmp_path: Path) -> None:
+    from operator_desk.simhours.agent_state import AgentState
+
+    state = AgentState(tmp_path / "s.db")
+    for i, kind, payload in [("tick", "tick", {}), ("no", "approval.decided", {"approved": False}), ("no2", "approval.decided", {"decision": "rejected"}),
+                             ("yes", "approval.decided", {"approved": True, "decision": "approved"}), ("mail", "mail.received", {"body": "Hi"})]:
+        state.enqueue({"event_id": i, "kind": kind, "payload": payload, "virtual_now": START})
+    order_of_work = []
+    while item := state.next_event():
+        order_of_work.append(item["event"]["event_id"])
+        state.close_event(item["event"]["event_id"], "handled", "")
+    assert order_of_work == ["yes", "mail", "no", "no2", "tick"]
+
+
+def test_a_customer_hears_once_that_the_order_is_placed(desk: Any) -> None:
+    """In a rehearsal the lead placed an approved order and wrote about it, and then the decision itself was carried out too."""
+    first = {**small(desk, ""), "decision": "approved"}
+    desk.state.put("approvals", {"ap_9": first})
+    for key, tool, kind in [("o", "crm_submit_delivery_order", "order"), ("m", "world_channel_send", "mail")]:
+        desk.state.begin(key, event="MW-19", tool=tool, kind=kind, person="c6_founder", args="{}", at=START)
+        desk.state.settle(key, "done", "{}")
+    said = desk._carry_out({"event_id": "d", "kind": "approval.decided", "virtual_now": START}, first, 1e12)
+    assert "told already" in said and len(desk.state.ledger(kind="mail", person="c6_founder")) == 1

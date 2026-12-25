@@ -34,7 +34,7 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 11. If one person speaks for the whole company ("nobody here wants mail"), only that person is blocked by code.
 12. Whether a price change covers old quotes is read by a model. If it is unsure, the owner is asked, which delays the correction.
 13. If a tool takes no key and its answer is lost, we do not send again, so one mail can be missing.
-14. If every model is down, nothing is sent. The largest event is near the time limits: in two of seven weeks on 25 December both models timed out once and the event was tried again. The run also stops calling models at its spending limit.
+14. If every model is down or gives only unusable answers, nothing is sent; the event is parked, tried up to 8 times in all, and that customer waits (`evals/bad_answers.py`). Opt-outs in clear words still work, because code reads them. The largest event is near the time limits: in two of seven weeks on 25 December both models timed out once and the event was tried again. The run also stops calling models at its spending limit.
 
 **Registry engine**
 

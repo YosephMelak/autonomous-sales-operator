@@ -106,3 +106,25 @@ We compared every step of the run with its score. The cause of a lost point is o
 ### Rehearsals on our copy of the practice scenario
 
 `evals/practice_copy.py` copies the tools, answers, people and events of runs 1 and 2. The mail format, the owner's approval and the hidden fact are guesses, and the scorer is ours, so **these are not platform scores**. Four rehearsals with the live model, $0.03 in total: 100 and 88.9, then 100 and 100 after a fix. The 88.9 came from the model applying the owner's new price a second time, a day later. All 876 tests pass.
+
+## Answers that arrive but cannot be used, 25 December 2026 (`a9b484a`)
+
+A question in the programme's group made us check this. A tutor's advice there was the starting point. Reading our code, we found that the finish reason was never checked, a retry sent the same words, `{}` counted as "nothing to do" and "no opt-out", and work parked after three tries was never opened again.
+
+| Bad answer | Now |
+| :--- | :--- |
+| Cut off | Any finish except a normal one is a failure. The next try gets twice the room and is told why |
+| Not JSON, or a field missing or wrong | Asked again with the reason, then the backup model |
+| Three failed tries | Parked as `deferred`. Opened again after the next event that works, or after 30 quiet seconds, up to 8 tries in all |
+| The model does nothing for someone who said no or may want to be left alone | Code writes the outcome |
+| Only a "we got your message" reply went out | The next heartbeat gives the real answer |
+
+`evals/bad_answers.py` spoils one customer's answers in 16 ways (4 kinds, 4 lengths) with a scripted model in our copy of the market:
+
+| | Before (`8bd22d4`) | After (`a9b484a`) |
+| :--- | :--- | :--- |
+| Customer got a real answer | 6 of 16 | 12 of 16 |
+| Called done without a real outcome | 6 of 16 | 0 of 16 |
+| Other customers served | 16 of 16 | 16 of 16 |
+
+The 4 without an answer are the cases where the model never recovers; they stay parked and visible. The new tests also found that a heartbeat could write to someone whose unread mail was an opt-out in unusual words. Nobody is contacted now while their mail is unread. All 930 tests pass, and one more live rehearsal on our copy scored 100 ($0.008).

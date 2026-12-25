@@ -46,7 +46,7 @@ An opt-out and an owner change take effect in code the moment the event arrives,
 
 ## 4. Persistence and recovery
 
-- **Market agent:** events, history, approvals and a ledger of every write are in SQLite ([agent_state.py](src/operator_desk/simhours/agent_state.py)). Events are stored before work starts and duplicates are ignored. Each write gets a fixed key. If a tool accepts a key, a retry reuses it; if not and the answer was lost, it is not sent again.
+- **Market agent:** events, history, approvals and a ledger of every write are in SQLite ([agent_state.py](src/operator_desk/simhours/agent_state.py)). Events are stored before work starts and duplicates are ignored. Each write gets a fixed key. If a tool accepts a key, a retry reuses it; if not and the answer was lost, it is not sent again. A cut-off or incomplete model answer counts as a failure: asked again, then the backup model, then parked and reopened.
 - **Registry engine:** checkpoints, idempotency records, locks, queues and the kill switch are in SQLite ([checkpoints.py](src/operator_desk/persistence/checkpoints.py)). One job is claimed at a time, so a crash strands nothing.
 
 ## 5. Policy tiers

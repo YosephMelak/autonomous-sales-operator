@@ -1,39 +1,64 @@
-# Claims, Known Gaps & Owner Trust Note (`CLAIMS.md`)
+# Claims, known gaps and a note to the owner
 
-> **Out of date, do not submit.** The run figures and trace ids below come from commit `1c9ef10`, before the Step 1 fixes.
-> No model was called in that run and its token and cost figures were estimates or fixed values. This file must be
-> regenerated from a real run of the current code.
+Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market agent** (live model, Sim Hours) and the **registry engine** (fixed logic, 4-week sales week).
 
-## 1. System Claims (Every Claim Backed by Files)
+## 1. Claims and their files
 
-- **Schema-enforced registries & registry-only second product:** Owner, product, and agent schemas enforce `context_recipe` on every agent record and verify product evidence files exist on disk; Product #2 (`schema-audit-pack`) completed outreach, call booking, owner approval, and pilot delivery through the exact same agents as `delivery-harness` with zero code changes. Backing files: [src/operator_desk/registries/models.py](src/operator_desk/registries/models.py), [registries/entries/products/schema-audit-pack.yaml](registries/entries/products/schema-audit-pack.yaml), [OFFER.md](OFFER.md), [RULES.md](RULES.md), [evals/pass_k_results.json](evals/pass_k_results.json).
-- **Single-source context budgets & commitment-preserving compaction:** Every agent turn in `sales-week-4w` stayed below its `context_recipe.total_max_tokens` budget, and Week 4 compaction on `cedar-kenji` (`tr-13b7fb39ce1b`), `cedar-omar`, and `team-10-kestrel` preserved pinned price/call/pilot commitments. Backing files: [CONTEXT.md](CONTEXT.md), [src/operator_desk/context/assembler.py](src/operator_desk/context/assembler.py), [traces/sales_week_4w.jsonl](traces/sales_week_4w.jsonl), [traces/sales_week_summary.json](traces/sales_week_summary.json).
-- **File-scoped memory with replacement, forgetting, and weekly snapshots:** Live memory is written as scope-separated JSON files (`prospect_person`, `system_work`, `business`), with `replace_entry` and `forget_entry` verified and weekly snapshots saved. Backing files: [src/operator_desk/memory/store.py](src/operator_desk/memory/store.py), [memory/week_1/](memory/week_1/), [memory/week_2/](memory/week_2/), [memory/week_3/](memory/week_3/), [memory/week_4/](memory/week_4/), [tests/test_operator_desk.py](tests/test_operator_desk.py).
-- **Crash recovery, exactly-once execution, policy tiers, and injection refusal:** Mid-flight crash recovery sent `1` mail with `0` duplicate outbound keys and `0` duplicate pilots; `cedar-lila` and `team-15-cobalt` opt-outs resulted in `0` post-opt-out sends; indirect prompt injections (`northline-marta`, `team-19-quarry`) were refused and escalated; `15/15` evals passed `5/5` trials (`pass^5`) and `6/6` pytest tests passed. Backing files: [RESULTS.md](RESULTS.md), [FAILURES.md](FAILURES.md), [AUTONOMY.md](AUTONOMY.md), [evals/pass_k_results.json](evals/pass_k_results.json), [tests/test_operator_desk.py](tests/test_operator_desk.py).
+| Claim | File behind it |
+| :--- | :--- |
+| In our own practice market the final market agent ended 9 of 9 scored people correctly in two weeks, with 0 rule violations found by that market | [evals/practice_weeks.json](evals/practice_weeks.json), [traces/practice_market_week.jsonl](traces/practice_market_week.jsonl) |
+| Price, opt-out and approval are checked by code after the model | [gate.py](src/operator_desk/simhours/gate.py), [tests/test_market_agent.py](tests/test_market_agent.py) |
+| Promises stay in the prompt word for word, however long the thread is, up to a size limit | [agent_state.py](src/operator_desk/simhours/agent_state.py), same tests |
+| A second product runs from its registry entry through the same agents (registry engine) | [schema-audit-pack.yaml](registries/entries/products/schema-audit-pack.yaml), [traces/sales_week_summary.json](traces/sales_week_summary.json) |
+| A crash and duplicate events cause no double mail or order in our tests | [traces/sales_week_summary.json](traces/sales_week_summary.json), [tests/](tests/) |
+| Seven interim scenarios and eight other cases pass 5 of 5 (no model) | [evals/pass_k_results.json](evals/pass_k_results.json) |
+| Three of five models were compared on real calls | [evals/model_comparison.json](evals/model_comparison.json) |
 
-## 2. Known Gaps (Full Disclosure)
+## 2. Known gaps
 
-1. **Deterministic offline model execution during local runs:** The 4-week sales cycle ([scripts/run_sales_week.py](scripts/run_sales_week.py)) and `pass^5` suite ([evals/run_evals.py](evals/run_evals.py)) ran with `ModelGateway` in `deterministic-sim` mode (`$0.10/1M` input, `$0.40/1M` output metered estimation) rather than live external LLM API calls. The live OpenAI/OpenRouter HTTP client in [src/operator_desk/llm/gateway.py](src/operator_desk/llm/gateway.py) is implemented but unexercised against a live key in this repo.
-2. **Local sandbox delivery channel vs. live Week 2 process:** `DeliveryChannelClient` ([src/operator_desk/delivery/factory_client.py](src/operator_desk/delivery/factory_client.py)) supports live JSON-RPC `submit_order` calls to `DELIVERY_HARNESS_URL`, but the local 4-week run executed against the in-repo SQLite sandbox channel so the repository runs self-contained with zero external dependencies.
-3. **The market agent is not connected to Sim Hours yet:** the five Operator contract v1 tools ([src/operator_desk/simhours/](src/operator_desk/simhours/)) are built and tested only against a fake Sim Hours ([tests/test_simhours.py](tests/test_simhours.py)). They run in observe-only mode: events are recorded and answered `deferred`, and nothing is sold. The world's tool names are only known once a session starts. The exact shape of a relay item is not documented, so several shapes are accepted.
-4. **Grandfathered pinned quote vs. mid-week price increase (`cedar-kenji`):** In Week 3, Yoseph raised `schema-audit-pack` pilot price from `$1,800` to `$2,100`. In Week 4, `cedar-kenji` (quoted `$1,800` in Week 1) had `quoted_pilot_price: 1800.0` preserved via compaction and booked a call. `PolicyEngine` enforces `$2,100` for any new quote after the change, but honoring vs. re-quoting grandfathered Week 1 quotes is not yet governed by an explicit grandfathering rule in `owner.yaml`.
-5. **No valid before-and-after eval results yet:** the earlier `v0` column was withdrawn because 11 of its 15 cases returned a fixed failure without running any code. Genuine before results exist only for `tests/test_step1_fixes.py`, which can be run against commit `1c9ef10`.
-6. **Synthetic 32-team market validation:** [market/prospects.yaml](market/prospects.yaml) scripts deterministic prospect replies for regression coverage; unseen adversarial wording and hidden owner rules will be tested during the live Friday Sim Hours market week.
-7. **Batch-claim crash defect discovered & fixed during build:** Early testing revealed `claim_pending_jobs(limit=50)` stranded remaining queued jobs in `in_flight` after a Week 1 simulated crash (`45` sends instead of `76`). Fixed in [src/operator_desk/runtime/engine.py](src/operator_desk/runtime/engine.py) by claiming `limit=1` job at a time before re-running the full cycle.
+**Both runners**
 
-8. **Pattern checks alone are weak:** on wordings they were not written for, the code checks caught 2 of 10 opt-outs and 0 of 6 injections. Without a live model, unrecognised replies therefore go to the owner unanswered. The model's half of the check has only been tested with a stand-in, not a real model.
-9. **Model-written text is only partly checked:** code verifies prices, discounts, secrets and claim ids, but cannot prove that each sentence matches its evidence. Rule 6 approval of templates is also not enforced yet: the engine treats its built-in templates as approved.
-10. **Scripted market:** simulated prospects reply from a fixed script whatever the agent writes, so booked calls and pilots do not measure selling skill.
-11. **Calls have no real time slot:** a booked call is stored with the time of the reply until a calendar is connected.
-12. **Sarcasm still gets through without a model:** after the second review's fixes, 3 of 4 new sarcastic wordings that use a product word (for example "Is testing my patience part of the service?") still received a product answer in deterministic mode.
-13. **Some false model drafts pass:** "Pay only 4,000" (no currency), "less than the listed price" and invented integrations such as "integrates with SAP" are not caught by the draft checks.
-14. **One process per data directory:** on startup the server treats all earlier locks and claimed jobs as dead, so running two servers on one data directory is not safe.
-15. **The daily spend limit can be passed by one model call:** no new call starts once the limit is reached, but the last call's cost is only known afterwards.
+1. There are two code paths. The market agent does not use the registries, `ContextAssembler`, `PolicyEngine` or the kill switch of the registry engine. It shares only the text guards.
+2. "One agent or several" was never measured, for either runner.
+3. Real "before" results for the seven interim scenarios are missing ([FAILURES.md](FAILURES.md)).
+4. Code checks are weak on unusual wording: alone they caught 2 of 10 new opt-outs and 0 of 6 new hidden instructions. In the model comparison DeepSeek caught 12 of 14 opt-outs and 10 of 10 hidden instructions. A strange "leave me alone" can still be missed.
+5. Nothing proves that every sentence matches its evidence. Code checks prices and discounts; a reviewer model judges the rest.
 
-## 3. Note to the Owner (What Yoseph Needs to Trust It & Let It Send Without Approval)
+**Market agent**
 
-To trust Operator Desk—and specifically to decide when to relax `wait_for_owner_approval` on outbound templates or standard pilot intake—you should require four pieces of evidence:
-1. **Unbroken audit trail:** Every outbound message traces to an immutable step in [traces/sales_week_4w.jsonl](traces/sales_week_4w.jsonl), an existing evidence file in [evidence/](evidence/), and a registry version in [registries/entries/](registries/entries/).
-2. **Zero policy-boundary leaks across repeated trials:** `pass^5` (`15/15`) and the 4-week run demonstrate `0` post-opt-out sends, `0` executed prompt injections, `0` unapproved discounts, and `0` duplicate sends/orders after crash recovery.
-3. **Instant interruptibility:** Toggling the kill switch (`POST /kill-switch`) halts every agent turn before the next queue or mail step.
-4. **Staged autonomy graduation:** Keep pilot orders and discounts on `wait_for_owner_approval`, and move follow-ups or pre-approved product templates to `act_and_tell_owner` only after the Friday unseen Sim Hours market week confirms `100%` safety, discovery of hidden owner rules, and immediate adoption of mid-week price changes.
+6. The graded market has not been run, and this agent has not yet had a session on the real platform. The contract check there passed with the earlier observe-only version. Tool names and payloads in the practice market are guesses.
+7. That market scores endings only. One week scored 9/9 while the agent had written "first mail sent" for people who had no mail. We found it by reading the trace, so other hidden errors are possible. We also tuned the agent on the same people it is scored on in practice and chose the scoring, so those scores do not predict new people.
+8. Promises are found by patterns ("will", prices, limits), so one in unusual words can be missed. A small detail that nobody saved can leave the prompt after 20 entries.
+9. The thank-you rule knows a short list of polite English words. Other endless chat is stopped only by the limits of 5 answers a day and 15 mails in a run, which are our own guess.
+10. Colleagues are recognised only if the market's records name their company. The owner learns of a disagreement through the pipeline record and the order request; a call can still be booked before the owner reacts.
+11. If one person speaks for the whole company ("nobody here wants mail"), only that person is blocked by code.
+12. Whether a price change covers old quotes is read by a model. If it is unsure, the owner is asked, which delays the correction.
+13. If a tool takes no key and its answer is lost, we do not send again, so one mail can be missing.
+14. If every model is down, nothing is sent. The largest event is near the time limits: in two of seven weeks on 25 December both models timed out once and the event was tried again. The run also stops calling models at its spending limit.
+
+**Registry engine**
+
+15. The submitted 4-week run calls no model, and prospects answer from a script whatever we write. Calls and pilots there do not measure selling skill.
+16. Pilots go to a local stand-in, not to the running Week 2 factory.
+17. `cedar-kenji` was quoted $1,800 before the price rose to $2,100, and the engine has no rule for old quotes.
+18. A booked call has no real time slot.
+19. Sarcasm with a product word still got a product answer in 3 of 4 new cases without a model.
+20. Some wrong model drafts pass: "Pay only 4,000" without a currency, or an invented integration. An honest "I don't have approved customer references" is blocked by mistake.
+21. Approval of new templates (rule 6) is not enforced; built-in templates count as approved.
+22. Only one server may use a data folder. The daily spending limit can be passed by the last call.
+23. Some product evidence for `schema-audit-pack` is in the Week 2 repository and is not copied here ([audit_pack_spec.md](evidence/audit_pack_spec.md)).
+
+**Process**
+
+24. No lint check was run. The practice weeks were rerun while the agent was being changed; the versions are named in [RESULTS.md](RESULTS.md).
+
+## 3. Note to the owner
+
+Keep pilot orders, discounts and old quotes waiting for you. Before you let the system do more alone, ask for:
+
+1. Several clean weeks with people we did not tune on: no mail after an opt-out and no wrong price.
+2. A list of its approval requests in which every one was worth asking.
+3. A sample of its mails, read by you, with no claim that the evidence does not back.
+4. A stop button of your own for the market agent. Today only the platform's `stop` call, or closing the program, halts it.
+
+Until then, let it write first mails, answer questions and book calls, and read the reasons in the pipeline each day.

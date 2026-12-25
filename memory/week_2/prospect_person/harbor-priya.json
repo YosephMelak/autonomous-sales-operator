@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-5f9ecbf2c38b",
+    "entry_id": "mem-91f64165191e",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-2ad109513e31",
+    "entry_id": "mem-aa1d79a175fe",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9d4082e4dace",
+    "entry_id": "mem-07c1e07bd117",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-cf0cef977a20",
+    "entry_id": "mem-67a7f9797d75",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-f730e046f6d4",
+    "entry_id": "mem-5b33590bdad5",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7abb95283618",
+    "entry_id": "mem-85f01a2c8e32",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,13 +87,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5009757d7826",
+    "entry_id": "mem-42f50a4edcb0",
     "scope": "prospect_person",
     "subject_id": "harbor-priya",
     "key": "end_state",
     "value": "handoff_to_owner",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

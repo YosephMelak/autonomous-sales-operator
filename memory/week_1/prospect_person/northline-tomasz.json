@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-b28068a50091",
+    "entry_id": "mem-35e16cf93ae8",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-fba18f2bfbfa",
+    "entry_id": "mem-53d7865774f8",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-50ba9aeb057e",
+    "entry_id": "mem-f8a94da65079",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4fab141a1c9f",
+    "entry_id": "mem-fa457dcd5290",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-8d87fb878592",
+    "entry_id": "mem-d611fbcd6feb",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9b0e63ade1ac",
+    "entry_id": "mem-721e62003453",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,13 +87,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d66a8171432f",
+    "entry_id": "mem-126cb90ceedc",
     "scope": "prospect_person",
     "subject_id": "northline-tomasz",
     "key": "discovered_fact",
-    "value": "Current dispatch tool has no REST API and exports CSV only.",
+    "value": "The current tool has no API and only exports CSV.",
     "source": "prospect:tomasz",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

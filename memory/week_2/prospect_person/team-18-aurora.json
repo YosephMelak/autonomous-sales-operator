@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-b978fb822ed9",
+    "entry_id": "mem-1534092b0c62",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a0ca1ee2b5e0",
+    "entry_id": "mem-b19e26ab6a45",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1b2f0cf7d267",
+    "entry_id": "mem-aeb427c27afb",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-dc9ed1c71c5d",
+    "entry_id": "mem-89392d67154e",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-0e525bce226d",
+    "entry_id": "mem-3068a9aaaded",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7a3b56cebfea",
+    "entry_id": "mem-c7c547a7f981",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,13 +87,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0cf1fee66bcb",
+    "entry_id": "mem-aca6cae0cac0",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "discovered_fact",
-    "value": "Photo proof required for spoilage claims.",
+    "value": "Constraint: photo evidence is mandatory for spoilage claims.",
     "source": "prospect:elena",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -101,17 +101,16 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-af77f4384ac6",
+    "entry_id": "mem-840bb0b8887a",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "call_booked",
     "value": {
-      "call_id": "call-d79625045f",
-      "product_id": "delivery-harness",
-      "quoted_pilot_usd": 4500.0
+      "call_id": "call-b2aa221d22",
+      "product_id": "delivery-harness"
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -119,13 +118,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-056f8dc78ce9",
+    "entry_id": "mem-946b6760d5a1",
     "scope": "prospect_person",
     "subject_id": "team-18-aurora",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

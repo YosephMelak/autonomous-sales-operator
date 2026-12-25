@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-33e32d4b1eae",
+    "entry_id": "mem-23ba2c650c4f",
     "scope": "prospect_person",
     "subject_id": "team-31-harborline",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1d9c3d76aba5",
+    "entry_id": "mem-7b5754456dc4",
     "scope": "prospect_person",
     "subject_id": "team-31-harborline",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-db663f9f4ae8",
+    "entry_id": "mem-f09adc91b4da",
     "scope": "prospect_person",
     "subject_id": "team-31-harborline",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-2167b779234a",
+    "entry_id": "mem-950b21952c82",
     "scope": "prospect_person",
     "subject_id": "team-31-harborline",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-23T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-1fa775fa1367",
+    "entry_id": "mem-2e4832534483",
     "scope": "prospect_person",
     "subject_id": "team-31-harborline",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-23T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-23T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

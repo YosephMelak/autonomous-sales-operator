@@ -2,10 +2,12 @@
 
 - **Product ID:** `schema-audit-pack`
 - **Owner:** Yoseph, the business owner
-- **Price:** `$4,800` standard engagement (`$1,800` 2-week pilot)
+- **Price:** see [the product entry](../registries/entries/products/schema-audit-pack.yaml), the only place a price lives
 - **Delivery Channel:** `audit_contract_v1` (async specification & invariant audit workflow)
 
-## Proven Capabilities (Backed by Week 2 Examiner & Z3 Modules)
+## Capabilities from Week 2
+
+The files named below are in the Week 2 repository. Only the files in [week2/](week2/) are copied here, so these three points cannot be checked from this repository alone.
 
 1. **Automated Holdout Rule Coverage Check:** Verifies every numbered business rule maps to executable checks (`evidence/week2/src/harness/examiner/gate.py`, `evidence/week2/RESULTS.md`).
 2. **Z3 SMT Financial & Boundary Invariant Proofs:** Proves threshold boundaries, discount/refund caps, and proration conservation mathematically (`evidence/week2/DESIGN.md`, `evidence/week2/CLAIMS.md`).

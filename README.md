@@ -39,14 +39,22 @@ Operator Desk is a persistent, multi-agent sales operator built from the interim
    .venv/Scripts/python.exe -m operator_desk.simhours.relay
    ```
 
-   It currently runs in **observe-only** mode: it answers all five contract tools and records the world's tools and events under `workdir/simhours/recordings/`, but takes no sales action. Run one copy at a time.
+   With `OPERATOR_LLM_MODE=live` the **market agent** sells; otherwise it runs in observe-only mode and takes no sales action. Tools and events are recorded under `workdir/simhours/recordings/`, and each run's trace is `runs/<run>_trace.jsonl` in the same data folder. Run one copy at a time.
+
+6. **Practise with the live model on a made-up market** (about $0.03 a week; needs the model settings in `.env`):
+
+   ```bash
+   .venv/Scripts/python.exe -m evals.market_rehearsal 0.06 extra
+   ```
+
+   Leave out `extra` for the usual seven people.
 
    For HTTPS instead, set `SIMHOURS_SIGNING_SECRET` and serve `operator_desk.server.app:app` with uvicorn. `/mcp` accepts only requests with a valid Standard Webhooks signature. `/kill-switch` needs `Authorization: Bearer <SIMHOURS_OPERATOR_SECRET>`.
 
 ## Framework, Models & Attribution
 
 - **Framework:** Python 3.12, Pydantic v2 (schema-enforced registries & context recipes), FastAPI + Uvicorn (JSON-RPC MCP & health/describe endpoints), SQLite WAL (durable checkpoints, idempotency, thread locks, work queues, kill switch), PyYAML, and `httpx`.
-- **Models:** Configurable `ModelGateway` ([src/operator_desk/llm/gateway.py](src/operator_desk/llm/gateway.py)) supporting OpenAI/OpenRouter-compatible gateways (`google/gemini-2.5-flash` default) and a deterministic mode that calls no model and records zero tokens and cost.
+- **Models:** Configurable `ModelGateway` ([src/operator_desk/llm/gateway.py](src/operator_desk/llm/gateway.py)) supporting OpenAI/OpenRouter-compatible gateways (`google/gemini-2.5-flash` default) and a deterministic mode that calls no model and records zero tokens and cost. The market agent uses `deepseek/deepseek-v4.1-flash-1214` with `openai/gpt-6-luna` as backup, through OpenRouter ([llm.py](src/operator_desk/simhours/llm.py)); the choice is measured in [evals/model_comparison.json](evals/model_comparison.json).
 - **Reused Work & Original Parts:**
   - *Reused / Third-party:* `fastapi`, `uvicorn`, `pydantic`, `httpx`, `pyyaml`, `pytest`. Week 2 Factory contract v1 evidence and design patterns come from the author's Week 2 repository (`delivery-harness`), mirrored in [evidence/week2/](evidence/week2/) so this repository runs self-contained. The relay and MCP client in [src/operator_desk/simhours/](src/operator_desk/simhours/) are rewritten from the author's Week 2 relay client.
   - *Original in this repository:* All code under [src/operator_desk/](src/operator_desk/), registry schemas and entries under [registries/](registries/), the 32-team simulated market and owner script under [market/](market/), the `pass^k` eval suite under [evals/](evals/), and all operational documentation ([OFFER.md](OFFER.md), [RULES.md](RULES.md), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTEXT.md](CONTEXT.md), [AUTONOMY.md](AUTONOMY.md), [FAILURES.md](FAILURES.md), [RESULTS.md](RESULTS.md), [CLAIMS.md](CLAIMS.md)).

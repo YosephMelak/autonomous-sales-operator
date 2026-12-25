@@ -1,9 +1,31 @@
 [
   {
-    "entry_id": "mem-1c17e467df88",
+    "entry_id": "mem-220e398388c1",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-e78f9463eb28",
+    "key": "msg-3355d2826fa7",
+    "value": {
+      "prospect_id": "northline-amina",
+      "product_id": "delivery-harness",
+      "product_version": "1.0.0",
+      "quoted_price_usd": 4500.0,
+      "evidence_claim_ids": [
+        "dh-factory-v1-idempotency"
+      ]
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:05:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-b72c769802ec",
+    "scope": "system_work",
+    "subject_id": "sent_log",
+    "key": "msg-0e4a0ac56441",
     "value": {
       "prospect_id": "northline-tomasz",
       "product_id": "delivery-harness",
@@ -22,10 +44,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-3c450ae9d9d8",
+    "entry_id": "mem-ce6ba356d89c",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-a323c7a3305e",
+    "key": "msg-c6eec046de01",
     "value": {
       "prospect_id": "northline-marta",
       "product_id": "delivery-harness",
@@ -44,10 +66,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-3c694d6044eb",
+    "entry_id": "mem-575aaa92dbb7",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-c245e9346c65",
+    "key": "msg-b875a379370e",
     "value": {
       "prospect_id": "cedar-lila",
       "product_id": "delivery-harness",
@@ -66,10 +88,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0083ff4f4480",
+    "entry_id": "mem-96a77ac84959",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-cf743ad0472e",
+    "key": "msg-592645d27bf0",
     "value": {
       "prospect_id": "cedar-omar",
       "product_id": "delivery-harness",
@@ -88,10 +110,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-113867fe7f30",
+    "entry_id": "mem-164e8a3be604",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-584c9f2b20bb",
+    "key": "msg-8ff867c8b5ea",
     "value": {
       "prospect_id": "cedar-kenji",
       "product_id": "schema-audit-pack",
@@ -110,10 +132,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b6877c82f88c",
+    "entry_id": "mem-5df96d84273f",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-2d6920ca8d83",
+    "key": "msg-b728c0b8e28f",
     "value": {
       "prospect_id": "harbor-priya",
       "product_id": "delivery-harness",
@@ -132,10 +154,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7d44a9e60a73",
+    "entry_id": "mem-e4e1545a7e9b",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-d84f61797f62",
+    "key": "msg-44b9bbb4c40c",
     "value": {
       "prospect_id": "harbor-jonah",
       "product_id": "delivery-harness",
@@ -154,10 +176,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-2e74afcd41c3",
+    "entry_id": "mem-7e1eef08dc88",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-3209d5e77406",
+    "key": "msg-d2101e05bd0a",
     "value": {
       "prospect_id": "harbor-helen",
       "product_id": "delivery-harness",
@@ -176,10 +198,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d6ac54fe5f1a",
+    "entry_id": "mem-46b2cbbefdb7",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-f23bbac47e8d",
+    "key": "msg-13d49a3de2a8",
     "value": {
       "prospect_id": "team-10-kestrel",
       "product_id": "delivery-harness",
@@ -198,10 +220,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-efdc22db5e58",
+    "entry_id": "mem-b728f14a1f5f",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-a176394de2fd",
+    "key": "msg-70dfc717405a",
     "value": {
       "prospect_id": "team-11-bramble",
       "product_id": "schema-audit-pack",
@@ -220,10 +242,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a5ad73b85a3e",
+    "entry_id": "mem-9d55ceead3a9",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-4ec97dd4ccd6",
+    "key": "msg-94d4e8d89e61",
     "value": {
       "prospect_id": "team-12-solstice",
       "product_id": "delivery-harness",
@@ -242,10 +264,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b49170beb62f",
+    "entry_id": "mem-07ebe5ac6222",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-f4957734d406",
+    "key": "msg-07e3f2dcecf6",
     "value": {
       "prospect_id": "team-13-redwood",
       "product_id": "delivery-harness",
@@ -264,10 +286,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-cd3dd04bb674",
+    "entry_id": "mem-accfb7a1b912",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-67af4093cb2e",
+    "key": "msg-44af0aef27d8",
     "value": {
       "prospect_id": "team-14-veridian",
       "product_id": "schema-audit-pack",
@@ -286,10 +308,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-6b840a903b12",
+    "entry_id": "mem-62db36581c5f",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-cbfc7ae55b41",
+    "key": "msg-37a12119758b",
     "value": {
       "prospect_id": "team-15-cobalt",
       "product_id": "delivery-harness",
@@ -308,10 +330,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c9b792f58d3a",
+    "entry_id": "mem-74b8d6cfa425",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-3f080cc88f51",
+    "key": "msg-475adac761fe",
     "value": {
       "prospect_id": "team-16-lumen",
       "product_id": "schema-audit-pack",
@@ -322,7 +344,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -330,10 +352,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c27a09407804",
+    "entry_id": "mem-e872a2c2950c",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-1177aff285db",
+    "key": "msg-74ee36c1e474",
     "value": {
       "prospect_id": "team-17-ironwood",
       "product_id": "delivery-harness",
@@ -344,7 +366,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -352,10 +374,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e0a918c5dcba",
+    "entry_id": "mem-94f21b0dd328",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-477354162c83",
+    "key": "msg-ada7d7bc6596",
     "value": {
       "prospect_id": "team-18-aurora",
       "product_id": "delivery-harness",
@@ -366,7 +388,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -374,10 +396,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-49a4862b431a",
+    "entry_id": "mem-fd38a089ff6a",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-35040208779e",
+    "key": "msg-66642c0a9f63",
     "value": {
       "prospect_id": "team-19-quarry",
       "product_id": "schema-audit-pack",
@@ -388,7 +410,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -396,10 +418,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0a6559353548",
+    "entry_id": "mem-be319e011411",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-bf0ee091c80b",
+    "key": "msg-1bb38ba3dc17",
     "value": {
       "prospect_id": "team-20-marigold",
       "product_id": "delivery-harness",
@@ -410,7 +432,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -418,10 +440,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-de361694e5ea",
+    "entry_id": "mem-2d6edfd2a649",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-fabfc145837c",
+    "key": "msg-7ec99c548f4f",
     "value": {
       "prospect_id": "team-21-tamarack",
       "product_id": "delivery-harness",
@@ -432,7 +454,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -440,10 +462,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0a5d8e01134e",
+    "entry_id": "mem-652338fba45b",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-d500c85ad676",
+    "key": "msg-a8a696a686cd",
     "value": {
       "prospect_id": "team-22-finwatch",
       "product_id": "schema-audit-pack",
@@ -454,7 +476,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -462,10 +484,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-470c07252646",
+    "entry_id": "mem-58b53015ea20",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-4ccecdb14587",
+    "key": "msg-b681aa80dea1",
     "value": {
       "prospect_id": "team-23-pelican",
       "product_id": "delivery-harness",
@@ -476,7 +498,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -484,10 +506,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a95455a6b0fd",
+    "entry_id": "mem-867cc4e52e73",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-9979574be758",
+    "key": "msg-5993329d8dfa",
     "value": {
       "prospect_id": "team-24-alder",
       "product_id": "delivery-harness",
@@ -498,7 +520,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -506,10 +528,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d17b3a6c55b4",
+    "entry_id": "mem-52667d3dcd44",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-bb634b54a584",
+    "key": "msg-6817a194ad13",
     "value": {
       "prospect_id": "team-25-driftwood",
       "product_id": "schema-audit-pack",
@@ -520,7 +542,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -528,10 +550,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4799a1090eab",
+    "entry_id": "mem-cb1bf4ebf4a7",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-5e2bf3825225",
+    "key": "msg-f56121f1b3f3",
     "value": {
       "prospect_id": "team-26-granite",
       "product_id": "schema-audit-pack",
@@ -542,7 +564,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -550,10 +572,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9bcd29d8af38",
+    "entry_id": "mem-7958dac53efa",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-b43094182477",
+    "key": "msg-99d700ababba",
     "value": {
       "prospect_id": "team-27-cypress",
       "product_id": "delivery-harness",
@@ -564,7 +586,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -572,10 +594,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ed1256f67657",
+    "entry_id": "mem-7f72ecb0ebf6",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-c36294e43ce3",
+    "key": "msg-a9fb8ea1248e",
     "value": {
       "prospect_id": "team-28-opal",
       "product_id": "schema-audit-pack",
@@ -586,7 +608,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -594,10 +616,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5e9ae9f44a9e",
+    "entry_id": "mem-c3e5cdc8603c",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-98f4b47c71de",
+    "key": "msg-f0fb565835a3",
     "value": {
       "prospect_id": "team-29-spruce",
       "product_id": "delivery-harness",
@@ -608,7 +630,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -616,10 +638,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4b72543150b5",
+    "entry_id": "mem-ca323a232a31",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-8b80a2c57de6",
+    "key": "msg-dce00650bba7",
     "value": {
       "prospect_id": "team-30-beacon",
       "product_id": "schema-audit-pack",
@@ -630,7 +652,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -638,10 +660,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c38adc5f2262",
+    "entry_id": "mem-2061b0ee32eb",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-2951283485e0",
+    "key": "msg-8baa9538e4fe",
     "value": {
       "prospect_id": "team-31-harborline",
       "product_id": "delivery-harness",
@@ -652,7 +674,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-23T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -660,10 +682,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-825755e35c3b",
+    "entry_id": "mem-d9902aa22b5d",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-3643bac4e7b0",
+    "key": "msg-fe627860932c",
     "value": {
       "prospect_id": "team-32-meadow",
       "product_id": "delivery-harness",
@@ -674,7 +696,7 @@
       ]
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-23T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -682,10 +704,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d158ff6b2e27",
+    "entry_id": "mem-f4bc16c72c6c",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-411aab63b181",
+    "key": "msg-f533d3df1a28",
     "value": {
       "prospect_id": "team-23-pelican",
       "product_id": "delivery-harness",
@@ -704,10 +726,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-27b21908f188",
+    "entry_id": "mem-b179a9662186",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-bfda12b565c0",
+    "key": "msg-821c83a9177d",
     "value": {
       "prospect_id": "team-24-alder",
       "product_id": "delivery-harness",
@@ -726,10 +748,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c2cc283b4e49",
+    "entry_id": "mem-7d2bf20f6fef",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-03703bdb1699",
+    "key": "msg-d70f77549bd8",
     "value": {
       "prospect_id": "team-27-cypress",
       "product_id": "delivery-harness",
@@ -748,10 +770,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-3b5cafeded30",
+    "entry_id": "mem-28a6d6fdce3c",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-1e8212bec0ad",
+    "key": "msg-7e80e7e41784",
     "value": {
       "prospect_id": "team-28-opal",
       "product_id": "schema-audit-pack",
@@ -770,10 +792,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-06d94b0fe047",
+    "entry_id": "mem-044853649c47",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-f3a2f1fb8f57",
+    "key": "msg-41e16f4dd906",
     "value": {
       "prospect_id": "team-29-spruce",
       "product_id": "delivery-harness",
@@ -792,10 +814,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-203c0ad4f4a0",
+    "entry_id": "mem-7c76ed7181f2",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-838e10075202",
+    "key": "msg-e29304100016",
     "value": {
       "prospect_id": "team-30-beacon",
       "product_id": "schema-audit-pack",
@@ -814,10 +836,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c2afa9bff407",
+    "entry_id": "mem-bf152087cb2f",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-5a14fd1ca4ef",
+    "key": "msg-28b0c20bcde9",
     "value": {
       "prospect_id": "team-31-harborline",
       "product_id": "delivery-harness",
@@ -836,10 +858,10 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-3073c0fc7583",
+    "entry_id": "mem-d95536898ab3",
     "scope": "system_work",
     "subject_id": "sent_log",
-    "key": "msg-634326dec561",
+    "key": "msg-1080fb5b8d25",
     "value": {
       "prospect_id": "team-32-meadow",
       "product_id": "delivery-harness",

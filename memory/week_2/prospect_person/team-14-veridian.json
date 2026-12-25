@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-9c78e13abaa8",
+    "entry_id": "mem-21c68c363841",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0f4c0423226e",
+    "entry_id": "mem-22080965fbbd",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4bea3541eea5",
+    "entry_id": "mem-5045f458be5d",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ca0464b357e7",
+    "entry_id": "mem-6c53777426a3",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-6b062e44dc34",
+    "entry_id": "mem-e373c75694a8",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b851c0cfcb6f",
+    "entry_id": "mem-493609c7d79e",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,31 +87,16 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a7eaff36240d",
-    "scope": "prospect_person",
-    "subject_id": "team-14-veridian",
-    "key": "discovered_fact",
-    "value": "Three client tiers have overlapping discount caps.",
-    "source": "prospect:hannah",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": null,
-    "forgotten": false,
-    "forgotten_reason": null,
-    "forgotten_at": null,
-    "pinned_commitment": true
-  },
-  {
-    "entry_id": "mem-45b3c2bef01d",
+    "entry_id": "mem-cb3021b6d2db",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "call_booked",
     "value": {
-      "call_id": "call-9b73779dd8",
-      "product_id": "schema-audit-pack",
-      "quoted_pilot_usd": 1800.0
+      "call_id": "call-a26c513138",
+      "product_id": "schema-audit-pack"
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -119,13 +104,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-923b890f2f40",
+    "entry_id": "mem-fac17f6d1b21",
     "scope": "prospect_person",
     "subject_id": "team-14-veridian",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

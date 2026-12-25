@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-a60633ab486e",
+    "entry_id": "mem-e83ac7bb86ca",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b2c6f0e17199",
+    "entry_id": "mem-70c6f6188d7c",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e70c922b4c53",
+    "entry_id": "mem-cf8fd20e88bb",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f80ef0de34d8",
+    "entry_id": "mem-1ecb59473b1c",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 1800.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-885240061fe8",
+    "entry_id": "mem-a8c49ed0fb3b",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7e9d3e001564",
+    "entry_id": "mem-90735e53f429",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,17 +87,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f8cc14c5afff",
+    "entry_id": "mem-4e493470a569",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
-    "key": "call_booked",
-    "value": {
-      "call_id": "call-acbc70e175",
-      "product_id": "schema-audit-pack",
-      "quoted_pilot_usd": 1800.0
-    },
-    "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "key": "discovered_fact",
+    "value": "We need Z3 boundary proof on our $10,000 threshold.",
+    "source": "prospect:rachel",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -105,13 +101,30 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-e0261fd826e2",
+    "entry_id": "mem-40aab4053f1d",
+    "scope": "prospect_person",
+    "subject_id": "team-22-finwatch",
+    "key": "call_booked",
+    "value": {
+      "call_id": "call-0d58b5166b",
+      "product_id": "schema-audit-pack"
+    },
+    "source": "conversation-agent",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-93d9888a842b",
     "scope": "prospect_person",
     "subject_id": "team-22-finwatch",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

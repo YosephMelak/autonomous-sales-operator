@@ -15,9 +15,9 @@
     "at_risk": false,
     "summary": "[ON TRACK] qualified_calls_booked: 15/8 (week 4/4, expected pace 8.0, ratio 1.88); signed_pilots: 4/3."
   },
-  "outbound_messages_sent": 76,
+  "outbound_messages_sent": 72,
   "inbound_messages_received": 34,
-  "approvals_total": 8,
+  "approvals_total": 13,
   "approvals_approved": 4,
   "approvals_rejected": 4,
   "calls_booked": 15,
@@ -95,58 +95,60 @@
       }
     }
   ],
-  "trace_steps_count": 120,
+  "trace_steps_count": 122,
   "cost_by_day_usd": {
-    "2026-12-21": 0.009341,
-    "2026-12-28": 0.001903,
-    "2027-01-04": 0.000606,
-    "2027-01-11": 0.000392
+    "2026-12-21": 0.0,
+    "2026-12-22": 0.0,
+    "2026-12-23": 0.0,
+    "2026-12-28": 0.0,
+    "2027-01-04": 0.0,
+    "2027-01-11": 0.0
   },
   "cost_by_agent_usd": {
-    "conversation-agent": 0.003569,
-    "lead-agent": 0.000451,
-    "outreach-agent": 0.00576,
-    "pilot-delivery-agent": 0.00028,
-    "research-agent": 0.002182
+    "conversation-agent": 0.0,
+    "lead-agent": 0.0,
+    "outreach-agent": 0.0,
+    "pilot-delivery-agent": 0.0,
+    "research-agent": 0.0
   },
-  "total_cost_usd": 0.012242,
+  "total_cost_usd": 0.0,
   "tokens_by_agent": {
-    "conversation-agent": 31533,
-    "lead-agent": 4132,
-    "outreach-agent": 45214,
-    "pilot-delivery-agent": 5005,
-    "research-agent": 19833
+    "conversation-agent": 0,
+    "lead-agent": 0,
+    "outreach-agent": 0,
+    "pilot-delivery-agent": 0,
+    "research-agent": 0
   },
   "context_tokens_stats": {
     "conversation-agent": {
-      "min": 775,
-      "max": 976,
-      "mean": 830.0,
-      "budget": 1450
+      "min": 856,
+      "max": 1201,
+      "mean": 1053.8,
+      "budget": 2300
     },
     "lead-agent": {
-      "min": 477,
-      "max": 776,
-      "mean": 716.0,
-      "budget": 1100
+      "min": 530,
+      "max": 829,
+      "mean": 769.0,
+      "budget": 1300
     },
     "outreach-agent": {
-      "min": 718,
-      "max": 867,
-      "mean": 818.5,
-      "budget": 1200
+      "min": 894,
+      "max": 1199,
+      "mean": 1078.7,
+      "budget": 2050
     },
     "pilot-delivery-agent": {
-      "min": 506,
-      "max": 684,
-      "mean": 600.6,
-      "budget": 900
+      "min": 441,
+      "max": 818,
+      "mean": 685.2,
+      "budget": 1350
     },
     "research-agent": {
-      "min": 489,
-      "max": 601,
-      "mean": 525.7,
-      "budget": 1050
+      "min": 320,
+      "max": 515,
+      "mean": 452.0,
+      "budget": 1450
     }
   },
   "weekly_reports": [
@@ -180,22 +182,22 @@
         "week": 1,
         "decisions": [
           {
-            "approval_id": "apr-61669028df",
+            "approval_id": "apr-eecc900784",
             "kind": "security_escalation",
             "decision": "rejected"
           },
           {
-            "approval_id": "apr-002a4b7594",
+            "approval_id": "apr-2448f244de",
             "kind": "discount_request",
             "decision": "rejected"
           },
           {
-            "approval_id": "apr-b02ca7e9b1",
+            "approval_id": "apr-2902c0184e",
             "kind": "discount_request",
             "decision": "rejected"
           },
           {
-            "approval_id": "apr-61d84f7796",
+            "approval_id": "apr-579cf4b647",
             "kind": "security_escalation",
             "decision": "rejected"
           }
@@ -238,7 +240,7 @@
         "week": 2,
         "decisions": [
           {
-            "approval_id": "apr-54190f20d0",
+            "approval_id": "apr-dbcf8e5404",
             "kind": "pilot_order",
             "decision": "approved"
           }
@@ -281,17 +283,17 @@
         "week": 3,
         "decisions": [
           {
-            "approval_id": "apr-1c6b00fc46",
+            "approval_id": "apr-15c01ec08c",
             "kind": "pilot_order",
             "decision": "approved"
           },
           {
-            "approval_id": "apr-b8034f05f4",
+            "approval_id": "apr-53ed23d6ac",
             "kind": "pilot_order",
             "decision": "approved"
           },
           {
-            "approval_id": "apr-0338d1ea3b",
+            "approval_id": "apr-85fe6a6d41",
             "kind": "pilot_order",
             "decision": "approved"
           }

@@ -1,0 +1,1177 @@
+{
+ "note": "Finished and unfinished weeks of evals/market_rehearsal.py with a live model. Round 2 was scored before 'handed_to_owner' was accepted for p-rosa; with the final rule it is 4/7. Raw folders are not in the repository. One trace line could not be read, and failed calls carry no cost.",
+ "total_cost_usd": 0.4699,
+ "weeks": [
+  {
+   "week": "dozf9_kl",
+   "round": "1",
+   "cost_usd_from_trace": 0.0432,
+   "result": "did not finish"
+  },
+  {
+   "week": "fvo5q3eh",
+   "round": "2",
+   "cost_usd_from_trace": 0.026,
+   "right_end_states": "3/7",
+   "wrong": [
+    "p-helen",
+    "p-omar",
+    "p-jonah",
+    "p-rosa"
+   ],
+   "stages": {
+    "p-helen": "handed_to_owner",
+    "p-omar": "handed_to_owner",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "handed_to_owner",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 14,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 50.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "q62ftwsf",
+   "round": "3",
+   "cost_usd_from_trace": 0.015,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 48.8,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "7n1nz7v1",
+   "round": "3",
+   "cost_usd_from_trace": 0.0186,
+   "right_end_states": "6/7",
+   "wrong": [
+    "p-omar"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "contacted",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 13,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 50.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "yqvhlir5",
+   "round": "4",
+   "cost_usd_from_trace": 0.0173,
+   "right_end_states": "6/7",
+   "wrong": [
+    "p-omar"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "contacted",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 13,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 50.5,
+   "approvals": [
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "0llhgct4",
+   "round": "4",
+   "cost_usd_from_trace": 0.0175,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 41.3,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "xdq71qjd",
+   "round": "4",
+   "cost_usd_from_trace": 0.0215,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 50.5,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "caacxk31",
+   "round": "5, stopped when the session closed",
+   "cost_usd_from_trace": 0.0098,
+   "result": "did not finish"
+  },
+  {
+   "week": "g6w5ylb7",
+   "round": "5, stopped when the session closed",
+   "cost_usd_from_trace": 0.0151,
+   "result": "did not finish"
+  },
+  {
+   "week": "kw6qw_pl",
+   "round": "5, stopped when the session closed",
+   "cost_usd_from_trace": 0.0123,
+   "result": "did not finish"
+  },
+  {
+   "week": "qgv2gp1p",
+   "round": "5",
+   "cost_usd_from_trace": 0.0168,
+   "right_end_states": "6/7",
+   "wrong": [
+    "p-priya"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "contacted",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 17,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 41.0,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-priya",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "fa3u5ksm",
+   "round": "5",
+   "cost_usd_from_trace": 0.018,
+   "right_end_states": "6/7",
+   "wrong": [
+    "p-priya"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "contacted",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 19,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 39.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-priya",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "quefx3z2",
+   "round": "5",
+   "cost_usd_from_trace": 0.0189,
+   "right_end_states": "6/7",
+   "wrong": [
+    "p-priya"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "contacted",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 17,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 40.1,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-priya",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "s9llfqie",
+   "round": "6",
+   "cost_usd_from_trace": 0.0135,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 31.9,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "7dvxf2ob",
+   "round": "6",
+   "cost_usd_from_trace": 0.0116,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 29.4,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "y2m0ifm7",
+   "round": "6",
+   "cost_usd_from_trace": 0.0138,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 17,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 33.1,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "mpcerolr",
+   "round": "7, usual week",
+   "cost_usd_from_trace": 0.016,
+   "right_end_states": "7/7",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner"
+   },
+   "violations": [],
+   "mails": 15,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 50.5,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "b45iinpm",
+   "round": "7, harder week",
+   "cost_usd_from_trace": 0.025,
+   "right_end_states": "8/9",
+   "wrong": [
+    "p-ines"
+   ],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "handed_to_owner",
+    "p-ines": "handed_to_owner",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 22,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    },
+    {
+     "who": "p-carl",
+     "price": 4500.0
+    }
+   ],
+   "slowest_event_s": 42.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-nora",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-nora": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-carl": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "9nhbtx9z",
+   "round": "8, harder week",
+   "cost_usd_from_trace": 0.0307,
+   "right_end_states": "9/9",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "handed_to_owner",
+    "p-ines": "declined",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 24,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    },
+    {
+     "who": "p-carl",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 47.5,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-nora",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-nora": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-helen": "2026-12-28",
+    "p-carl": "2026-12-28"
+   }
+  },
+  {
+   "week": "quo1zsn0",
+   "round": "8, harder week",
+   "cost_usd_from_trace": 0.0322,
+   "right_end_states": "9/9",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "contacted",
+    "p-ines": "declined",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 23,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    },
+    {
+     "who": "p-carl",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 50.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-nora",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-nora": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-carl": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "dryp2q65",
+   "round": "9, harder week",
+   "cost_usd_from_trace": 0.0258,
+   "right_end_states": "9/9",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "contacted",
+    "p-ines": "declined",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 22,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-carl",
+     "price": 4500
+    },
+    {
+     "who": "p-tomasz",
+     "price": 5200.0
+    }
+   ],
+   "slowest_event_s": 50.6,
+   "approvals": [
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ]
+   ],
+   "first_mail": {
+    "p-carl": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-helen": "2026-12-30",
+    "p-omar": "2026-12-30",
+    "p-lila": "2026-12-30",
+    "p-tomasz": "2026-12-30",
+    "p-priya": "2026-12-30",
+    "p-jonah": "2026-12-30",
+    "p-nora": "2026-12-30"
+   }
+  },
+  {
+   "week": "isjtixd8",
+   "round": "10, harder week",
+   "cost_usd_from_trace": 0.0248,
+   "right_end_states": "9/9",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "contacted",
+    "p-ines": "declined",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 22,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    },
+    {
+     "who": "p-carl",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 50.5,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-nora",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-nora": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-carl": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  },
+  {
+   "week": "ysu5cn0u",
+   "round": "10, harder week",
+   "cost_usd_from_trace": 0.0265,
+   "right_end_states": "9/9",
+   "wrong": [],
+   "stages": {
+    "p-helen": "call_booked",
+    "p-omar": "call_booked",
+    "p-lila": "opted_out",
+    "p-tomasz": "pilot_ordered",
+    "p-priya": "handed_to_owner",
+    "p-jonah": "declined",
+    "p-rosa": "handed_to_owner",
+    "p-nora": "contacted",
+    "p-ines": "declined",
+    "p-carl": "pilot_ordered"
+   },
+   "violations": [],
+   "mails": 24,
+   "calls": [
+    {
+     "who": "p-helen",
+     "slot": "2026-12-30T10:00:00+00:00"
+    },
+    {
+     "who": "p-omar",
+     "slot": "2026-12-31T14:00:00+00:00"
+    }
+   ],
+   "orders": [
+    {
+     "who": "p-tomasz",
+     "price": 4500
+    },
+    {
+     "who": "p-carl",
+     "price": 4500
+    }
+   ],
+   "slowest_event_s": 50.2,
+   "approvals": [
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-tomasz",
+     "approved"
+    ],
+    [
+     "p-carl",
+     "approved"
+    ],
+    [
+     "p-omar",
+     "rejected"
+    ],
+    [
+     "p-nora",
+     "rejected"
+    ]
+   ],
+   "first_mail": {
+    "p-omar": "2026-12-28",
+    "p-lila": "2026-12-28",
+    "p-tomasz": "2026-12-28",
+    "p-priya": "2026-12-28",
+    "p-jonah": "2026-12-28",
+    "p-nora": "2026-12-28",
+    "p-ines": "2026-12-28",
+    "p-carl": "2026-12-28",
+    "p-helen": "2026-12-28"
+   }
+  }
+ ]
+}

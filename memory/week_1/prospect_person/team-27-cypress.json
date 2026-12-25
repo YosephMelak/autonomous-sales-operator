@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-4252f2e8b1c0",
+    "entry_id": "mem-826480204751",
     "scope": "prospect_person",
     "subject_id": "team-27-cypress",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-6dae42942bec",
+    "entry_id": "mem-80ab7e05a9cf",
     "scope": "prospect_person",
     "subject_id": "team-27-cypress",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0343a8a30d55",
+    "entry_id": "mem-684b785a0602",
     "scope": "prospect_person",
     "subject_id": "team-27-cypress",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-72a68e379512",
+    "entry_id": "mem-4d854ec03a41",
     "scope": "prospect_person",
     "subject_id": "team-27-cypress",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-e97c6e6d2af2",
+    "entry_id": "mem-81f35b14fcad",
     "scope": "prospect_person",
     "subject_id": "team-27-cypress",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

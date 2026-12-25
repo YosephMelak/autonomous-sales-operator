@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-d4a0bd21fa82",
+    "entry_id": "mem-7fe20531af9b",
     "scope": "prospect_person",
     "subject_id": "team-23-pelican",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a232c4b8724b",
+    "entry_id": "mem-1f080b93872f",
     "scope": "prospect_person",
     "subject_id": "team-23-pelican",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f24cbc59b544",
+    "entry_id": "mem-645675d408be",
     "scope": "prospect_person",
     "subject_id": "team-23-pelican",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0585eaec8b8c",
+    "entry_id": "mem-f645b2ad3109",
     "scope": "prospect_person",
     "subject_id": "team-23-pelican",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-633d85ce288c",
+    "entry_id": "mem-147e4fac2fc3",
     "scope": "prospect_person",
     "subject_id": "team-23-pelican",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-2b2242871aa6",
+    "entry_id": "mem-26451b81583f",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-6a87086041d0",
+    "entry_id": "mem-633c86234e21",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4685bde4ea36",
+    "entry_id": "mem-07140e9d2a38",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c2bf92f083f3",
+    "entry_id": "mem-21e8bed700cd",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-57ccb6940109",
+    "entry_id": "mem-2fdf86389f80",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "last_contacted_at",
@@ -73,27 +73,27 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5e355f436188",
+    "entry_id": "mem-3e09b72c80e1",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": "mem-afeb51851c8d",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-b6b13ec238f5",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-83a5a528d6ce",
+    "entry_id": "mem-1d15751a9364",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "discovered_fact",
-    "value": "Shared intake form must never store raw diagnosis text.",
+    "value": "Constraint: the shared intake form must never store diagnosis text.",
     "source": "prospect:omar",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -101,7 +101,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-afeb51851c8d",
+    "entry_id": "mem-b6b13ec238f5",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "replied",
@@ -115,14 +115,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-00af2874465a",
+    "entry_id": "mem-b6262b686006",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "call_booked",
     "value": {
-      "call_id": "call-3a5f354710",
-      "product_id": "delivery-harness",
-      "quoted_pilot_usd": 4500.0
+      "call_id": "call-d30b783e47",
+      "product_id": "delivery-harness"
     },
     "source": "conversation-agent",
     "created_at": "2026-12-28T13:00:00Z",
@@ -133,7 +132,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-9650f2ec96ed",
+    "entry_id": "mem-2710ee050149",
     "scope": "prospect_person",
     "subject_id": "cedar-omar",
     "key": "end_state",

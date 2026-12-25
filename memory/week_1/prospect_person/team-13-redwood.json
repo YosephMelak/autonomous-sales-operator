@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-76b4ce4d5b96",
+    "entry_id": "mem-fb4ca7492cd4",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b61d7cb70d3e",
+    "entry_id": "mem-6db40f603b9e",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-dfd3b15aaa10",
+    "entry_id": "mem-5c562bbc6f14",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5bff59bbc47c",
+    "entry_id": "mem-09641bd8911b",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-5bce6e6317e2",
+    "entry_id": "mem-45beedef9e7d",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b09cf709064e",
+    "entry_id": "mem-dfc0e824fc81",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,17 +87,16 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a981d8b3dfaa",
+    "entry_id": "mem-aadf65cef1a9",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "call_booked",
     "value": {
-      "call_id": "call-327938c0f2",
-      "product_id": "delivery-harness",
-      "quoted_pilot_usd": 4500.0
+      "call_id": "call-980e1eec80",
+      "product_id": "delivery-harness"
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -105,13 +104,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-36ad226d7232",
+    "entry_id": "mem-cc0575a8dfcf",
     "scope": "prospect_person",
     "subject_id": "team-13-redwood",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

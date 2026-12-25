@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-0144b6e48549",
+    "entry_id": "mem-7d3c43095024",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-873511733c90",
+    "entry_id": "mem-6ce95cfc6074",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ab487b2e23dd",
+    "entry_id": "mem-883937829622",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-079c2368d6e9",
+    "entry_id": "mem-60c4892c79f1",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-e808bcc26338",
+    "entry_id": "mem-04b5499b8446",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,27 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-fc633723ca08",
+    "entry_id": "mem-5b34b36d76b6",
     "scope": "prospect_person",
     "subject_id": "team-20-marigold",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-f11158a73313",
+    "scope": "prospect_person",
+    "subject_id": "team-20-marigold",
+    "key": "end_state",
+    "value": "handoff_to_owner",
+    "source": "conversation-agent",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

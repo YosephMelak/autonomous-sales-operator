@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-d4736e4bb122",
+    "entry_id": "mem-808717afed47",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-227c4db8007c",
+    "entry_id": "mem-5f5a9a1ca35e",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7ec6a8a4443b",
+    "entry_id": "mem-3e0a97085ddd",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-08256d579d6b",
+    "entry_id": "mem-635d87a68692",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-ccd2e0c85d08",
+    "entry_id": "mem-9ad2f379dbfa",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "last_contacted_at",
@@ -73,56 +73,55 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f6512f100da1",
+    "entry_id": "mem-b3785513051b",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": "mem-1afe2df00a2f",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-9f441cf0d66f",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1afe2df00a2f",
+    "entry_id": "mem-f9a23a84e350",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
-    "key": "replied",
-    "value": true,
-    "source": "mail_sandbox",
-    "created_at": "2026-12-28T13:00:00Z",
-    "replaced_by": "mem-963db46687d3",
+    "key": "end_state",
+    "value": "handoff_to_owner",
+    "source": "conversation-agent",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-6aafa285b241",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a1484988a047",
+    "entry_id": "mem-9f441cf0d66f",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
-    "key": "discovered_fact",
-    "value": "Needs idempotent settlement webhooks.",
-    "source": "prospect:nadia",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
     "created_at": "2026-12-28T13:00:00Z",
-    "replaced_by": null,
+    "replaced_by": "mem-ea40851f9af5",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
-    "pinned_commitment": true
+    "pinned_commitment": false
   },
   {
-    "entry_id": "mem-99f16617484f",
+    "entry_id": "mem-0e644b0d24d5",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "call_booked",
     "value": {
-      "call_id": "call-9351d26f56",
-      "product_id": "delivery-harness",
-      "quoted_pilot_usd": 4500.0
+      "call_id": "call-80ad222137",
+      "product_id": "delivery-harness"
     },
     "source": "conversation-agent",
     "created_at": "2026-12-28T13:00:00Z",
@@ -133,21 +132,21 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-74377c6ed28c",
+    "entry_id": "mem-6aafa285b241",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
     "created_at": "2026-12-28T13:00:00Z",
-    "replaced_by": "mem-0db372522902",
+    "replaced_by": "mem-8cdbddfbd13b",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-963db46687d3",
+    "entry_id": "mem-ea40851f9af5",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "replied",
@@ -161,7 +160,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9479177a4577",
+    "entry_id": "mem-5b47e91f2726",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "pilot_commitment",
@@ -180,35 +179,35 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-0db372522902",
+    "entry_id": "mem-8cdbddfbd13b",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "end_state",
     "value": "awaiting_pilot_approval",
     "source": "conversation-agent",
     "created_at": "2027-01-04T13:00:00Z",
-    "replaced_by": "mem-e16287a9e457",
+    "replaced_by": "mem-6b469ed81e6a",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e16287a9e457",
+    "entry_id": "mem-6b469ed81e6a",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "end_state",
     "value": "pilot_ordered",
     "source": "pilot-delivery-agent",
     "created_at": "2027-01-04T16:30:00Z",
-    "replaced_by": "mem-f554b1865a69",
+    "replaced_by": "mem-12a0441cd69e",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f554b1865a69",
+    "entry_id": "mem-12a0441cd69e",
     "scope": "prospect_person",
     "subject_id": "team-10-kestrel",
     "key": "end_state",

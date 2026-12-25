@@ -13,7 +13,12 @@ target_audience: 'Small engineering and compliance teams wanting mathematical pr
   stack.
 
   '
-match_keywords: [audit, invariant, proof, z3, compliance]
+match_keywords:
+- audit
+- invariant
+- proof
+- z3
+- compliance
 deliverables:
 - Rule-to-check coverage matrix for all stated policy rules
 - Z3 SMT invariant model verifying threshold and conservation bounds

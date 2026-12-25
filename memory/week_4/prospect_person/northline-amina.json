@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-6867750ecbc8",
+    "entry_id": "mem-33a0cc8da334",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a4c07e47a097",
+    "entry_id": "mem-1013f45f7edd",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5f31a8c6574b",
+    "entry_id": "mem-b3587bb906ad",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "matched_product_id",
@@ -42,27 +42,16 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-924aade3b0c7",
+    "entry_id": "mem-b44aef725c89",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
-    "key": "replied",
-    "value": true,
-    "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": "mem-33a71999d8af",
-    "forgotten": false,
-    "forgotten_reason": null,
-    "forgotten_at": null,
-    "pinned_commitment": false
-  },
-  {
-    "entry_id": "mem-98909d455f2d",
-    "scope": "prospect_person",
-    "subject_id": "northline-amina",
-    "key": "discovered_fact",
-    "value": "Night-shift dispatch runs 22:00-06:00 with 14 regional drivers.",
-    "source": "prospect:amina",
-    "created_at": "2026-12-21T13:00:00Z",
+    "key": "quoted_pilot_price",
+    "value": {
+      "product_id": "delivery-harness",
+      "pilot_usd": 4500.0
+    },
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:05:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -70,28 +59,69 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-33a71999d8af",
+    "entry_id": "mem-61c4a29c6d42",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
-    "key": "replied",
-    "value": true,
-    "source": "mail_sandbox",
-    "created_at": "2026-12-28T13:00:00Z",
-    "replaced_by": "mem-bae3d294de43",
+    "key": "last_contacted_at",
+    "value": "2026-12-21T09:05:00Z",
+    "source": "outreach-agent",
+    "created_at": "2026-12-21T09:05:00Z",
+    "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-88e0f9e6815f",
+    "entry_id": "mem-662c1dc8dccf",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-ad54c3457fac",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-bf2bc705d967",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "discovered_fact",
+    "value": "Also our night-shift hours are 22:00-06:00 for 14 drivers.",
+    "source": "prospect:amina",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-ad54c3457fac",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "replied",
+    "value": true,
+    "source": "mail_sandbox",
+    "created_at": "2026-12-28T13:00:00Z",
+    "replaced_by": "mem-5d401b6ad22c",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-9b53a44497eb",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "call_booked",
     "value": {
-      "call_id": "call-afd8f41baa",
-      "product_id": "delivery-harness",
-      "quoted_pilot_usd": 4500.0
+      "call_id": "call-3902c6bc0e",
+      "product_id": "delivery-harness"
     },
     "source": "conversation-agent",
     "created_at": "2026-12-28T13:00:00Z",
@@ -102,21 +132,21 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-cd3f0b853f33",
+    "entry_id": "mem-67683d48d615",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
     "created_at": "2026-12-28T13:00:00Z",
-    "replaced_by": "mem-cd2fa10018d3",
+    "replaced_by": "mem-d17ea319a7d9",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-bae3d294de43",
+    "entry_id": "mem-5d401b6ad22c",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "replied",
@@ -130,7 +160,21 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d3d8f014d3df",
+    "entry_id": "mem-543f42684581",
+    "scope": "prospect_person",
+    "subject_id": "northline-amina",
+    "key": "discovered_fact",
+    "value": "We reviewed the $4,500 pilot terms.",
+    "source": "prospect:amina",
+    "created_at": "2027-01-04T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-c3e7b799312d",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "pilot_commitment",
@@ -149,35 +193,35 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-cd2fa10018d3",
+    "entry_id": "mem-d17ea319a7d9",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "end_state",
     "value": "awaiting_pilot_approval",
     "source": "conversation-agent",
     "created_at": "2027-01-04T13:00:00Z",
-    "replaced_by": "mem-9e28c3b25963",
+    "replaced_by": "mem-6fdf118bf40d",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9e28c3b25963",
+    "entry_id": "mem-6fdf118bf40d",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "end_state",
     "value": "pilot_ordered",
     "source": "pilot-delivery-agent",
     "created_at": "2027-01-04T16:30:00Z",
-    "replaced_by": "mem-ba26c0ff57f0",
+    "replaced_by": "mem-e978565df58f",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ba26c0ff57f0",
+    "entry_id": "mem-e978565df58f",
     "scope": "prospect_person",
     "subject_id": "northline-amina",
     "key": "end_state",

@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-1449105c419f",
+    "entry_id": "mem-9bafb0458aba",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-13646f6c764c",
+    "entry_id": "mem-8385a19f918a",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a48dc3f3ccfc",
+    "entry_id": "mem-704f157cb4fe",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-313859fb9d45",
+    "entry_id": "mem-3b37f416636f",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "quoted_pilot_price",
@@ -51,29 +51,29 @@
       "pilot_usd": 1800.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
-    "replaced_by": "mem-4445fadf0d8a",
+    "created_at": "2026-12-22T09:00:00Z",
+    "replaced_by": "mem-37ae2aba5a7b",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-100bad36449b",
+    "entry_id": "mem-9c949d49867c",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
-    "replaced_by": "mem-8a550dc51f94",
+    "created_at": "2026-12-22T09:00:00Z",
+    "replaced_by": "mem-01858e461dc5",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4445fadf0d8a",
+    "entry_id": "mem-37ae2aba5a7b",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "quoted_pilot_price",
@@ -90,7 +90,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-8a550dc51f94",
+    "entry_id": "mem-01858e461dc5",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "last_contacted_at",
@@ -104,7 +104,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-515ce469460f",
+    "entry_id": "mem-3bfb1b099ff2",
     "scope": "prospect_person",
     "subject_id": "team-28-opal",
     "key": "followup_count",

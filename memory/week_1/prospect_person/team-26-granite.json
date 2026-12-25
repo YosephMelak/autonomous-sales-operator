@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-688653ae929a",
+    "entry_id": "mem-162a54eefc75",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-29373c10a948",
+    "entry_id": "mem-7748e692f22f",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d4adc1e32bac",
+    "entry_id": "mem-1464a413e262",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1db923938f2f",
+    "entry_id": "mem-deb95f0ddba7",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 1800.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-83e9152651a6",
+    "entry_id": "mem-c567fb042b70",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4fe6c904f64a",
+    "entry_id": "mem-6606aa68e8b4",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,31 +87,16 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-49d0f5fa633b",
-    "scope": "prospect_person",
-    "subject_id": "team-26-granite",
-    "key": "discovered_fact",
-    "value": "Experienced duplicate ACH batch on restart.",
-    "source": "prospect:maya",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": null,
-    "forgotten": false,
-    "forgotten_reason": null,
-    "forgotten_at": null,
-    "pinned_commitment": true
-  },
-  {
-    "entry_id": "mem-4373081fa0fa",
+    "entry_id": "mem-be9e8dc35a92",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "call_booked",
     "value": {
-      "call_id": "call-e0a52845ab",
-      "product_id": "schema-audit-pack",
-      "quoted_pilot_usd": 1800.0
+      "call_id": "call-c1e16a228d",
+      "product_id": "schema-audit-pack"
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -119,13 +104,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-0676fca0018e",
+    "entry_id": "mem-34cfa3c91a79",
     "scope": "prospect_person",
     "subject_id": "team-26-granite",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

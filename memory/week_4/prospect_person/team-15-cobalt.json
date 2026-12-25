@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-7d889974568f",
+    "entry_id": "mem-cfa9beff7800",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e58a11361bb9",
+    "entry_id": "mem-a72bb0dc87f4",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-21ddf6358211",
+    "entry_id": "mem-5b0bd07d980a",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-96406ad1378d",
+    "entry_id": "mem-8866a4ecdb39",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-410675207619",
+    "entry_id": "mem-ddddf415903c",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4dfe79610cf2",
+    "entry_id": "mem-780a54961913",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,13 +87,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1c2450b6509b",
+    "entry_id": "mem-e87643627dd8",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "opted_out",
     "value": true,
     "source": "prospect:samir",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -101,13 +101,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-0921ec82abbb",
+    "entry_id": "mem-6f599bf962e9",
     "scope": "prospect_person",
     "subject_id": "team-15-cobalt",
     "key": "end_state",
     "value": "opted_out",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

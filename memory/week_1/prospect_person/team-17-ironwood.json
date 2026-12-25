@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-5d60661d611b",
+    "entry_id": "mem-58559bab3ece",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-52a51cea8978",
+    "entry_id": "mem-969e4b401ec5",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-49b347578af9",
+    "entry_id": "mem-c0ce61030de9",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-274071be0837",
+    "entry_id": "mem-4fe27754b644",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 4500.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-8af73d04db59",
+    "entry_id": "mem-3e4fb20abaf7",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c64cf4a27420",
+    "entry_id": "mem-9790db066c73",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,13 +87,27 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f4064b7f2663",
+    "entry_id": "mem-220ad61da7a5",
+    "scope": "prospect_person",
+    "subject_id": "team-17-ironwood",
+    "key": "discovered_fact",
+    "value": "We specifically need an Android app on Google Play for offline crews.",
+    "source": "prospect:luke",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-1b504d9d40a6",
     "scope": "prospect_person",
     "subject_id": "team-17-ironwood",
     "key": "end_state",
     "value": "declined",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-09fc4a9eff2b",
+    "entry_id": "mem-d2dbc8158703",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-6cbedb9231ab",
+    "entry_id": "mem-b3dfc2c005d4",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-dde175dfc861",
+    "entry_id": "mem-b6bf00c13a71",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5d7b0892c4eb",
+    "entry_id": "mem-b68023e2ade9",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 1800.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-ce750ee534d1",
+    "entry_id": "mem-587a2bb19b13",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a0711c01f83e",
+    "entry_id": "mem-c2e4295670cb",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,17 +87,16 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d04918d106e1",
+    "entry_id": "mem-249ff26f8a4f",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "call_booked",
     "value": {
-      "call_id": "call-338dc4eeb2",
-      "product_id": "schema-audit-pack",
-      "quoted_pilot_usd": 1800.0
+      "call_id": "call-639f7c1f99",
+      "product_id": "schema-audit-pack"
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -105,13 +104,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-b6f9fd69e4fd",
+    "entry_id": "mem-b4798e7c1c6c",
     "scope": "prospect_person",
     "subject_id": "team-25-driftwood",
     "key": "end_state",
     "value": "call_booked",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

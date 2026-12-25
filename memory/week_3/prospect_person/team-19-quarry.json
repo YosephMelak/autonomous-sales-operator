@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-b5ed9122755f",
+    "entry_id": "mem-cb5c37e6a61f",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-dbf358b13989",
+    "entry_id": "mem-73ba67f17c9b",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4d6c11602934",
+    "entry_id": "mem-3d10ed64b35c",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-9aa672f8f410",
+    "entry_id": "mem-49c0f3d79fb7",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "quoted_pilot_price",
@@ -51,7 +51,7 @@
       "pilot_usd": 1800.0
     },
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -59,13 +59,13 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-1c0cfc71ff63",
+    "entry_id": "mem-5c6f7f47b516",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "last_contacted_at",
-    "value": "2026-12-21T09:10:00Z",
+    "value": "2026-12-22T09:00:00Z",
     "source": "outreach-agent",
-    "created_at": "2026-12-21T09:10:00Z",
+    "created_at": "2026-12-22T09:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-169fc9dfde3a",
+    "entry_id": "mem-2cff7eaee243",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,7 +87,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-119695f9a5e9",
+    "entry_id": "mem-091076b4bd6f",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "security_event",
@@ -100,7 +100,7 @@
       ]
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -108,13 +108,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-49786d80f23a",
+    "entry_id": "mem-d3d665b10184",
     "scope": "prospect_person",
     "subject_id": "team-19-quarry",
     "key": "end_state",
     "value": "handoff_to_owner",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

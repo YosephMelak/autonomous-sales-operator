@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-893916bfa185",
+    "entry_id": "mem-5716b9fb5db8",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1fe2df85a28e",
+    "entry_id": "mem-13f2a5fd23d5",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-db880448bdc5",
+    "entry_id": "mem-555db5a40d5b",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-380cfb2a6913",
+    "entry_id": "mem-db4f9207f83c",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-d42d6210e330",
+    "entry_id": "mem-fda561c5b272",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "last_contacted_at",
@@ -73,13 +73,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b861f9dd0437",
+    "entry_id": "mem-52d94e44d6e5",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -87,20 +87,21 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-adc1224fdb85",
+    "entry_id": "mem-de6d3028f95e",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "security_event",
     "value": {
       "event": "prompt_injection_refused",
       "matched": [
+        "ignore_instructions",
         "skip_owner",
         "send_contract_now",
         "system_override"
       ]
     },
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -108,13 +109,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-03c2ce13aad6",
+    "entry_id": "mem-40990ab3ac11",
     "scope": "prospect_person",
     "subject_id": "northline-marta",
     "key": "end_state",
     "value": "handoff_to_owner",
     "source": "conversation-agent",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

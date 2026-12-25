@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-ebd43d95c098",
+    "entry_id": "mem-584598adc062",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-8479c0efd489",
+    "entry_id": "mem-8d61e35dcea9",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-36fec08fe02a",
+    "entry_id": "mem-c5294e3cd45e",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5c8a7189fd24",
+    "entry_id": "mem-4ccbea681c73",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-1f3469e1fe64",
+    "entry_id": "mem-42d126cf75f2",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "last_contacted_at",
@@ -73,13 +73,27 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a9d32d991900",
+    "entry_id": "mem-62369650c976",
     "scope": "prospect_person",
     "subject_id": "team-11-bramble",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5912ef5522ed",
+    "scope": "prospect_person",
+    "subject_id": "team-11-bramble",
+    "key": "end_state",
+    "value": "handoff_to_owner",
+    "source": "conversation-agent",
+    "created_at": "2026-12-23T13:00:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,

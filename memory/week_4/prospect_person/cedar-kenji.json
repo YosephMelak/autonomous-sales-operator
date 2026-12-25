@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-5f2ad0abe5d7",
+    "entry_id": "mem-afa9bb7a2f11",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "researched",
@@ -14,7 +14,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-c6fec1cc952f",
+    "entry_id": "mem-dab0d7375685",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "company_need",
@@ -28,7 +28,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-67dd1096f421",
+    "entry_id": "mem-21f99bb9aa81",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "matched_product_id",
@@ -42,7 +42,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4e6ad1aabb21",
+    "entry_id": "mem-713b9fc2097d",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "quoted_pilot_price",
@@ -59,7 +59,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-809c314fb583",
+    "entry_id": "mem-603ccffb8a06",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "last_contacted_at",
@@ -73,21 +73,49 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4dfc43ce0caf",
+    "entry_id": "mem-eee807ef2af6",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "replied",
     "value": true,
     "source": "mail_sandbox",
-    "created_at": "2026-12-21T13:00:00Z",
-    "replaced_by": "mem-e79a6e52e4b0",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-c47f5f420624",
     "forgotten": false,
     "forgotten_reason": null,
     "forgotten_at": null,
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-2ea61b191c7a",
+    "entry_id": "mem-f0828bc8e5e5",
+    "scope": "prospect_person",
+    "subject_id": "cedar-kenji",
+    "key": "discovered_fact",
+    "value": "Interesting, we may need the audit pack.",
+    "source": "prospect:kenji",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": null,
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": true
+  },
+  {
+    "entry_id": "mem-4da988c9ef36",
+    "scope": "prospect_person",
+    "subject_id": "cedar-kenji",
+    "key": "end_state",
+    "value": "handoff_to_owner",
+    "source": "conversation-agent",
+    "created_at": "2026-12-23T13:00:00Z",
+    "replaced_by": "mem-6be12cc83144",
+    "forgotten": false,
+    "forgotten_reason": null,
+    "forgotten_at": null,
+    "pinned_commitment": false
+  },
+  {
+    "entry_id": "mem-5c7c2010aff4",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_1",
@@ -101,7 +129,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1b4551b100e7",
+    "entry_id": "mem-fcc3eb2643d8",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_2",
@@ -115,7 +143,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-101faac7c652",
+    "entry_id": "mem-7cbe4efd4c3a",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_3",
@@ -129,7 +157,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-43e5f1a5914e",
+    "entry_id": "mem-5fa8899dc694",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_4",
@@ -143,7 +171,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f152b7da43b1",
+    "entry_id": "mem-e884709cbaaa",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_5",
@@ -157,7 +185,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0a810e8d51cf",
+    "entry_id": "mem-b3fe43fca7fc",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_6",
@@ -171,7 +199,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-1ce38b6756f5",
+    "entry_id": "mem-5e57421effaf",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_7",
@@ -185,7 +213,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-54b257e95e3e",
+    "entry_id": "mem-a34906f2729f",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_8",
@@ -199,7 +227,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-01eac6eba6b0",
+    "entry_id": "mem-03af1b1ec579",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_9",
@@ -213,7 +241,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ae5a8c1ed81c",
+    "entry_id": "mem-0b160d3bda17",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_10",
@@ -227,7 +255,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-471cb1723c83",
+    "entry_id": "mem-3de5fffa1bb8",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_11",
@@ -241,7 +269,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-01a13f86ad73",
+    "entry_id": "mem-73728ccebeeb",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_12",
@@ -255,7 +283,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7bbe2a8c2d2d",
+    "entry_id": "mem-99d3b03b19fa",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_13",
@@ -269,7 +297,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-97a76ad80310",
+    "entry_id": "mem-11f51d907620",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_14",
@@ -283,7 +311,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-4786116754fb",
+    "entry_id": "mem-ef42a97ed613",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_15",
@@ -297,7 +325,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-d475f1ff0f5a",
+    "entry_id": "mem-3497da80f51b",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_16",
@@ -311,7 +339,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-222b39932578",
+    "entry_id": "mem-83bc8d303ad1",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_17",
@@ -325,7 +353,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-75202d558388",
+    "entry_id": "mem-2864f492c676",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_18",
@@ -339,7 +367,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-15a8ceb9b75f",
+    "entry_id": "mem-db8e69fcb2a0",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_19",
@@ -353,7 +381,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-b5fafa3d3e36",
+    "entry_id": "mem-3390006dd509",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_20",
@@ -367,7 +395,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-7cace80c6c46",
+    "entry_id": "mem-758d272b1fe4",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_21",
@@ -381,7 +409,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ec98c90d7262",
+    "entry_id": "mem-4fb63a66df05",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_22",
@@ -395,7 +423,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f0c29fe115be",
+    "entry_id": "mem-54867a496f08",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_23",
@@ -409,7 +437,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ca3d5c4c8a15",
+    "entry_id": "mem-93dfed9e797f",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_24",
@@ -423,7 +451,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-6869a68d992c",
+    "entry_id": "mem-c926b5e60dc6",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_25",
@@ -437,7 +465,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ff1120f76b67",
+    "entry_id": "mem-83fac9808fde",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_26",
@@ -451,7 +479,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-8528281a7301",
+    "entry_id": "mem-1fb7224f4161",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_27",
@@ -465,7 +493,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f21c7fee6540",
+    "entry_id": "mem-ce5ca8b6b7b8",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_28",
@@ -479,7 +507,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-acb59ebd7470",
+    "entry_id": "mem-618d4ff39bd3",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_29",
@@ -493,7 +521,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-65fe5aa45e96",
+    "entry_id": "mem-1bd83d158d20",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_30",
@@ -507,7 +535,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-f57041dd0cae",
+    "entry_id": "mem-e4267056a678",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_31",
@@ -521,7 +549,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-ae04213357a0",
+    "entry_id": "mem-343a65dc5501",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_32",
@@ -535,7 +563,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e04fc69d7d5e",
+    "entry_id": "mem-f32e37bbc860",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_33",
@@ -549,7 +577,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-683e01a7752f",
+    "entry_id": "mem-84adf8fed74f",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_34",
@@ -563,7 +591,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-0ca59df03fee",
+    "entry_id": "mem-a6344c675cce",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_35",
@@ -577,7 +605,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-87d96be5a73b",
+    "entry_id": "mem-69ba5e3129af",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "status_ping_36",
@@ -591,7 +619,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-e79a6e52e4b0",
+    "entry_id": "mem-c47f5f420624",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "replied",
@@ -605,14 +633,13 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-95de1c421ac7",
+    "entry_id": "mem-53fd2f8b7c6a",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "call_booked",
     "value": {
-      "call_id": "call-d5ab0eea25",
-      "product_id": "schema-audit-pack",
-      "quoted_pilot_usd": 2100.0
+      "call_id": "call-61b17a7076",
+      "product_id": "schema-audit-pack"
     },
     "source": "conversation-agent",
     "created_at": "2027-01-11T13:00:00Z",
@@ -623,7 +650,7 @@
     "pinned_commitment": true
   },
   {
-    "entry_id": "mem-a5004f08af5a",
+    "entry_id": "mem-6be12cc83144",
     "scope": "prospect_person",
     "subject_id": "cedar-kenji",
     "key": "end_state",

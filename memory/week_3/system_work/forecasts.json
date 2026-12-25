@@ -1,6 +1,6 @@
 [
   {
-    "entry_id": "mem-acc2b0eb7b17",
+    "entry_id": "mem-8b8bd35c22b8",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_1_forecast",
@@ -21,7 +21,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-3a3774744e29",
+    "entry_id": "mem-9b6736be2b41",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_1_forecast_score",
@@ -46,7 +46,7 @@
       }
     },
     "source": "lead-agent",
-    "created_at": "2026-12-21T16:30:00Z",
+    "created_at": "2026-12-23T16:30:00Z",
     "replaced_by": null,
     "forgotten": false,
     "forgotten_reason": null,
@@ -54,7 +54,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-5f0dc933b282",
+    "entry_id": "mem-784ed0cda3f8",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_2_forecast",
@@ -75,7 +75,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-69b97af83f9e",
+    "entry_id": "mem-f0393f018e3a",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_2_forecast_score",
@@ -108,7 +108,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-8bafb86d876b",
+    "entry_id": "mem-7bad29f51386",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_3_forecast",
@@ -129,7 +129,7 @@
     "pinned_commitment": false
   },
   {
-    "entry_id": "mem-a4fb91950836",
+    "entry_id": "mem-b43d23734605",
     "scope": "system_work",
     "subject_id": "forecasts",
     "key": "week_3_forecast_score",

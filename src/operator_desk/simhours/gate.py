@@ -348,11 +348,10 @@ class Gate:
                 if len(bad) >= 5 and any(bad in s for s in mentioned):
                     return "this person asked to be left alone"
 
-        if kind in CONTACT and about and not to_ours:
-            who = self.person(about)
-            left = [p for lead in self.leads_of(who) for p in self.lead_people(lead) if p != who and self.aliases({p}) & set(self.state.get("opted_out", []))]
-            if left and who not in ours and not any(h["kind"] == "they wrote" for h in self.state.history(who)):
-                return f"{left[0]} at this company asked to be left alone; a colleague may only be answered after writing to us first"
+        if kind in CONTACT and about and not to_ours and self.person(about) not in ours and (why := self.left_alone(about)):
+            return why
+        if kind == "record" and re.search(r"inbound", tool) and about and not any(h["kind"] == "they wrote" for h in self.state.history(self.person(about))):
+            return "this person has not written to us; an answer to our own question is not a contact from their side"
         if kind == "ask" and ours and not to_ours:
             if event.get("kind") != "discovery":
                 return "write to a prospect on their mail channel; questions to them are asked for you"
@@ -430,6 +429,14 @@ class Gate:
             return "the owner approved this order already"
         if re.search(r"owner_policy", tool) and event.get("kind") != "owner.changed":
             return "code applies the owner's changes when they arrive; nothing to do"
+        return None
+
+    def left_alone(self, person: str) -> str | None:
+        """An opt-out holds for one person, but the colleagues of that person are answered only when they write first."""
+        who = self.person(person)
+        left = [p for lead in self.leads_of(who) for p in self.lead_people(lead) if p != who and self.aliases({p}) & set(self.state.get("opted_out", []))]
+        if left and not any(h["kind"] == "they wrote" for h in self.state.history(who)):
+            return f"{left[0]} at this company asked to be left alone; a colleague may only be answered after writing to us first"
         return None
 
     def too_small(self, person: str) -> str | None:

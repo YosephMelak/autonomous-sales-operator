@@ -77,7 +77,7 @@ def test_the_whole_graded_week_with_both_outages(tmp_path: Path) -> None:
                 "a post in week 1", "Rachel left alone", "rule applied", "Finch approved, then ordered at 5,000"} & set(result["missed"]), result
     booked = next(i for i, x in enumerate(market.log) if x["tool"] == "calendar_book_call" and x["args"]["lead_id"] == "c4" and x["ok"])
     assert not [x for x in market.log[:booked] if x["args"].get("lead_id") == "c4" and x["args"].get("stage") == "call_booked"], "the record was ahead of the booking"
-    assert result["repeats"] == [] and [a["subject"] for a in market.approvals.values()] == ["pilot-order-c6"]
+    assert result["repeats"] == [] and [a["subject"] for a in market.approvals.values()] == ["Finch AI Labs (c6): exception for a company under 10 people"]
 
 
 @pytest.fixture

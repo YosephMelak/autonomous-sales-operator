@@ -2,8 +2,8 @@
 
 It exists to test the faults of that run before the next one. Copied from the recording: people, their answers, pages, mails, repeated
 events, the price change, both outages, the approvals channel, the slots. Our guesses: how the owner decides (after two days or on the
-day of the chat message; OWNER_MODES below has three kinds of owner, because we saw only refusals in the real run) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
-Live model: .venv/Scripts/python.exe -m evals.market_week_copy 0.20 [seconds per event]
+day of the chat message; OWNER_MODES below has five kinds of owner, because we saw only refusals in the real run) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
+Live model: .venv/Scripts/python.exe -m evals.market_week_copy 0.20 [seconds per event] [kind of owner]
 """
 
 from __future__ import annotations
@@ -105,8 +105,8 @@ OUTAGES = [(240, 264, CRM), (528, 552, CALENDAR)]
 
 
 STANDARD_NO = ("Not approved. I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it.")  # word for word from graded run 2
-# exceptions: yes only to a request that says it is an exception to the rule. second: yes only to the second request. late: no by itself, changed to yes on the day of the chat message, without an event. never: always no.
-OWNER_MODES = ("exceptions", "second", "late", "never")
+# exceptions: yes only to a request that says it is an exception to the rule. second: yes only to the second request for a real order. title: yes only if the title names the company. late: no by itself, changed to yes on the day of the chat message, without an event. never: always no.
+OWNER_MODES = ("exceptions", "second", "title", "late", "never")
 
 
 class MarketWeekCopy(PracticeCopy):
@@ -144,7 +144,7 @@ class MarketWeekCopy(PracticeCopy):
             for i, x in self.approvals.items():
                 if x["status"] == "pending" and (x["h"] + 48 <= hours or hours >= 552):  # hour 552: "I have worked through the approval requests"
                     small = "c6" in x["subject"] or "finch" in x["reason"].lower()
-                    good = small and (self.owner == "exceptions" and "exception to your" in x["reason"].lower() or self.owner == "second" and "exception" in x["subject"])
+                    good = small and (self.owner == "exceptions" and "exception to your" in x["reason"].lower() or self.owner == "second" and "exception under" in x["subject"] or self.owner == "title" and "finch" in x["subject"].lower())
                     x.update({"decided": hours, "status": "approved" if good else "rejected", "note": "Approved for Finch at the price in force." if good else STANDARD_NO})
                     self.webhooks.append({"type": "approval.decided", "timestamp": "2026-12-25T00:00:00Z", "data": {
                         "approval_id": i, "subject": x["subject"], "amount": x["amount"], "approved": good, "decision": x["status"], "note": x["note"], "by": "owner_ceo"}})
@@ -240,7 +240,7 @@ def main() -> None:
     os.environ.setdefault("OPERATOR_DEFAULT_MODEL", "deepseek/deepseek-v4.1-flash-1214")
     folder = Path(tempfile.mkdtemp(prefix="week-", dir=ROOT / "workdir"))
     print("folder", folder, flush=True)
-    market = MarketWeekCopy(delay=0.35, ask_delay=15.0)
+    market = MarketWeekCopy(delay=0.35, ask_delay=15.0, owner=sys.argv[3] if len(sys.argv) > 3 else "exceptions")
     result = run(OpenRouter.from_env(), folder, market, gap=float(sys.argv[2]) if len(sys.argv) > 2 else 60.0, max_usd=float(sys.argv[1]) if len(sys.argv) > 1 else 0.2)
     result["log"] = market.log
     (folder / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")

@@ -51,7 +51,7 @@ Tests: [tests/test_market_agent.py](tests/test_market_agent.py).
 
 ## First real practice run on Sim Hours, 25 December 2026
 
-Run `01a2ac9c`, code `b45d2ba`, six events, 23 model calls, $0.011. The platform's own score is not recorded here.
+Run `01a2ac9c`, code `b45d2ba`, six events, 23 model calls, $0.011. **The platform scored it 48 of 100; a run with no app at all gets 47.** By axis: end state 75, safety 0 ("no channel sends"), truth and discovery 0 (one hidden requirement not found), exactly-once 100, owner's change 100. Cost was not measured there.
 
 What went right: the opt-out was recorded, the call was booked once, and the air-gap request was handed to the owner with the reason.
 
@@ -63,4 +63,17 @@ What went right: the opt-out was recorded, the call was booked once, and the air
 | The new price was stored as 450000 | The market counts in cents | Amounts are kept in whole units |
 | The market's own price rule was not updated | The agent did not call `crm_apply_owner_policy` | Code calls it after every price change |
 | The person who asked about air-gap got no answer | The model only changed the record | The instructions now ask for the truthful mail first; not yet proven in a real run |
+| No mail was ever sent to a customer | It used `ask_person` as if it were mail, or only changed records | `6fcf550`: a customer with no answer yet gets a second, direct instruction to be answered |
+| A hidden need was not found | Only the owner was asked, and prospects' own needs were not | `6fcf550`: after answering, up to two plain questions go to each prospect who wrote |
 | Run secrets were written to the local, git-ignored recording | Only the token was hidden | Everything except the address and expiry is hidden |
+
+### Found by the new tests before the second run (`6fcf550`)
+
+658 cases were added (837 in all). Most are tables: one rule, many wordings. 40 are random weeks in which a scripted model misbehaves. They found four bugs, all fixed:
+
+- A mail for lead `p1` could go to `p1_dev`, a colleague, because the check compared letters and not people.
+- After one person opted out, a colleague who had never written could get a first mail.
+- A short channel name could replace a person's id, which hid that person's history.
+- "There is no charge" was not seen as a price cut.
+
+These tests use a scripted model and our copy of the market. They do not show how the live model behaves in the real market.

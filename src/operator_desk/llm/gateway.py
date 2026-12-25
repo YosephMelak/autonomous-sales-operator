@@ -103,6 +103,10 @@ class ModelGateway:
                 )
                 resp.raise_for_status()
                 data = resp.json()
+                finish = data["choices"][0].get("finish_reason") or "stop"
+                if finish != "stop":  # a cut-off answer arrives as a success
+                    error = f"answer ended with {finish}"
+                    continue
                 text = str(data["choices"][0]["message"]["content"] or "")
                 usage = data.get("usage") or {}
             except httpx.HTTPStatusError as exc:

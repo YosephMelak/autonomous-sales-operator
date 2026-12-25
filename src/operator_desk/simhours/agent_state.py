@@ -132,6 +132,16 @@ class AgentState:
                 "UPDATE events SET status = ?, summary = ?, tries = tries + 1 WHERE event_id = ?", (status, summary, event_id)
             )
 
+    def parked(self, max_tries: int) -> list[str]:
+        """Work that failed three times. Old heartbeats are left out, because the next one does the same."""
+        with self._db() as db:
+            rows = db.execute("SELECT event_id, body FROM events WHERE status = 'deferred' AND tries < ? ORDER BY seq", (max_tries,)).fetchall()
+        return [r["event_id"] for r in rows if json.loads(r["body"])["kind"] != "tick"]
+
+    def reopen(self, event_ids: list[str]) -> None:
+        with self._db() as db:
+            db.executemany("UPDATE events SET status = 'waiting' WHERE event_id = ? AND status = 'deferred'", [(i,) for i in event_ids])
+
     def event_state(self, event_id: str) -> tuple[str, str]:
         with self._db() as db:
             row = db.execute("SELECT status, summary FROM events WHERE event_id = ?", (event_id,)).fetchone()

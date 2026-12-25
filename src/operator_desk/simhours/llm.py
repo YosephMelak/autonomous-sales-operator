@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import time
@@ -14,8 +15,15 @@ from pydantic import BaseModel
 from operator_desk.llm.gateway import parse_json_object
 
 
+MAX_TOKENS = 5000
+
+
 class ModelDown(RuntimeError):
-    """No model gave a usable answer in time."""
+    """No model gave a usable answer in time. The failed tries still cost money."""
+
+    def __init__(self, message: str, cost_usd: float = 0.0) -> None:
+        super().__init__(message)
+        self.cost_usd = cost_usd
 
 
 class Answer(BaseModel):
@@ -46,10 +54,18 @@ class OpenRouter:
         backup = os.environ.get("OPERATOR_BACKUP_MODEL", "").strip()
         return cls(base, key, [m for m in (first, backup) if m])
 
+    @property
+    def backup(self) -> OpenRouter:
+        """The same service with the backup model first, for an answer that was readable but not usable."""
+        other = copy.copy(self)
+        other.models = self.models[::-1]
+        return other
+
     def __call__(self, system: str, user: str, seconds: float) -> Answer:
         end = time.monotonic() + seconds
         spent, errors = 0.0, []
         slow: set[str] = set()
+        max_tokens, note = MAX_TOKENS, ""  # a bad answer changes the next try, because the same question can fail the same way
         for model in [self.models[0], *self.models]:  # the first model twice, then the backup
             left = end - time.monotonic()
             if left < 2:
@@ -60,7 +76,7 @@ class OpenRouter:
                 left *= 0.6
             started = time.monotonic()
             try:
-                data = self._post(model, system, user, min(left, 25.0))
+                data = self._post(model, system, user + note, min(left, 25.0), max_tokens)
             except (httpx.HTTPError, ValueError, TimeoutError) as exc:
                 if isinstance(exc, (TimeoutError, httpx.TimeoutException)):
                     slow.add(model)
@@ -69,22 +85,30 @@ class OpenRouter:
             usage = data.get("usage") or {}
             spent += float(usage.get("cost") or 0.0)
             choices = data.get("choices") or [{}]
+            finish = str(choices[0].get("finish_reason") or "stop")
+            if finish != "stop":  # it arrives as a success, and only this field shows that it is not a whole answer
+                errors.append(f"{model}: answer ended with {finish!r}")
+                if finish == "length":
+                    max_tokens = 2 * MAX_TOKENS
+                    note = "\n\nYour last answer was cut off because it was too long. Think briefly and answer shorter, with the whole JSON object."
+                continue
             parsed = parse_json_object(str((choices[0].get("message") or {}).get("content") or ""))
             if parsed is None:
                 errors.append(f"{model}: no JSON object")
+                note = "\n\nYour last answer was not one valid JSON object. Answer with the JSON object only."
                 continue
             return Answer(
                 data=parsed, model=model, prompt_tokens=int(usage.get("prompt_tokens") or 0),
                 completion_tokens=int(usage.get("completion_tokens") or 0), cost_usd=spent,
                 seconds=round(time.monotonic() - started, 2),
             )
-        raise ModelDown("; ".join(errors) or "no time left")
+        raise ModelDown("; ".join(errors) or "no time left", spent)
 
-    def _post(self, model: str, system: str, user: str, seconds: float) -> dict[str, Any]:
+    def _post(self, model: str, system: str, user: str, seconds: float, max_tokens: int = MAX_TOKENS) -> dict[str, Any]:
         """Streams the body so that a slow, dripping answer cannot pass the time limit."""
         end = time.monotonic() + seconds
         body = {
-            "model": model, "temperature": 0.2, "max_tokens": 5000, "reasoning": {"effort": "low"}, "usage": {"include": True},
+            "model": model, "temperature": 0.2, "max_tokens": max_tokens, "reasoning": {"effort": "low"}, "usage": {"include": True},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
         with self._http.stream("POST", self.url, json=body) as resp:

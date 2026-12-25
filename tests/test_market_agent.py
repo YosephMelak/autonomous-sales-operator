@@ -38,9 +38,9 @@ class Script:
         if "You are the reviewer" in system:
             data: dict[str, Any] = {"reviews": [{"n": n, "ok": self.review_ok, "problem": "no"} for n in range(1, 15)]}
         elif "You read one message" in system:
-            data = self.reading
+            data = {"injection": False, "declined": False, **self.reading}
         elif "keep the owner's facts" in system:
-            data = self.change
+            data = {"new_prices": [], "retired_prices": [], "old_quotes": "new_price", **self.change}
         elif "study the owner's business" in system:
             data = {"questions": []} if "hint at" in user else {
                 "prices": [{"what": "pilot", "amount": 4500}, {"what": "standard", "amount": 12000}, {"what": "invented", "amount": 777}],
@@ -298,7 +298,7 @@ def test_a_slow_first_model_leaves_time_for_the_backup(monkeypatch: pytest.Monke
     llm = OpenRouter("https://x.test", "k", ["a", "b"])
     tried: list[tuple[str, float]] = []
 
-    def post(model: str, system: str, user: str, seconds: float) -> dict[str, Any]:
+    def post(model: str, system: str, user: str, seconds: float, max_tokens: int) -> dict[str, Any]:
         tried.append((model, seconds))
         if model == "a":
             raise TimeoutError("model too slow")

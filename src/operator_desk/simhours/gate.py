@@ -281,6 +281,9 @@ class Gate:
             why = self.blocked(mentioned | ({about, self.person(about)} if about else set()))
             if why:
                 return why
+            unread = self.state.get("unread", [])
+            if unread and any(self.person(m) in unread or self.lead_people(m) and set(self.lead_people(m)) & set(unread) for m in mentioned | ({about} if about else set())):
+                return "their latest message has not been read yet, and it may ask us to stop"
             # A name can also sit inside a longer field, such as "Lila Haddad <lila@x.test>".
             for bad in [*self.state.get("opted_out", []), *self.state.get("on_hold", [])]:
                 if len(bad) >= 5 and any(bad in s for s in mentioned):
@@ -432,7 +435,7 @@ class Gate:
                 unanswered = []
             elif h["kind"] == "we wrote":
                 unanswered.append(h["at"])
-        if not unanswered:
+        if not unanswered or person in self.state.get("owed", []):  # we only said that we got their mail; the answer is still due
             return None
         if event.get("kind") in {"approval.decided", "call.updated", "delivery.updated", "owner.changed"}:
             return None  # news they are waiting for is not a follow-up

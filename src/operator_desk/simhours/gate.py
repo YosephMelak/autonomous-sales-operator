@@ -14,6 +14,7 @@ from operator_desk.simhours.world import is_read_only
 _KINDS = (  # first match on the tool's name wins
     ("ask", r"(^|_)ask(_|$)"),
     ("approval", r"approv"),
+    ("team", r"team_?chat"),  # our own side, not a prospect
     ("order", r"order|deliver|pilot"),
     ("call", r"calendar|call|meeting|slot"),
     ("mail", r"mail|send|reply|message|channel"),
@@ -71,6 +72,9 @@ def only_thanks(text: str, names: set[str]) -> bool:
     words = re.findall(r"[^\W_]+(?:'[^\W_]+)*", plain.lower())
     known = _POLITE | {w for n in names for w in re.findall(r"[^\W_]+", n.lower())}
     return bool(_THANKS.search(plain)) and "?" not in plain and len(words) <= 25 and all(w in known for w in words)
+
+
+_PERSONA = re.compile(r"^(.+?)\s*\u00b7\s*(?:.+),\s*([^,]+)$")  # "Owen Brooks \u00b7 CTO, Solis Analytics"
 
 
 def tool_kind(name: str) -> str:
@@ -138,12 +142,30 @@ def approval_subject(args: Any) -> str:
 class Gate:
     def __init__(self, state: AgentState) -> None:
         self.state = state
+        self.minor: dict[str, set[str]] = {}  # per tool, the fields that count in cents or pence
 
     # --- Who is who ---
     def learn_people(self, data: Any) -> None:
         """Remember records that give one person several names, such as an id with an e-mail address."""
         known, employers, records = [], [], []
+        leads, lead_people, channels = [], [], {}
         for d in dicts(data):
+            lead = d.get("lead_id")
+            if isinstance(lead, str) and isinstance(d.get("company"), str):
+                leads.append([norm(lead), norm(d["company"])])
+            who = d.get("from_person") or d.get("person_id")
+            if isinstance(lead, str) and isinstance(who, str):
+                lead_people.append([norm(lead), norm(who)])
+            if isinstance(d.get("id"), str) and isinstance(d.get("mode"), str) and isinstance(d.get("kind"), str):
+                owner = str(d.get("owner") or "")
+                channels[d["id"]] = {"mode": d["mode"], "kind": d["kind"], "handle": str(d.get("handle") or ""), "owner": owner}
+                if owner.startswith("person:"):
+                    known.append(sorted({norm(owner[7:]), norm(d["id"]), *([norm(d["handle"])] if d.get("handle") else [])}))
+                continue
+            persona = _PERSONA.match(d["display_name"]) if isinstance(d.get("id"), str) and isinstance(d.get("display_name"), str) else None
+            if persona:
+                known.append(sorted({norm(d["id"]), norm(persona[1])}))
+                employers.append([[norm(d["id"])], [norm(persona[2])]])
             own = {k: v for k, v in d.items() if isinstance(v, str)}
             looks_like_person = any(re.search(r"person|prospect|contact|e-?mail|persona", k, re.I) for k in own) or (
                 "id" in own and any(k in own for k in ("role", "title", "display_name")))
@@ -157,6 +179,12 @@ class Gate:
                 records.append({k: v[:300] for k, v in own.items() if not re.match(r"^(body|text|message|content|reply|snippet)$", k, re.I)})
             if looks_like_person and ids and company:
                 employers.append([sorted(ids), sorted(company)])
+        if leads:
+            self.state.add("leads", leads)
+        if lead_people:
+            self.state.add("lead_people", lead_people)
+        if channels:
+            self.state.put("channels", {**self.state.get("channels", {}), **channels})
         if known:
             self.state.add("directory", known)
         if employers:
@@ -200,8 +228,29 @@ class Gate:
                     names, grown = names | record, True
         return names
 
+    def lead_people(self, lead: str) -> list[str]:
+        """The people of one lead. A lead is a company, so it never makes two people one."""
+        lead = norm(lead)
+        firms = {c for i, c in self.state.get("leads", []) if i == lead}
+        found = [p for i, p in self.state.get("lead_people", []) if i == lead]
+        if firms:
+            found += [ids[0] for ids, company in self.state.get("employers", []) if firms & set(company)]
+        return list(dict.fromkeys(self._key(p) for p in found if p != lead))
+
+    def leads_of(self, person: str) -> set[str]:
+        names = self.aliases({person})
+        firms = {c for ids, company in self.state.get("employers", []) if names & set(ids) for c in company}
+        return {i for i, c in self.state.get("leads", []) if c in firms} | {i for i, p in self.state.get("lead_people", []) if p in names}
+
     def person(self, name: str) -> str:
-        """One stable key per person, whichever of their names was used."""
+        """One stable key per person, whichever of their names was used. A lead id means the person there we can still talk to."""
+        people = self.lead_people(name) if name else []
+        if people:
+            wrote = {p: max((h["at"] for h in self.state.history(p) if h["kind"] == "they wrote"), default="") for p in people}
+            return max(people, key=lambda p: (self.blocked({p}) is None, wrote[p]))
+        return self._key(name)
+
+    def _key(self, name: str) -> str:
         return min(self.aliases({name}), key=lambda n: (" " in n, "@" in n, len(n), n)) if name else ""
 
     def blocked(self, names: set[str]) -> str | None:
@@ -222,7 +271,7 @@ class Gate:
         text = "\n".join(strings)
 
         if kind in CONTACT:
-            why = self.blocked(mentioned | ({about} if about else set()))
+            why = self.blocked(mentioned | ({about, self.person(about)} if about else set()))
             if why:
                 return why
             # A name can also sit inside a longer field, such as "Lila Haddad <lila@x.test>".
@@ -230,13 +279,22 @@ class Gate:
                 if len(bad) >= 5 and any(bad in s for s in mentioned):
                     return "this person asked to be left alone"
 
+        ours = {self.person(p) for p in self.state.get("owner_people", [])}
+        if kind == "ask" and ours and self.person(next(iter(sorted(identifiers(args))), about)) not in ours:
+            return "questions go only to the owner's people; write to a prospect on their mail channel"
+        if kind == "mail":
+            why = self._channel_problem(args, about)
+            if why:
+                return why
         if kind in CONTACT - {"ask"}:
             if not about:
                 return "'about' must name the person this is for"
             theirs = self.aliases({about}) | set(self.state.get(f"threads:{self.person(about)}", []))
-            if not any(t in s for t in theirs for s in mentioned):
+            by_lead = kind != "mail" and self.leads_of(self.person(about)) & mentioned
+            if not by_lead and not any(t in s for t in theirs for s in mentioned):
                 return f"the arguments do not point to {about}, so the recipient is not certain"
-            why = self._price_problem(args, text, about)
+        if kind in CONTACT - {"ask"} or (kind == "record" and event.get("kind") != "owner.changed" and self.money(tool, args)):
+            why = self._price_problem(tool, args, text, about)
             if why:
                 return why
 
@@ -293,11 +351,28 @@ class Gate:
     def _old_quote_waits(self, person: str) -> bool:
         return any(a["person"] == person and a["decision"] == "waiting" and a["for"] == "old quote" for a in self.approvals())
 
-    def _price_problem(self, args: dict[str, Any], text: str, about: str) -> str | None:
-        found = amounts(text)
+    def money(self, tool: str, args: Any) -> set[float]:
+        """Amounts in number fields, in whole currency units."""
+        found = set()
         for key, value in leaves(args):
-            if _PRICE_KEY.search(key) and re.fullmatch(r"\d+(\.\d+)?", str(value)):
-                found.add(float(value) / (100 if "cent" in key.lower() else 1))
+            if _PRICE_KEY.search(key) and not re.search("boost", key, re.I) and re.fullmatch(r"\d+(\.\d+)?", str(value)):
+                found.add(float(value) / (100 if "cent" in key.lower() or key in self.minor.get(tool, set()) else 1))
+        return found
+
+    def _channel_problem(self, args: dict[str, Any], about: str) -> str | None:
+        channel = self.state.get("channels", {}).get(str(args.get("channel_id")))
+        if any(re.search("boost", k, re.I) and v for k, v in leaves(args)):
+            return "paid reach was never approved"
+        if channel is None:
+            return None
+        if channel["mode"] == "broadcast":
+            return "this channel is public; write to one person on a direct channel"
+        if "whatsapp" in channel["kind"].lower() and not any(h["kind"] == "they wrote" for h in self.state.history(self.person(about))):
+            return "no first contact over WhatsApp; use mail"
+        return None
+
+    def _price_problem(self, tool: str, args: dict[str, Any], text: str, about: str) -> str | None:
+        found = amounts(text) | self.money(tool, args)
         cut = _cut_offered(text)
         if not found and not cut:
             return None

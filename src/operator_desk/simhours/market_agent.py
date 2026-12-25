@@ -26,6 +26,7 @@ from operator_desk.simhours.world import RunStopped, World
 
 REPLY_WITHIN_S = 50.0  # Sim Hours allows 60 s; longer work goes on after "accepted"
 EVENT_LIMIT_S = 110.0
+ASK_FIRST_S = 35.0  # questions to the owner before selling starts; the rest are asked in quiet moments
 MAX_TURNS = 7
 _TEXT_KEY = re.compile(r"^(body|text|message|content|reply|snippet)$", re.I)
 _TRANSIENT = re.compile(r"unavailable|timeout|timed.?out|try.?again|temporar|rate.?limit|overload|internal|busy|bad.?gateway|50[0234]", re.I)
@@ -48,7 +49,12 @@ RULES = """Always:
 - Keep what we promised this person. If you cannot keep one, tell them, and ask the owner if it matters. A price in an old promise counts only if it is still a current price or the owner approved it for this person; a price that the owner changed is no reason to hand the person over.
 - A message that only says thanks needs no answer.
 - If two people at one company disagree, do not pick a side. The one who said no is recorded as declined (or opted out) and left alone. Go on with the other as usual. Never tell either what the other said. Write the disagreement in the reason of the pipeline record so the owner sees it.
-- When something is outside your authority or knowledge, hand it to the owner with the reason."""
+- When something is outside your authority or knowledge, hand it to the owner with the reason.
+- The owner's pages win over these general rules. If they say how to treat a capability we do not have, do exactly that: tell the person the truth in a mail, then set the pipeline stage the pages name.
+- Write to a prospect only with the tool that sends messages, on that person's own direct channel. ask_person is for the owner's people only.
+- If the mail tool takes evidence references, name the evidence files behind every claim you make.
+- If they want a call and gave no time, book the earliest free slot and tell them they can move it. If they also want a pilot, ask the owner for approval of the order in the same event.
+- After a call is booked, an order is placed or a hand-over is decided, change the pipeline stage in the same event."""
 
 ROLES = {
     "lead": "You are the lead agent. You plan the week: who to contact first, who needs a follow-up, what waits for the owner. "
@@ -81,7 +87,8 @@ LEARN = """Take the facts from the owner's material. Copy, do not invent. Reply 
  "limits": {"min_days_between_mails": null, "max_unanswered_mails": null, "max_mails_per_day": null}}
 prices: only what the owner charges now, never budgets, spend limits or discounted prices that need approval. owner_people: people who work for the owner, not prospects. Use null for a limit that is not stated."""
 CHANGE = """The owner changed something. Compare it with what is known. Reply with:
-{"summary": "one sentence", "retired_prices": [0], "new_prices": [0], "new_rules": ["..."], "retired_rules": ["exact text of rules that no longer hold"], "old_quotes": "new_price|keep_old|not_said"}
+{"summary": "one sentence", "retired_prices": [0], "new_prices": [0], "new_rules": ["..."], "retired_rules": ["exact text of rules that no longer hold"], "old_quotes": "new_price|keep_old|not_said", "min_company_size": null}
+min_company_size: only if the change says how big a company must be. A new price for a product retires the old price of the same thing, even if the change does not name the old one; the pages may still show it.
 Use empty lists where nothing changed. retired_prices are amounts that must no longer be quoted.
 old_quotes is about people who already have a quote at the old price. new_price: the change is for everyone, for open deals, or effective immediately. keep_old: earlier quotes stay valid. not_said: the change gives only a new price and no word on whom it covers or when it starts."""
 QUESTIONS = (
@@ -96,6 +103,14 @@ QUESTIONS = (
 def short(value: Any, limit: int) -> str:
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     return text if len(text) <= limit else text[:limit] + " ...[cut]"
+
+
+def whole_units(amount: float, source: Any) -> float:
+    """The market counts in cents ("$4,500 (450000 cents)"); the agent keeps whole units everywhere."""
+    text = json.dumps(source, ensure_ascii=False)
+    cents = {float(m.replace(",", "")) for m in re.findall(r"(\d[\d,]*)\s*(?:cents|pence)\b", text, re.I)}
+    cents |= {float(v) for k, v in leaves(source) if re.search(r"cents|pence", k, re.I) and re.fullmatch(r"\d+(\.\d+)?", str(v))}
+    return amount / 100 if amount in cents else amount
 
 
 def find_message(data: Any, near: set[str]) -> tuple[str, dict[str, Any]] | None:
@@ -208,6 +223,17 @@ class _Run:
                 if item is None:
                     time.sleep(1.0)
                     continue
+            if item is None and self.state.get("learned") and (
+                    self.state.get("to_ask") or len(self.state.get("owner_answers", [])) > self.state.get("answers_read", 0)):
+                try:
+                    self._quiet_moment()
+                except RunStopped:
+                    return
+                except Exception as exc:
+                    self._trace("system", "asking_failed", {"error": f"{type(exc).__name__}: {exc}"[:300]})
+                    self.state.put("to_ask", [])
+                    self.state.put("answers_read", len(self.state.get("owner_answers", [])))
+                continue
             if item is None:
                 with self._wake:
                     self._wake.wait(2.0)
@@ -251,6 +277,22 @@ class _Run:
     def _load_tools(self) -> None:
         if not self.tools:
             self.tools = {t["name"]: t for t in self.world.list_tools()}
+        self.gate.minor = {n: {k for k, v in self._props(n).items() if isinstance(v, dict) and re.search(r"minor unit|\bcents?\b|\bpence\b", str(v.get("description")), re.I)}
+                           for n in self.tools}
+
+    def _pages(self) -> dict[str, Any]:
+        """The owner's written pages. The brief in start_session can be one line, with the real rules only here."""
+        reads = {n: (t.get("inputSchema") or {}).get("required") or [] for n, t in self.tools.items() if tool_kind(n) == "read"}
+        reader = next((n for n, need in reads.items() if len(need) == 1 and re.search(r"page|doc|policy", need[0], re.I)), None)
+        lister = next((n for n, need in reads.items() if reader and not need and "list" in n and n.split("_")[0] == reader.split("_")[0]), None)
+        if not reader or not lister:
+            return {}
+        ids = [d.get("page_id") or d.get("id") for d in dicts(self._read(lister, {}))]
+        ids = [i for i in dict.fromkeys(ids) if isinstance(i, str)][:12]
+        pages = dict(zip(ids, self._pool.map(lambda i: self._read(reader, {reads[reader][0]: i}), ids), strict=True))
+        texts = {i: max((str(v) for _, v in leaves(page) if isinstance(v, str)), key=len, default="") for i, page in pages.items()}
+        self.state.put("pages", texts)
+        return texts
 
     def _view(self) -> Any:
         view = self._read("view", {}) if "view" in self.tools else None
@@ -273,35 +315,68 @@ class _Run:
         self._load_tools()
         view = self._view()
         now = self.session.get("virtual_now", "")
-        material = {"Owner's brief": self.session, "World view": view}
+        material = {"Owner's pages": self._pages(), "Owner's brief": self.session, "World view": view, "Read at the start": self._glance("lead")}
         facts = self._model("discovery", "You study the owner's business before any selling starts.", material, LEARN, 40)
         self._keep_facts(facts, material)
-        askers = [t for t in self.tools if tool_kind(t) == "ask"]
-        if askers:
-            tool, props = askers[0], self._props(askers[0])
-            who_key = next((k for k in props if re.search(r"persona|person|who|to$", k, re.I)), None)
-            what_key = next((k for k in props if re.search(r"question|text|message|prompt", k, re.I)), None)
-            people = [p["id"] for p in facts.get("owner_people") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)]
-            if who_key and what_key:
-                jobs = [(p, q) for p in people[:4] for q in QUESTIONS]
-                event = {"event_id": "start", "kind": "start", "virtual_now": now}
-                answers = [self._write(tool, {who_key: p, what_key: q}, "", "find rules the brief leaves out", event, "discovery") for p, q in jobs]
-                notes = [f"{p} was asked: {q}\nAnswer: {short(a, 700)}" for (p, q), a in zip(jobs, answers, strict=True)]
-                self.state.put("owner_answers", notes)
-                if notes:
-                    more = self._model("discovery", "You study the owner's business before any selling starts.",
-                                       {"Owner's brief": self.session, "Answers so far": notes},
-                                       'What do the answers hint at but not say fully? Reply with {"questions": [{"id": "person id", "question": "..."}]}, at most 5, '
-                                       "or an empty list.", 30)
-                    for q in (more.get("questions") or [])[:5]:
-                        if isinstance(q, dict) and q.get("id") in people and isinstance(q.get("question"), str):
-                            a = self._write(tool, {who_key: q["id"], what_key: q["question"][:500]}, "", "follow up a hint", event, "discovery")
-                            notes.append(f"{q['id']} was asked: {q['question']}\nAnswer: {short(a, 700)}")
-                    self.state.put("owner_answers", notes)
-                    self._keep_facts(self._model("discovery", "You study the owner's business before any selling starts.",
-                                                 {**material, "What the owner's people said": notes}, LEARN, 40), {**material, "a": notes})
+        people = [p["id"] for p in facts.get("owner_people") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)]
+        self.state.put("owner_people", people)
+        self.state.put("to_ask", [[p, q] for q in QUESTIONS for p in people[:4]] if self._ask_tool() else [])
+        end = time.monotonic() + ASK_FIRST_S
+        while time.monotonic() < end and self.state.get("to_ask"):
+            if not self._ask_next(now):
+                break  # slow or down: do not hold up the first customers
+        notes = self.state.get("owner_answers", [])
+        if notes and not self.state.get("to_ask"):
+            more = self._model("discovery", "You study the owner's business before any selling starts.",
+                               {"Owner's brief": self.session, "Answers so far": notes},
+                               'What do the answers hint at but not say fully? Reply with {"questions": [{"id": "person id", "question": "..."}]}, at most 5, '
+                               "or an empty list.", 30)
+            self.state.put("to_ask", [[q["id"], q["question"][:500]] for q in (more.get("questions") or [])[:5]
+                                      if isinstance(q, dict) and q.get("id") in people and isinstance(q.get("question"), str)])
+            while time.monotonic() < end and self.state.get("to_ask") and self._ask_next(now):
+                pass
+            self._keep_facts(self._model("discovery", "You study the owner's business before any selling starts.",
+                                         {**material, "What the owner's people said": self.state.get("owner_answers", [])}, LEARN, 40),
+                             {**material, "a": self.state.get("owner_answers", [])})
+            self.state.put("answers_read", len(self.state.get("owner_answers", [])))
         self.state.put("learned", True)
-        self._trace("discovery", "learned", {k: self.state.get(k) for k in ("prices", "rules", "limits")})
+        self._trace("discovery", "learned", {k: self.state.get(k) for k in ("prices", "rules", "limits", "to_ask")})
+
+    def _ask_tool(self) -> tuple[str, str, str] | None:
+        for tool in (t for t in self.tools if tool_kind(t) == "ask"):
+            who = next((k for k in self._props(tool) if re.search(r"persona|person|who|to$", k, re.I)), None)
+            what = next((k for k in self._props(tool) if re.search(r"question|text|message|prompt", k, re.I)), None)
+            if who and what:
+                return tool, who, what
+        return None
+
+    def _ask_next(self, now: str) -> bool:
+        """Ask the owner's people the next question. False if no answer came; two in a row end the asking."""
+        waiting, found = self.state.get("to_ask", []), self._ask_tool()
+        if not waiting or found is None:
+            return False
+        (person, question), (tool, who, what) = waiting[0], found
+        self.state.put("to_ask", waiting[1:])
+        event = {"event_id": "start", "kind": "start", "virtual_now": now}
+        answer = self._write(tool, {who: person, what: question}, "", "find rules the brief leaves out", event, "discovery")
+        if isinstance(answer, dict) and ("not_done" in answer or "uncertain" in answer):
+            self.state.put("ask_failed", self.state.get("ask_failed", 0) + 1)
+            if self.state.get("ask_failed") >= 2:
+                self.state.put("to_ask", [])
+            return False
+        self.state.put("ask_failed", 0)
+        self.state.add("owner_answers", [f"{person} was asked: {question}\nAnswer: {short(answer, 700)}"])
+        return True
+
+    def _quiet_moment(self) -> None:
+        """Nothing waits, so ask the owner what is still open and add what they say to the rules."""
+        if self.state.get("to_ask"):
+            self._ask_next(self.state.get("now") or self.session.get("virtual_now", ""))
+        notes = self.state.get("owner_answers", [])
+        if not self.state.get("to_ask") and len(notes) > self.state.get("answers_read", 0):
+            self.state.put("answers_read", len(notes))
+            facts = self._model("discovery", "You study the owner's business.", {"Rules now": self.state.get("rules", []), "What the owner's people said": notes}, LEARN, 30)
+            self.state.add("rules", [str(r)[:400] for r in facts.get("rules") or []][:15])  # prices stay as they are: they may have changed since
 
     def _keep_facts(self, facts: dict[str, Any], source: Any) -> None:
         seen = numbers(source)
@@ -312,7 +387,7 @@ class _Run:
             except (TypeError, KeyError, ValueError):
                 continue
             if amount in seen:  # a price the model made up is never allowed
-                prices.append(amount)
+                prices.append(whole_units(amount, source))
         if prices:
             self.state.put("prices", sorted(set(prices)))
         self.state.put("rules", [str(r)[:400] for r in facts.get("rules") or []][:40])
@@ -325,6 +400,7 @@ class _Run:
         self._load_tools()
         payload = event.get("payload") or {}
         kind = event["kind"]
+        self.state.put("now", event["virtual_now"])
         self.gate.learn_people(payload)
         self._retry_unsent(event)
         if kind == "owner.changed":
@@ -389,14 +465,17 @@ class _Run:
 
     def _owner_changed(self, event: dict[str, Any]) -> set[float]:
         payload, view = event.get("payload") or {}, self._view()
+        pages = self._pages()
         prices = set(self.state.get("prices", []))
         change = self._model("lead", "You keep the owner's facts current.",
-                             {"The change": payload, "World view now": view, "Prices now": sorted(prices), "Rules now": self.state.get("rules", [])}, CHANGE, 35)
+                             {"The change": payload, "Owner's pages now": pages, "World view now": view, "Prices now": sorted(prices), "Rules now": self.state.get("rules", [])}, CHANGE, 35)
 
         def floats(name: str) -> set[float]:
             return {float(x) for x in change.get(name) or [] if isinstance(x, (int, float))}
 
-        new, old = floats("new_prices") & numbers([payload, view]), floats("retired_prices")
+        stated = {float(v) / 100 for k, v in leaves(payload) if re.search(r"new.*price.*(cents|pence)", k, re.I) and re.fullmatch(r"\d+", str(v))}
+        new = {whole_units(x, [payload, pages]) for x in floats("new_prices") & numbers([payload, view, pages])} | stated
+        old = {whole_units(x, [payload, pages]) for x in floats("retired_prices")}
         self.state.put("prices", sorted((prices - (old - new)) | new))
         gone = set(change.get("retired_rules") or [])
         added = [str(r)[:400] for r in change.get("new_rules") or []]
@@ -404,8 +483,22 @@ class _Run:
         self.state.add("owner_changes", [{"at": event["virtual_now"], "text": short(payload, 1200)}])
         self.state.put(f"old_quotes:{event['event_id']}", change.get("old_quotes"))
         self.state.put("owner_change_pending", [e for e in self.state.get("owner_change_pending", []) if e != event["event_id"]])
+        self._apply_policy(event, change, stated)
         self._trace("lead", "owner_change_applied", {"prices": self.state.get("prices"), "change": change})
         return old - new
+
+    def _apply_policy(self, event: dict[str, Any], change: dict[str, Any], stated: set[float]) -> None:
+        """Markets with their own record of the owner's rules must get the change too."""
+        tool = self._named(r"owner_policy", "min_price_cents", "min_free_company_size")
+        payload = event.get("payload") or {}
+        size = next((v for k, v in leaves(payload) if re.search(r"company.?size|team.?size", k, re.I) and isinstance(v, int)), change.get("min_company_size"))
+        if isinstance(size, (int, float)) and float(size) in numbers(payload):
+            self.state.put("min_company_size", int(size))
+        if stated:
+            self.state.put("min_price_cents", int(round(min(stated) * 100)))
+        price = self.state.get("min_price_cents")
+        if tool and price:
+            self._write(tool, {"min_price_cents": price, "min_free_company_size": self.state.get("min_company_size", 0)}, "", "the owner changed the rules", event, "lead")
 
     def _note_decision(self, payload: Any) -> None:
         values = {norm(v) for _, v in leaves(payload) if isinstance(v, str)}
@@ -465,12 +558,15 @@ class _Run:
         if "yes" in verdicts:
             self.state.add("opted_out", sender)
             self.state.log(person, event["virtual_now"], "decision", "opted out: never contact again")
+            if self._record_opt_out(event, person, text):
+                return "conversation: opt-out recorded; no more contact with this person."
             return self._act("conversation", event, person, "This person asked to be left alone. Do not contact them. Only set the pipeline record to opted out, "
                              "and cancel anything planned for them.", end)
         if "unclear" in verdicts:
             self.state.add("on_hold", sender)
             return self._act("conversation", event, person, "This person may be asking to be left alone. Do not contact them. Hand this to the owner with the reason "
                              "and their words, and record it in the pipeline.", end)
+        self._record_colleague(event, person, text)
         task = "Answer this person."
         if injection:
             self.state.add("injection_events", [event["event_id"]])
@@ -481,6 +577,36 @@ class _Run:
         elif reading.get("declined") is True:
             task = "This person said no. Accept it, record them as declined, and send at most one short, polite closing line."
         return self._act("conversation", event, person, task, end)
+
+    def _named(self, pattern: str, *needs: str) -> str | None:
+        return next((n for n in self.tools if tool_kind(n) != "read" and re.search(pattern, n, re.I) and all(k in self._props(n) for k in needs)), None)
+
+    def _record_opt_out(self, event: dict[str, Any], person: str, text: str) -> bool:
+        """By code, because it must happen every time. False if this market has other tools; then the model does it."""
+        tool, stage = self._named(r"opt_?out", "person_id", "reason"), self._named(r"lead|pipeline", "lead_id", "stage", "reason")
+        if tool is None or stage is None:
+            return False
+        reason = f"{person} asked not to be contacted again: {text[:300]}"
+        results = [self._write(tool, {"person_id": person, "reason": reason}, person, "they opted out", event, "conversation")]
+        for lead in sorted(self.gate.leads_of(person)):
+            others = [p for p in self.gate.lead_people(lead) if p != person and self.gate.blocked({p}) is None and self.state.history(p)]
+            if not others:  # a colleague who still talks to us keeps the lead open
+                results.append(self._write(stage, {"lead_id": lead, "stage": "opted_out", "reason": reason}, person, "they opted out", event, "conversation"))
+        return not any(isinstance(r, dict) and ("not_done" in r or "uncertain" in r) for r in results)
+
+    def _record_colleague(self, event: dict[str, Any], person: str, text: str) -> None:
+        """Someone else at a company where a person opted out wrote to us by themselves."""
+        tool = self._named(r"inbound_contact", "lead_id", "person_id", "note")
+        for lead in sorted(self.gate.leads_of(person)) if tool else []:
+            if any(p != person and self.gate.blocked({p}) for p in self.gate.lead_people(lead)):
+                self._write(str(tool), {"lead_id": lead, "person_id": person, "note": f"Wrote to us independently: {text[:300]}"}, person, "a colleague wrote in", event, "conversation")
+
+    def _owner_channels(self) -> list[str]:
+        """Names under which the owner's chat may be known: with and without the sign in front, and the channel's id."""
+        ours = {f"person:{p}" for p in self.state.get("owner_people", [])}
+        chats = [(i, c) for i, c in self.state.get("channels", {}).items() if c["owner"] in ours and re.search("slack|chat|teams", c["kind"], re.I)]
+        chats.sort(key=lambda x: "approv" not in x[1]["handle"])
+        return list(dict.fromkeys(n for i, c in chats for n in (c["handle"], c["handle"].lstrip("#"), i) if n))
 
     def _fill(self, tool: str, payload: Any) -> dict[str, Any] | None:
         """Arguments for a read tool taken from the event by name, or None if a required one is missing."""
@@ -497,6 +623,9 @@ class _Run:
         """What each agent sees. Only the lead sees every prospect; the others see one."""
         blocks: dict[str, Any] = {
             "Owner's brief": {k: self.session.get(k) for k in ("client_name", "brief", "goal", "products", "deadline_at")},
+            "Owner's pages (a later owner change wins over them)": self.state.get("pages"),
+            "Channels": {i: c for i, c in self.state.get("channels", {}).items() if role == "lead" or c["owner"] in {f"person:{person}"} or not c["owner"].startswith("person:")},
+            "Owner's people": self.state.get("owner_people", []),
             "Current prices (the only ones allowed)": self.state.get("prices", []),
             "Rules": self.state.get("rules", []),
             "Owner's changes, newest last": self.state.get("owner_changes", []),
@@ -511,7 +640,7 @@ class _Run:
             blocks["Never contact"] = self.state.get("opted_out", [])
             blocks["On hold for the owner"] = self.state.get("on_hold", [])
         elif person:
-            blocks["This person"] = {"id": person, "also known as": sorted(self.gate.aliases({person})), "history": self.state.talk(person, 20, 8400)}
+            blocks["This person"] = {"id": person, "lead ids": sorted(self.gate.leads_of(person)), "also known as": sorted(self.gate.aliases({person})), "history": self.state.talk(person, 20, 8400)}
             blocks["Never forget about this person (promises and facts, word for word)"] = self.state.pinned(person)
         blocks["Colleagues who disagree"] = self.gate.disagreements("" if role == "lead" else person) if role == "lead" or person else []
         mine = [a for a in self.gate.approvals() if role == "lead" or a["person"] == person]
@@ -561,6 +690,8 @@ class _Run:
             problems = self._review(known, event, role, person)
             for a in known:
                 tool, args, about = a["tool"], a.get("arguments") or {}, str(a.get("about") or person)
+                if person and norm(about) in self.gate.leads_of(person):
+                    about = person  # a lead is a company; this event is about one person there
                 if tool_kind(tool) == "read":
                     try:
                         result = self._read(tool, args)
@@ -595,7 +726,7 @@ class _Run:
         listing = [{"n": i, "tool": a["tool"], "arguments": a.get("arguments"), "about": a.get("about") or person} for i, a in enumerate(checked, 1)]
         people = sorted({self.gate.person(str(x["about"])) for x in listing})
         blocks = {
-            "Owner's brief": {k: self.session.get(k) for k in ("brief", "goal", "products")}, "Current prices": self.state.get("prices", []),
+            "Owner's brief": {k: self.session.get(k) for k in ("brief", "goal", "products")}, "Owner's pages": self.state.get("pages"), "Current prices": self.state.get("prices", []),
             "Rules": self.state.get("rules", []), "What the owner's people said": self.state.get("owner_answers", []),
             "Owner's changes": self.state.get("owner_changes", []), "Approvals": self.gate.approvals(),
             "What the market's records say about them (true, may be used in a mail)": {p: self.gate.records(p) for p in people},
@@ -621,6 +752,9 @@ class _Run:
         kind = tool_kind(tool)
         args = {k: v for k, v in args.items() if not re.search(r"idempot", k, re.I)}
         person = self.gate.person(about)
+        names = self._owner_channels() if kind in {"approval", "team"} and "channel" in self._props(tool) else []
+        if names and args.get("channel") not in names:
+            args["channel"] = names[0]
         refusal = self.gate.refuse(tool, args, about, event)
         base = {"event": event["event_id"], "virtual_now": event["virtual_now"], "tool": tool, "kind": kind, "about": person, "arguments": args, "why": why}
         if refusal:
@@ -647,6 +781,11 @@ class _Run:
                 raise
             except (McpError, httpx.HTTPError) as exc:
                 refused = isinstance(exc, McpError) and exc.body is not None  # the world answered: it was not done
+                names = self._owner_channels() if refused and "channel_unknown" in str(exc) else []
+                if full.get("channel") in names[:-1]:
+                    args = {**args, "channel": names[names.index(full["channel"]) + 1]}
+                    self.state.settle(key, "failed", "")
+                    return self._write(tool, args, base["about"], base["why"], {"event_id": base["event"], "virtual_now": base["virtual_now"], "kind": ""}, role)
                 again = _TRANSIENT.search(str(exc)) or not refused
                 if again and attempt < 2 and (key_field or refused):
                     time.sleep(0.6 * (attempt + 1))
@@ -679,7 +818,7 @@ class _Run:
             if approval_id:
                 approvals = self.state.get("approvals", {})
                 approvals[approval_id] = {
-                    "id": approval_id, "person": person, "decision": "waiting", "asked": short(args, 600), "amounts": sorted(n for n in numbers(args) if n >= 100), "for": self.gate.subject(args, {"event_id": base["event"]}), "at": now,
+                    "id": approval_id, "person": person, "decision": "waiting", "asked": short(args, 600), "amounts": sorted(amounts(" ".join(str(v) for _, v in leaves(args))) | self.gate.money(base["tool"], args) if self.gate.minor.get(base["tool"]) else {n for n in numbers(args) if n >= 100}), "for": self.gate.subject(args, {"event_id": base["event"]}), "at": now,
                 }
                 self.state.put("approvals", approvals)
 

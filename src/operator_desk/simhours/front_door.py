@@ -149,7 +149,7 @@ class FrontDoor:
         run_id, access = args["run_id"], args.get("world")
         if not isinstance(access, dict) or not access.get("mcp_url") or not access.get("operator_token"):
             return {"accepted": False, "message": "world.mcp_url and world.operator_token are required."}
-        self._record(run_id, "start_session", {**args, "world": {**access, "operator_token": "[HIDDEN]"}})
+        self._record(run_id, "start_session", {**args, "world": {k: v if k in {"mcp_url", "expires_at"} else "[HIDDEN]" for k, v in access.items()}})
         self.store.open_session(run_id, args)
         if is_reachable(access["mcp_url"]):
             threading.Thread(target=self._learn_tools, args=(run_id,), daemon=True).start()

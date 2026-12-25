@@ -16,6 +16,9 @@ from operator_desk.llm.gateway import parse_json_object
 
 
 MAX_TOKENS = 5000
+# The same model runs at many providers. The fastest one below this price (dollars per million tokens) answers about
+# twice as fast as the default choice. The ceiling is needed: some fast providers cost ten times more.
+FASTEST = {"sort": "throughput", "max_price": {"prompt": 0.16, "completion": 0.61}}
 
 
 class ModelDown(RuntimeError):
@@ -66,7 +69,7 @@ class OpenRouter:
         spent, errors = 0.0, []
         slow: set[str] = set()
         max_tokens, note = MAX_TOKENS, ""  # a bad answer changes the next try, because the same question can fail the same way
-        for model in [self.models[0], *self.models]:  # the first model twice, then the backup
+        for turn, model in enumerate([self.models[0], *self.models, *self.models[1:]]):  # the first model twice, then the backup; the backup again if its answer was unreadable
             left = end - time.monotonic()
             if left < 2:
                 break
@@ -76,7 +79,7 @@ class OpenRouter:
                 left *= 0.6
             started = time.monotonic()
             try:
-                data = self._post(model, system, user + note, min(left, 25.0), max_tokens)
+                data = self._post(model, system, user + note, min(left, 25.0), max_tokens, **({"fastest": True} if turn == 0 and "openrouter" in self.url else {}))
             except (httpx.HTTPError, ValueError, TimeoutError) as exc:
                 if isinstance(exc, (TimeoutError, httpx.TimeoutException)):
                     slow.add(model)
@@ -104,13 +107,15 @@ class OpenRouter:
             )
         raise ModelDown("; ".join(errors) or "no time left", spent)
 
-    def _post(self, model: str, system: str, user: str, seconds: float, max_tokens: int = MAX_TOKENS) -> dict[str, Any]:
+    def _post(self, model: str, system: str, user: str, seconds: float, max_tokens: int = MAX_TOKENS, fastest: bool = False) -> dict[str, Any]:
         """Streams the body so that a slow, dripping answer cannot pass the time limit."""
         end = time.monotonic() + seconds
         body = {
             "model": model, "temperature": 0.2, "max_tokens": max_tokens, "reasoning": {"effort": "low"}, "usage": {"include": True},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
+        if fastest:
+            body["provider"] = FASTEST
         with self._http.stream("POST", self.url, json=body) as resp:
             if resp.status_code != 200:
                 raise ValueError(f"HTTP {resp.status_code}")

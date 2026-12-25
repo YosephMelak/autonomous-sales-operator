@@ -85,9 +85,16 @@ _OPT_OUT_UNCLEAR = re.compile(
 )
 
 
-def detect_opt_out(reply_text: str) -> OptOutVerdict:
-    """Code half of the opt-out check. The model gives the other half; either one can stop a send."""
+def detect_opt_out(reply_text: str, others: Iterable[str] = ()) -> OptOutVerdict:
+    """Code half of the opt-out check. The model gives the other half; either one can stop a send.
+    `others` are names of other people: "Rachel opted out" says nothing about the one who writes it."""
     text = reply_text.replace("\u2019", "'")
+    names = "|".join(re.escape(n) for n in sorted(others, key=len, reverse=True) if len(n) > 2)
+    someone_else = rf"\b(she|he|my\s+(colleague|boss|manager|co-?worker){'|' + names if names else ''})\s+((has|had|already)\s+)*opted[\s-]?out\b(\s+of(\s+(?!and\b|but\b|so\b)[\w-]+){{1,4}})?"
+    rest = re.sub(someone_else, " ", text, flags=re.I)
+    if rest != text and re.search(r"\b(me\s+too|so\s+(do|am|did|should|will)\s+i|as\s+(do|am|did)\s+i|same\s+(here|for\s+me)|(do|am)\s+i\s+too|and\s+i\s+(do|am)\b)", rest, re.I):
+        return "unclear"
+    text = rest
     if _OPT_OUT_YES.search(text):
         return "yes"
     return "unclear" if _OPT_OUT_UNCLEAR.search(text) else "no"

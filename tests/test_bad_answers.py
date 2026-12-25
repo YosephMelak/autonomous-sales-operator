@@ -39,10 +39,10 @@ def test_a_cut_off_answer_is_asked_again_with_more_room_and_a_reason() -> None:
 
 @pytest.mark.parametrize("finish", ["length", "content_filter", "error", "tool_calls"])
 def test_only_a_normal_finish_counts(finish: str) -> None:
-    llm, asked = client(*[('{"x": 1}', finish)] * 3)
+    llm, asked = client(*[('{"x": 1}', finish)] * 4)
     with pytest.raises(ModelDown) as failed:
         llm("s", "u", 20)
-    assert failed.value.cost_usd == pytest.approx(0.03) and [a["model"] for a in asked] == ["a", "a", "b"]
+    assert failed.value.cost_usd == pytest.approx(0.04) and [a["model"] for a in asked] == ["a", "a", "b", "b"]
 
 
 def test_words_instead_of_json_are_told_so() -> None:

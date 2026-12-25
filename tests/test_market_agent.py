@@ -163,7 +163,9 @@ def test_owner_change_applies_and_blocks_prices_until_read(tmp_path: Path) -> No
     assert [m["who"] for m in d.market.mails] == ["p-omar"]
     d.state.add("owner_change_pending", ["later"])
     d.event("tick", {}, mail("p-priya", "Pilot: $5,200."), mail("p-jonah", "What slows you down?"))
-    assert [m["who"] for m in d.market.mails] == ["p-omar", "p-jonah"]
+    assert [m["who"] for m in d.market.mails] == ["p-omar"]  # the unread change may forbid outreach, so a heartbeat writes to nobody
+    d.event("mail.received", {"mail_id": "j", "from": "jonah@market.test", "body": "Tell me more?"}, mail("p-jonah", "What slows you down?"))
+    assert [m["who"] for m in d.market.mails] == ["p-omar", "p-jonah"]  # who writes to us gets an answer, without a price
 
 
 def test_one_mail_per_event_and_follow_up_spacing(tmp_path: Path) -> None:

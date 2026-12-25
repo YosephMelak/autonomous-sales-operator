@@ -123,7 +123,8 @@ class AgentState:
 
     def next_event(self) -> dict[str, Any] | None:
         with self._db() as db:
-            row = db.execute("SELECT * FROM events WHERE status = 'waiting' ORDER BY tries, seq LIMIT 1").fetchone()
+            # A heartbeat plans for everyone and is slow, so customers and the owner's decisions go first.
+            row = db.execute("SELECT * FROM events WHERE status = 'waiting' ORDER BY tries, json_extract(body, '$.kind') = 'tick', seq LIMIT 1").fetchone()
         return None if row is None else {"event": json.loads(row["body"]), "tries": row["tries"]}
 
     def close_event(self, event_id: str, status: str, summary: str) -> None:

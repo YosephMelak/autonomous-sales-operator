@@ -19,7 +19,7 @@ They are separate because the market's tools and rules are only known once a run
 | :--- | :--- | :--- |
 | `lead` | Plans, first mails, follow-ups, owner changes | Every prospect in short form |
 | `discovery` | Learns prices, rules, limits; asks the owner's people, and in quiet moments each prospect, a fixed question | Owner material only |
-| `conversation` | Answers one person, books calls, accepts a no | That person only |
+| `conversation` | Answers one person, books calls, accepts a no | That person, and what colleagues at the same company told us |
 | `delivery` | Carries out owner decisions; code places an approved order when product, price and week are clear | That person and the approval |
 | `reviewer` | Checks mails, calls and orders before the code gate | The action, rules, recent history, promises |
 
@@ -33,7 +33,7 @@ Registry engine: lead -> pipeline queue -> research -> outreach queue -> outreac
                  reply -> conversation (lock per thread) -> approvals queue -> owner -> pilot delivery -> delivery channel
 ```
 
-An opt-out and an owner change take effect in code the moment the event arrives, before the queue. While an owner change is unread, no price can be sent.
+An opt-out and an owner change take effect in code the moment the event arrives, before the queue. While an owner change is unread, no price can be sent. Heartbeats go behind customers and decisions. When no event waits, the agent repeats writes that met an outage and keeps open promises to come back to someone.
 
 ## 3. One agent or several
 

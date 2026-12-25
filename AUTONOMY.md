@@ -25,6 +25,7 @@ The lines below follow the levels of autonomy in **Feng et al. (2025)**, *Levels
 | :--- | :--- |
 | Every pilot order (engine); a pilot order if an owner rule asks for it, the price is special, or a colleague said no (market agent) | E: `queue_pilot_order_approval`, 4 times; M: `p-tomasz`, `p-carl` |
 | Any discount or special price | E: `queue_discount_approval`, `harbor-priya`; M: `p-omar` |
+| Any mail, quote, call or order for a company below the smallest size the owner set (market agent); code sends the request | Tests in [tests/test_graded_run_one.py](tests/test_graded_run_one.py) |
 | Whether an old quote stands, if a price change does not say | M: `p-omar`, `p-nora` |
 | A reply it does not understand (engine), or a possible opt-out (market agent) | E: `handoff_unrecognised_reply`, 4 times; the market agent's case is covered by a test |
 

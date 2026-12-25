@@ -9,6 +9,7 @@ The lines below follow the levels of autonomy in **Feng et al. (2025)**, *Levels
 | Research and first mail at listed prices, with spacing between follow-ups | E: `send_first_mail_sent`, 31 times; M: `mail_send` |
 | Answers with evidence; says no to what we do not build | E: `decline_unsupported_capability`, `harbor-jonah`; M: `p-jonah` |
 | Stays quiet when a mail only says thanks | M: `no_reply_needed`, `p-ines` |
+| At most one post a week on the owner's page, with evidence, if the owner's rules speak of such posts (market agent) | Tests in [tests/test_owner_page.py](tests/test_owner_page.py) |
 
 ## Acts and tells the owner
 

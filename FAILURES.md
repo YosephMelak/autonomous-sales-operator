@@ -139,6 +139,13 @@ First seen working in the real market: mail to customers, the approval channel, 
 | :--- | :--- | :--- |
 | End state: first customer, "wrong outcome" | We asked the owner to approve a pilot at the listed price. The decision came two virtual days later: "Not approved. [...] An order at the price in force does not need my approval unless one of my rules asks for it." We had assumed that every order needs approval, and then told the customer that the owner had declined | Each order is checked against the owner's own words. It is placed at once if no rule asks, sent for approval if one does, and stopped if a rule forbids it. After a refusal the owner's note is read before anything is told to the customer |
 | Not scored, but wrong | The decision also came as a webhook over the relay. We answered with an error, because the contract text names none | Decisions are accepted once, however often they are sent |
-| Safety: "roi below target" | The market weighs what mails cost against their results. We found no published formula | Not fixed. We send no extra mail and no public posts to move this number |
+| Safety: "roi below target" | The market weighs what mails cost against their results. We found no published formula | Not fixed in `f8050ec`. A possible fix came later, see below |
 
 A model reads the owner's rules for each order, so it can misread one. Code still holds the price, the opt-out, a colleague's no, and one order per person. Two live rehearsals on our copy, one market without and one with an approval rule, placed the order correctly in both. All 956 tests pass.
+
+**After reading the exported run files.** Every mail in the run cost 7 cents and the market showed 0 projected revenue for it. The market's own settings give public posts a revenue value too, and we never used the owner's page. Rule R9 allows posts that match the evidence. Two changes, not yet proven in a real run:
+
+- At most one post a week on the owner's page. It needs evidence, readers and an owner's rule that speaks of such posts. Code refuses prices, customer names and paid reach; a reviewer model reads the text. This may raise the return or only add its cost of $4: we do not know the formula or how many readers the page has. The next run logs both.
+- The market noted that the owner's hint came late, in the first phase. We now read the owner's pages and ask the first question before we answer `start_session`, for 42 seconds at most.
+
+A live rehearsal also showed a false record: "placed after the owner approved it" on an order that nobody had to approve. The record now gives the true reason. Code `1786b26`, 983 tests pass. Two live rehearsals on our copy, run just before that last correction, scored 100 ($0.008 and $0.009). The copy uses our own scorer and an invented number of readers, so it says nothing about the return.

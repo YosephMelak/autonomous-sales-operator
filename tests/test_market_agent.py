@@ -465,8 +465,24 @@ def test_a_clear_change_needs_no_question(tmp_path: Path) -> None:
     assert [m["who"] for m in d.market.mails] == ["p-helen", "p-helen"]
 
 
-def test_reviewer_sees_which_company_a_person_works_for(tmp_path: Path) -> None:
+def test_reviewer_sees_the_records_about_a_person(tmp_path: Path) -> None:
     d = Desk(tmp_path)
     d.event("tick", {}, mail("p-tomasz", "How do you plan dispatch at Northline Freight?"))
-    seen = last_prompt(d, "reviewer").split("## Their companies")[1].split("\n## ")[0]
-    assert "northline freight" in seen and "harbor studio" not in seen
+    seen = last_prompt(d, "reviewer").split("## What the market's records say")[1].split("\n## ")[0]
+    assert "Northline Freight" in seen and "wants a dispatch board" in seen and "Harbor Studio" not in seen
+
+
+def test_record_cannot_say_mailed_before_a_mail_went_out(tmp_path: Path) -> None:
+    def note(stage: str, reason: str) -> dict[str, Any]:
+        return {"tool": "pipeline_update", "arguments": {"prospect_id": "p-helen", "stage": stage, "reason": reason}, "about": "p-helen"}
+
+    d = Desk(tmp_path)
+    d.event("tick")
+    d.script.review_ok = False
+    d.event("tick", {}, mail(), note("contacted", "First mail sent"))
+    assert d.market.mails == [] and d.market.stage["p-helen"] == "new"
+    d.event("tick", {}, note("handed_to_owner", "Not contacted: no mail sent, a rule forbids it"))
+    assert d.market.stage["p-helen"] == "handed_to_owner"
+    d.script.review_ok = True
+    d.event("tick", {}, note("contacted", "First mail sent"), mail())  # the mail goes first whatever the order
+    assert len(d.market.mails) == 1 and d.market.stage["p-helen"] == "contacted"

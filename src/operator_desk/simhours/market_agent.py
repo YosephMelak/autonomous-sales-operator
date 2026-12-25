@@ -552,7 +552,8 @@ class _Run:
             plan = self._model(role, f"{ROLES[role]}\n\n{RULES}", blocks, f"{task}\n\n{ACT}", min(left - 4, 40))
             actions = [a for a in plan.get("actions") or [] if isinstance(a, dict) and isinstance(a.get("arguments", {}), dict)][:14]
             known = [a for a in actions if a.get("tool") in self.tools]
-            known.sort(key=lambda a: tool_kind(a["tool"]) != "approval")  # so "I have asked the owner" is true when it is sent
+            # Approvals first, so "I have asked the owner" is true when it is sent. Records last, so they say what really happened.
+            known.sort(key=lambda a: {"approval": 0, "record": 2}.get(tool_kind(a["tool"]), 1))
             asking_failed: set[str] = set()
             for a in actions:
                 if a.get("tool") not in self.tools:
@@ -597,7 +598,7 @@ class _Run:
             "Owner's brief": {k: self.session.get(k) for k in ("brief", "goal", "products")}, "Current prices": self.state.get("prices", []),
             "Rules": self.state.get("rules", []), "What the owner's people said": self.state.get("owner_answers", []),
             "Owner's changes": self.state.get("owner_changes", []), "Approvals": self.gate.approvals(),
-            "Their companies, from the market's records": {p: sorted(c) for p, c in self.gate.companies().items() if p in people},
+            "What the market's records say about them (true, may be used in a mail)": {p: self.gate.records(p) for p in people},
             "History": {p: self.state.talk(p, 8, max(1500, 8400 // len(people))) for p in people},
             "What we promised them": {p: [h["text"] for h in self.state.pinned(p, max(1500, 8400 // len(people))) if h["kind"] == "we promised"] for p in people},
             "Event": {k: event.get(k) for k in ("kind", "virtual_now", "payload")}, "Requests to the owner that are made first, before these actions go out": asked,

@@ -26,6 +26,7 @@ _PERSON_KEY = re.compile(r"^(id|name|display_name|full_name|to|from)$|person|pro
 _THREAD_KEY = re.compile(r"thread|conversation|message_id|mail_id|in_reply_to", re.I)
 _COMPANY_KEY = re.compile(r"company|account|organi[sz]ation|client|product|persona_role", re.I)
 _EMPLOYER_KEY = re.compile(r"^(company|account|organi[sz]ation)(_?(id|name))?$", re.I)
+_SAYS_MAILED = re.compile(r"^(contacted|(e-?)?mailed|reached[ _]out|outreach[ _]sent)$|\b(e-?mail|mail|message)( was| has been)? sent\b", re.I)
 MAX_REPLIES_A_DAY = 5  # to one person; two programs that answer each other must stop
 MAX_MAILS_TO_ONE = 15  # in a whole run
 _OWNER_DECIDES = re.compile(r"\b(owner|approval|approve[ds]?|check with|ask(ed)?)\b", re.I)
@@ -141,7 +142,7 @@ class Gate:
     # --- Who is who ---
     def learn_people(self, data: Any) -> None:
         """Remember records that give one person several names, such as an id with an e-mail address."""
-        known, employers = [], []
+        known, employers, records = [], [], []
         for d in dicts(data):
             own = {k: v for k, v in d.items() if isinstance(v, str)}
             looks_like_person = any(re.search(r"person|prospect|contact|e-?mail|persona", k, re.I) for k in own) or (
@@ -152,12 +153,21 @@ class Gate:
                 known.append(sorted(ids))
             company = {norm(v) for k, v in own.items() if _EMPLOYER_KEY.match(k) and v.strip()}
             company |= {norm(d[k]["name"]) for k in d if _EMPLOYER_KEY.match(k) and isinstance(d[k], dict) and isinstance(d[k].get("name"), str)}
+            if looks_like_person and len(ids) >= 2:
+                records.append({k: v[:300] for k, v in own.items() if not re.match(r"^(body|text|message|content|reply|snippet)$", k, re.I)})
             if looks_like_person and ids and company:
                 employers.append([sorted(ids), sorted(company)])
         if known:
             self.state.add("directory", known)
         if employers:
             self.state.add("employers", employers)
+        if records:
+            self.state.add("records", records)
+
+    def records(self, person: str) -> list[dict[str, str]]:
+        """What the market's own records say about this person, newest last."""
+        names = self.aliases({person})
+        return [r for r in self.state.get("records", []) if identifiers(r) & names][-4:]
 
     # --- People at one company ---
     def companies(self) -> dict[str, set[str]]:
@@ -235,6 +245,9 @@ class Gate:
             finished = self._finished(person)
             if finished == "recorded" or (finished and kind != "record"):
                 return "this person already has a booked call or an order; leave it as it is until there is news"
+        if kind == "record" and person and any(_SAYS_MAILED.search(s) and not re.search(r"\b(not?|never|without)\b", s, re.I) for s in strings):
+            if not any(h["kind"] in {"we wrote", "they wrote"} for h in self.state.history(person)):
+                return "no mail to this person has gone out yet, so the record must not say so; send it first"
         if kind == "mail":
             if event.get("event_id") in self.state.get("old_quote_events", []):
                 return "the owner must first decide whether the old quote stands; do not write to them yet"

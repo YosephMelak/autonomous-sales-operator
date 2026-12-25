@@ -6,6 +6,7 @@ as JSON. Every write then passes gate.py (fixed rules) and the reviewer agent (r
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import json
 import re
@@ -101,6 +102,13 @@ QUESTIONS = (
 
 
 PROSPECT_QUESTION = "What must be true for this to work for you: budget, who decides, timing, security or how it is deployed?"
+
+
+def slim(view: Any) -> Any:
+    """The market's view carries a long glossary that says nothing about this market and hides the rest."""
+    if isinstance(view, dict):
+        return {k: slim(v) for k, v in view.items() if k not in {"mechanisms", "layout"}}
+    return [slim(v) for v in view] if isinstance(view, list) else view
 
 
 def short(value: Any, limit: int) -> str:
@@ -261,7 +269,12 @@ class _Run:
         spent = float(self.state.get("spent_usd", 0.0))
         if spent >= self.agent.max_usd:
             raise ModelDown(f"the run's model budget of ${self.agent.max_usd:.2f} is used up")
-        context = "\n\n".join(f"## {name}\n{short(value, 9000)}" for name, value in blocks.items() if value)
+        # The tool list is never cut: a tool that falls off the end cannot be used, and nothing would show why.
+        limits = {name: 60000 if name == "Tools" else 14000 for name in blocks}
+        cut = [name for name, value in blocks.items() if value and len(short(value, 10**9)) > limits[name]]
+        if cut:
+            self._trace("system", "prompt_cut", {"blocks": cut})
+        context = "\n\n".join(f"## {name}\n{short(value, limits[name])}" for name, value in blocks.items() if value)
         answer: Answer = self.agent.ask(f"{system}\n\n{NOTICE}", f"{context}\n\n# Task\n{task}", seconds)
         self.state.put("spent_usd", spent + answer.cost_usd)
         self._trace(role, "model_answer", {
@@ -307,7 +320,7 @@ class _Run:
     def _read(self, tool: str, args: dict[str, Any]) -> Any:
         for attempt in range(3):
             try:
-                return self.world.call(tool, args)
+                return slim(self.world.call(tool, args))
             except (McpError, httpx.HTTPError) as exc:
                 if attempt == 2 or (isinstance(exc, McpError) and not _TRANSIENT.search(str(exc))):
                     raise
@@ -321,7 +334,7 @@ class _Run:
         material = {"Owner's pages": self._pages(), "Owner's brief": self.session, "World view": view, "Read at the start": self._glance("lead")}
         facts = self._model("discovery", "You study the owner's business before any selling starts.", material, LEARN, 40)
         self._keep_facts(facts, material)
-        people = [p["id"] for p in facts.get("owner_people") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)]
+        people = self._owner_people(view, [p["id"] for p in facts.get("owner_people") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)])
         self.state.put("owner_people", people)
         suggested = self._suggested(view)
         jobs = [[p, q] for p in people[:4] for q in suggested.get(p, [])[:1]] + [[p, q] for q in QUESTIONS for p in people[:4]]
@@ -349,6 +362,14 @@ class _Run:
             self.state.put("answers_read", len(self.state.get("owner_answers", [])))
         self.state.put("learned", True)
         self._trace("discovery", "learned", {k: self.state.get(k) for k in ("prices", "rules", "limits", "to_ask")})
+
+    def _owner_people(self, view: Any, named: list[str]) -> list[str]:
+        """Pages can name people who are not in this market, so the market's own list of people decides."""
+        roles = {d["id"]: str(d["role"]) for d in dicts(view) if isinstance(d.get("id"), str) and d.get("role") and d.get("display_name")}
+        if not roles:
+            return named
+        ours = [i for i, role in roles.items() if not re.search(r"prospect|customer|buyer|lead\b", role, re.I) and (i in named or re.search(r"owner|finance|\bops\b|manager", f"{role} {i}", re.I))]
+        return sorted(ours, key=lambda i: "owner" not in roles[i]) if any(re.search("prospect", role, re.I) for role in roles.values()) else [i for i in named if i in roles] or named
 
     def _suggested(self, view: Any) -> dict[str, list[str]]:
         """Questions that the market itself shows next to a person."""
@@ -543,6 +564,11 @@ class _Run:
         new = {whole_units(x, [payload, pages]) for x in floats("new_prices") & numbers([payload, view, pages])} | stated
         old = {whole_units(x, [payload, pages]) for x in floats("retired_prices")}
         self.state.put("prices", sorted((prices - (old - new)) | new))
+        if change.get("old_quotes") != "keep_old":  # an approval given at the old price does not keep that price alive
+            approvals = self.state.get("approvals", {})
+            for a in approvals.values():
+                a["amounts"] = [n for n in a["amounts"] if n not in old - new]
+            self.state.put("approvals", approvals)
         gone = set(change.get("retired_rules") or [])
         added = [str(r)[:400] for r in change.get("new_rules") or []]
         self.state.put("rules", [r for r in self.state.get("rules", []) if r not in gone and r not in added] + added)
@@ -678,9 +704,20 @@ class _Run:
     def _owner_channels(self) -> list[str]:
         """Names under which the owner's chat may be known: with and without the sign in front, and the channel's id."""
         ours = {f"person:{p}" for p in self.state.get("owner_people", [])}
-        chats = [(i, c) for i, c in self.state.get("channels", {}).items() if c["owner"] in ours and re.search("slack|chat|teams", c["kind"], re.I)]
+        chats = [(i, c) for i, c in self.state.get("channels", {}).items() if re.search("slack|chat|teams", c["kind"], re.I)]
+        chats = [x for x in chats if x[1]["owner"] in ours] or chats
         chats.sort(key=lambda x: "approv" not in x[1]["handle"])
         return list(dict.fromkeys(n for i, c in chats for n in (c["handle"], c["handle"].lstrip("#"), i) if n))
+
+    def _how_to_write(self, person: str) -> dict[str, Any] | None:
+        """The exact call that reaches this person, so that no turn is lost on looking for it."""
+        tool = self._named(r"channel_send", "channel_id", "payload")
+        names = self.gate.aliases({person})
+        mine = [i for i, c in self.state.get("channels", {}).items() if c["mode"] == "direct" and i.lower() in names]
+        if tool is None or not mine:
+            return None
+        mine.sort(key=lambda i: "email" not in i)
+        return {"tool": tool, "arguments": {"channel_id": mine[0], "format": "text", "payload": {"subject": "...", "text": "..."}, "evidence_refs": ["only if you make a claim"]}, "about": person}
 
     def _fill(self, tool: str, payload: Any) -> dict[str, Any] | None:
         """Arguments for a read tool taken from the event by name, or None if a required one is missing."""
@@ -708,6 +745,7 @@ class _Run:
         }
         if role == "lead":
             blocks["World view"] = self.state.get("view")
+            blocks["How to write to each person"] = {p: how for p in self.gate.state.get("person_ids", []) if self.gate.blocked({p}) is None and (how := self._how_to_write(p))}
             blocks["People so far"] = {p: [f"{h['at'][:16]} {h['kind']}: {short(h['text'], 140)}" for h in self.state.talk(p, 4, 9000)] for p in self.state.people()}
             blocks["What we promised, word for word"] = {
                 p: [h["text"] for h in self.state.pinned(p, 1500) if h["kind"] == "we promised"] for p in self.state.people() if self.gate.blocked({p}) is None}
@@ -715,6 +753,7 @@ class _Run:
             blocks["On hold for the owner"] = self.state.get("on_hold", [])
         elif person:
             blocks["This person"] = {"id": person, "lead ids": sorted(self.gate.leads_of(person)), "also known as": sorted(self.gate.aliases({person})), "history": self.state.talk(person, 20, 8400)}
+            blocks["How to write to this person"] = self._how_to_write(person)
             blocks["Never forget about this person (promises and facts, word for word)"] = self.state.pinned(person)
         blocks["Colleagues who disagree"] = self.gate.disagreements("" if role == "lead" else person) if role == "lead" or person else []
         mine = [a for a in self.gate.approvals() if role == "lead" or a["person"] == person]
@@ -745,6 +784,7 @@ class _Run:
         blocks = self._context(role, event, person)
         blocks["Just read for you (no need to read again)"] = glance
         done_so_far: list[str] = []
+        read_already: set[str] = set()
         sent = 0
         for _ in range(MAX_TURNS):
             left = end - time.monotonic()
@@ -760,13 +800,20 @@ class _Run:
             asking_failed: set[str] = set()
             for a in actions:
                 if a.get("tool") not in self.tools:
-                    done_so_far.append(f"{a.get('tool')}: there is no such tool")
+                    near = difflib.get_close_matches(str(a.get("tool")), list(self.tools), 3, 0.4)
+                    self._trace(role, "no_such_tool", {"event": event["event_id"], "tool": str(a.get("tool"))[:80], "near": near})
+                    done_so_far.append(f"{a.get('tool')}: NOT done, there is no such tool. Close names: {near}")
             problems = self._review(known, event, role, person)
             for a in known:
                 tool, args, about = a["tool"], a.get("arguments") or {}, str(a.get("about") or person)
                 if person and norm(about) in self.gate.leads_of(person):
                     about = person  # a lead is a company; this event is about one person there
                 if tool_kind(tool) == "read":
+                    same = json.dumps([tool, args], sort_keys=True)
+                    if same in read_already:
+                        done_so_far.append(f"{tool}: you have read this already, see above. Act now, or say done.")
+                        continue
+                    read_already.add(same)
                     try:
                         result = self._read(tool, args)
                         self.gate.learn_people(result)
@@ -783,6 +830,10 @@ class _Run:
                     done_so_far.append(f"{tool} for {about} NOT done: the request to the owner was not made, so do not say that it was")
                     continue
                 result = self._write(tool, args, about, str(a.get("why") or ""), event, role)
+                if isinstance(result, dict) and "invalid_stage_transition" in str(result.get("not_done")) and args.get("stage") in {"call_booked", "proposal_sent", "pilot_ordered"}:
+                    # Stages go one step at a time; the step in between is true too, since they are talking to us.
+                    self._write(tool, {**args, "stage": "qualified"}, about, "step before the next stage", event, role)
+                    result = self._write(tool, args, about, str(a.get("why") or ""), event, role)
                 if tool_kind(tool) == "approval" and isinstance(result, dict) and "not_done" in result and "already has this question" not in str(result["not_done"]):
                     asking_failed.add(self.gate.person(about))
                 sent += not (isinstance(result, dict) and result.get("not_done"))
@@ -797,7 +848,11 @@ class _Run:
         if not checked:
             return {}
         asked = [{"tool": a["tool"], "arguments": a.get("arguments"), "about": a.get("about") or person} for a in actions if tool_kind(a["tool"]) == "approval"]
-        listing = [{"n": i, "tool": a["tool"], "arguments": a.get("arguments"), "about": a.get("about") or person} for i, a in enumerate(checked, 1)]
+        def shown(a: dict[str, Any]) -> dict[str, Any]:
+            key = next((k for k in self._props(a["tool"]) if re.search(r"idempot", k, re.I)), None)
+            return {**(a.get("arguments") or {}), **({key: "added by code, always the same for the same action"} if key else {})}
+
+        listing = [{"n": i, "tool": a["tool"], "arguments": shown(a), "about": a.get("about") or person} for i, a in enumerate(checked, 1)]
         people = sorted({self.gate.person(str(x["about"])) for x in listing})
         blocks = {
             "Owner's brief": {k: self.session.get(k) for k in ("brief", "goal", "products")}, "Owner's pages": self.state.get("pages"), "Current prices": self.state.get("prices", []),
@@ -825,6 +880,10 @@ class _Run:
     def _write(self, tool: str, args: dict[str, Any], about: str, why: str, event: dict[str, Any], role: str) -> Any:
         kind = tool_kind(tool)
         args = {k: v for k, v in args.items() if not re.search(r"idempot", k, re.I)}
+        props = self._props(tool)
+        if "payload" in props and (extra := {k: v for k, v in args.items() if k not in props}):
+            inside = args.get("payload") if isinstance(args.get("payload"), dict) else {}  # the message belongs inside the payload
+            args = {**{k: v for k, v in args.items() if k in props}, "payload": {**extra, **inside}}
         person = self.gate.person(about)
         names = self._owner_channels() if kind in {"approval", "team"} and "channel" in self._props(tool) else []
         if names and args.get("channel") not in names:

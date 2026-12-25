@@ -295,9 +295,10 @@ def run_relay(door: FrontDoor, relay: FakeRelay) -> tuple[RelayWorker, threading
 
 
 def test_whole_run_over_the_relay(tmp_path: Path) -> None:
-    release = threading.Event()
+    release, started = threading.Event(), threading.Event()
 
     def handler(ev: Any, session: Any, w: Any) -> tuple[str, str]:
+        started.set()
         release.wait(5)
         return "handled", "ok"
 
@@ -312,7 +313,7 @@ def test_whole_run_over_the_relay(tmp_path: Path) -> None:
         item = {"message_id": "m3", "kind": "call", "tool": "deliver", "args": event()}
         relay.inbox.put(item)
         relay.inbox.put(item)  # offered twice
-        assert wait_for(lambda: "m3" in relay.acks)
+        assert wait_for(lambda: "m3" in relay.acks) and started.wait(5)  # received is not yet started
         relay.inbox.put({"message_id": "m4", "kind": "call", "tool": "status", "args": {}})
         assert relay.answer("m4")["output"]["state"] == "working"  # answered while the event is still running
         release.set()

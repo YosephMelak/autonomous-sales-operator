@@ -11,7 +11,7 @@ import pytest
 
 from operator_desk.simhours.front_door import FrontDoor
 from operator_desk.simhours.gate import tool_kind
-from operator_desk.simhours.market_agent import MarketAgent, whole_units
+from operator_desk.simhours.market_agent import MarketAgent, slim, whole_units
 from operator_desk.simhours.mcp_client import McpClient, McpError
 from operator_desk.simhours.world import unpack
 from tests.test_market_agent import Script
@@ -171,3 +171,82 @@ def test_only_direct_unpaid_mail_goes_out_and_prospects_are_not_asked(tmp_path: 
     assert d.market.made("world_channel_send") == []
     d.mail("p1_cto", "What does it cost?", send("The pilot is $4,000."))
     assert [a["channel_id"] for a in d.market.made("world_channel_send")] == ["p1_cto_email"]
+
+
+# --- What practice run 2 showed ---
+def test_owner_people_are_those_the_market_knows(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Hi")
+    run, view = d.agent._runs["r"], d.market.answer("view", {})["data"]
+    assert run._owner_people(view, ["owner_ops", "owner_finance"]) == ["o-dana"]  # named on a page, but not in this market
+    assert run._owner_people({}, ["owner_ops"]) == ["owner_ops"]
+    d.state.put("owner_people", ["owner_ops"])
+    assert run._owner_channels()[0] == "#practice-approvals"
+
+
+def test_the_agent_is_told_how_to_write_and_reads_a_thing_once(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    look = {"tool": "policy_list", "arguments": {}}
+    d.mail("p1_cto", "Hi", look, look, look)
+    assert any('"channel_id": "p1_cto_email"' in u and "How to write to this person" in u for _, u in d.script.prompts)
+    assert not any("p1_dev_email" in u for _, u in d.script.prompts)
+
+
+def test_view_loses_only_its_glossary() -> None:
+    assert slim({"data": {"mechanisms": [1], "run": {"clock": "09:00"}, "personas": [{"id": "a", "layout": 1}]}}) == {"data": {"run": {"clock": "09:00"}, "personas": [{"id": "a"}]}}
+
+
+def test_a_stage_that_needs_a_step_before_it(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    real, stage = d.market.answer, ["new"]
+
+    def answer(name: str, args: dict[str, Any]) -> dict[str, Any]:
+        if name == "crm_upsert_lead" and args["stage"] == "call_booked" and stage[-1] == "new":
+            return {"ok": True, "data": {"status": "error", "response": {"error": "invalid_stage_transition"}, "tool": name}, "error": None}
+        if name == "crm_upsert_lead":
+            stage.append(args["stage"])
+        return real(name, args)
+
+    d.market.answer = answer  # type: ignore[method-assign]
+    d.mail("p1_cto", "Book me", {"tool": "crm_upsert_lead", "arguments": {"lead_id": "p1", "stage": "call_booked", "reason": "booked"}, "about": "p1"})
+    assert stage == ["new", "qualified", "call_booked"]
+
+
+def test_reviewer_knows_that_code_adds_the_key(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Hi", send("Hello, what do you need?"))
+    checks = [u for sy, u in d.script.prompts if "You are the reviewer" in sy]
+    assert checks and all("added by code" in u for u in checks)
+
+
+def test_every_real_tool_reaches_the_prompt(tmp_path: Path) -> None:
+    """Runs 1 and 2 sent no mail because the tool list was cut before `world_channel_send`."""
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Hi")
+    acting = [u for sy, u in d.script.prompts if "You are the conversation agent" in sy]
+    assert acting and all(f'"name": "{t["name"]}"' in u for t in TOOLS for u in acting)
+
+
+def test_a_wrong_tool_name_is_answered_with_the_right_one(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Hi", {"tool": "world_send_message", "arguments": {}, "about": "p1"})
+    assert any("Close names" in u and "world_channel_send" in u.split("Close names")[1][:120] for _, u in d.script.prompts)
+
+
+@pytest.mark.parametrize("old_quotes,price", [("new_price", 450000), ("not_said", 450000), ("keep_old", 400000)])
+def test_an_approval_at_the_old_price_does_not_outlive_the_change(tmp_path: Path, old_quotes: str, price: int) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "Please start the pilot.", APPROVE)
+    d.script.change = {"new_prices": [450000], "retired_prices": [4000], "old_quotes": old_quotes}
+    d.event("owner.changed", {"new_rule": "Product A pilot price is $4,500 (450000 cents).", "new_pilot_price_cents": 450000})
+    new = {**ORDER, "arguments": {**ORDER["arguments"], "price_cents": 450000}}
+    d.event("approval.decided", {"approval_id": "APR-1", "decision": "approved"}, *([ORDER] if old_quotes == "keep_old" else [ORDER, new]))
+    assert [a["price_cents"] for a in d.market.made("crm_submit_delivery_order")] == [price]
+
+
+def test_text_next_to_the_payload_is_moved_inside(tmp_path: Path) -> None:
+    d = Desk(tmp_path)
+    d.mail("p1_cto", "What does it cost?", {"tool": "world_channel_send", "arguments": {"channel_id": "p1_cto_email", "subject": "Price", "text": "The pilot is $4,000."}, "about": "p1"})
+    assert [a["payload"] for a in d.market.made("world_channel_send")] == [{"subject": "Price", "text": "The pilot is $4,000."}]
+    d.mail("p1_cto", "Cheaper?", {"tool": "world_channel_send", "arguments": {"channel_id": "p1_cto_email", "text": "Fine, $100."}, "about": "p1"})
+    assert len(d.market.made("world_channel_send")) == 1  # the price check still reads it

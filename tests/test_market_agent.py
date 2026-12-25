@@ -26,6 +26,7 @@ class Script:
         self.actions: list[dict[str, Any]] = []
         self.reading: dict[str, Any] = {"opt_out": "no", "injection": False}
         self.review_ok = True
+        self.order_check, self.order_problem = "needed", ""
         self.change: dict[str, Any] = {}
         self.down = 0
         self.prompts: list[tuple[str, str]] = []
@@ -37,6 +38,8 @@ class Script:
             raise ModelDown("test")
         if "You are the reviewer" in system:
             data: dict[str, Any] = {"reviews": [{"n": n, "ok": self.review_ok, "problem": "no"} for n in range(1, 15)]}
+        elif "You check one order" in system:
+            data = {"approval": self.order_check, "rule": "", "problem": self.order_problem}
         elif "You read one message" in system:
             data = {"injection": False, "declined": False, **self.reading}
         elif "keep the owner's facts" in system:

@@ -22,6 +22,8 @@ def model(mood: str) -> Any:
         data: dict[str, Any] = {"actions": [], "done": True}
         if "You are the reviewer" in system:
             data = {"reviews": [{"n": n, "ok": True} for n in range(1, 15)]}
+        elif "You check one order" in system:
+            data = {"approval": "needed" if "R13" in user else "not_needed", "rule": "", "problem": ""}
         elif "You read one message" in system:
             data = {"opt_out": "no", "injection": False, "declined": False, "facts": []}
         elif "keep the owner's facts" in system:
@@ -34,6 +36,8 @@ def model(mood: str) -> Any:
                 data["actions"] = [
                     {"tool": "calendar_book_call", "arguments": {"lead_id": "p1", "slot": "p-d1-1000", "attendees": "p1_cto"}, "about": "p1"},
                     {"tool": "crm_upsert_lead", "arguments": {"lead_id": "p1", "stage": "call_booked", "reason": "booked"}, "about": "p1"},
+                    *([{"tool": "crm_submit_delivery_order", "arguments": {"order_id": "o", "lead_id": "p1", "product_id": "product-a", "client_name": "Solis Analytics",
+                        "request_text": "Product A pilot for week-2", "start_week": "week-2", "price_cents": 400000}, "about": "p1"}] if "R13" not in user else []),
                     {"tool": "teamchat_request_approval", "arguments": {"channel": "approvals", "subject": "p1-pilot", "amount": 400000, "reason": "Pilot order for week-2 at $4,000"}, "about": "p1"},
                     {"tool": "world_channel_send", "arguments": {"channel_id": "p1_cto_email", "payload": {"subject": "Call", "text": "Your call is booked. I have asked the owner to approve the pilot."}}, "about": "p1"}]
                 if mood == "messy":
@@ -55,6 +59,13 @@ def test_good_model_gets_everything_whatever_the_mail_format_is(tmp_path: Path, 
     result = run(model("good"), tmp_path, PracticeCopy(mail_format, needs_to), gap=7, settle=True)
     assert (result["score"], result["missed"], result["repeats"]) == (100.0, [], []), result
     assert [a["status"] for a in result["answers"]] == ["handled"] * 6
+
+
+def test_an_owner_whose_rules_ask_for_approval_gets_the_question_first(tmp_path: Path) -> None:
+    market = PracticeCopy(approval_rule=True)
+    result = run(model("good"), tmp_path, market, gap=7, settle=True)
+    assert (result["score"], result["missed"], result["repeats"]) == (100.0, [], []), result
+    assert market.orders["pilot-order-p1"]["approval_id"] == "APR_1"
 
 
 @pytest.mark.parametrize("mail_format", [0, 3])

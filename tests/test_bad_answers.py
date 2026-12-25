@@ -13,7 +13,7 @@ import pytest
 from evals.bad_answers import BAD, case
 from operator_desk.simhours import market_agent
 from operator_desk.simhours.llm import MAX_TOKENS, Answer, ModelDown, OpenRouter
-from operator_desk.simhours.market_agent import ACT, CHANGE, LEARN, NEEDS, READ_MAIL, REVIEW
+from operator_desk.simhours.market_agent import ACT, CHANGE, LEARN, NEEDS, ORDER_CHECK, READ_MAIL, REVIEW
 from tests.test_real_market_shapes import Desk
 
 
@@ -59,6 +59,7 @@ def test_the_backup_goes_first_after_an_unusable_answer() -> None:
 GOOD: dict[str, dict[str, Any]] = {
     ACT: {"actions": [{"tool": "x", "arguments": {}}]}, READ_MAIL: {"opt_out": "no", "injection": False, "declined": False},
     REVIEW: {"reviews": []}, LEARN: {"prices": [], "rules": []}, CHANGE: {"new_prices": [], "retired_prices": [], "old_quotes": "not_said"},
+    ORDER_CHECK: {"approval": "needed"},
 }
 
 

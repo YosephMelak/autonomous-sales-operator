@@ -55,6 +55,19 @@ class _NotAnswered(Exception):
     pass
 
 
+def _envelopes(value: Any, depth: int = 0) -> list[dict[str, Any]]:
+    """Every object inside a webhook item, also one that is packed as JSON text."""
+    if isinstance(value, str) and value.lstrip().startswith("{"):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return []
+    if depth > 5 or not isinstance(value, (dict, list)):
+        return []
+    inner = value.values() if isinstance(value, dict) else value
+    return ([value] if isinstance(value, dict) else []) + [d for v in inner for d in _envelopes(v, depth + 1)]
+
+
 class FrontDoor:
     def __init__(
         self,
@@ -71,6 +84,7 @@ class FrontDoor:
         self.models = models or []
         self._client_factory = client_factory
         self._worlds: dict[str, World] = {}
+        self._now: dict[str, str] = {}  # the last virtual time per run; webhooks do not carry it
         self._lock = threading.Lock()
         self._log_lock = threading.Lock()
 
@@ -121,6 +135,24 @@ class FrontDoor:
         self.store.finish(scope, tool, key, answer)
         return answer
 
+    def webhook(self, item: dict[str, Any]) -> dict[str, Any]:
+        """Decisions come as webhooks, also over the relay (seen in practice run 3), and are sent again until we answer.
+
+        Only decisions are acted on: other news comes through `deliver` with its own event id, so acting here too would do it twice.
+        """
+        envelope = next((d for d in _envelopes(item) if isinstance(d.get("type"), str) and isinstance(d.get("data"), dict)), None)
+        run = self.store.current_session()
+        if run is None or envelope is None or item.get("run_id") not in (None, run["run_id"]):
+            print(f"[relay] webhook not used; its fields: {sorted(item)}", flush=True)
+            return {"received": True}
+        ids = [d[k] for d in _envelopes(item) for k in ("webhook_id", "webhook-id", "event_id") if isinstance(d.get(k), str)]
+        event_id = (ids or [str(item.get("message_id"))])[0]
+        event = {"event_id": event_id, "kind": envelope["type"], "payload": envelope["data"], "virtual_now": self._now.get(run["run_id"]) or run["input"].get("virtual_now", "")}
+        self._record(run["run_id"], "webhook", event)
+        if event["kind"] == "approval.decided":
+            threading.Thread(target=self.call, args=("deliver", event), daemon=True).start()  # answered at once; the work goes on
+        return {"received": True}
+
     def once_per_message(self, message_id: str, work: Callable[[], dict[str, Any]]) -> dict[str, Any]:
         """HTTPS only: a repeated webhook-id gets the first answer. Failed calls may be tried again."""
         failed: dict[str, Any] = {}
@@ -160,6 +192,7 @@ class FrontDoor:
         self._record(run["run_id"] if run else "no-session", "deliver", args)
         if run is None:
             return {"event_id": event_id, "status": "ignored", "summary": "No session is open."}
+        self._now[run["run_id"]] = str(args.get("virtual_now") or "")
         if self._stopped(run["run_id"]):
             return {"event_id": event_id, "status": "ignored", "summary": "The run is stopped; nothing was done."}
         try:

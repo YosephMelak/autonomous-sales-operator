@@ -106,9 +106,10 @@ class RelayWorker:
             self._send("endpoint_inbox_ack", {"message_id": message_id})
             try:
                 if item.get("kind") == "webhook":
-                    raise ValueError("Operator contract v1 has no webhooks; events arrive through deliver.")
-                tool, args = read_call(item)
-                output = self.door.call(tool, args)
+                    tool, output = "webhook", self.door.webhook(item)
+                else:
+                    tool, args = read_call(item)
+                    output = self.door.call(tool, args)
                 if len(json.dumps(output).encode()) > MAX_REPLY_BYTES:
                     raise ValueError("The answer is too large for the relay.")
                 reply: dict[str, Any] = {"output": output}

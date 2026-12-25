@@ -1093,6 +1093,16 @@ class _Run:
             self.state.put("approvals", approvals)
         return True
 
+    def _code_asks(self, person: str, event: dict[str, Any]) -> bool:
+        """In a rehearsal the model asked about a small company on day 13, and code asked again on day 15 and when they ordered: the owner had the same title twice."""
+        told = [str(x) for x in [*self.state.get("rules", []), *self.state.get("owner_answers", [])]]
+        limits = [n for n in [self.state.get("min_company_size"), *(smallest_company(x) for x in told)] if n]
+        sizes = [s for i, s in self.state.get("company_sizes", {}).items() if i in self.gate.leads_of(person)]
+        if not limits or not sizes or min(sizes) >= max(limits):
+            return False
+        first = not any(a["person"] == person and a["for"] == "order" for a in self.gate.approvals())
+        return not (self.gate.too_small(person) and event.get("kind") == "mail.received" and first)  # the way out when code could not ask
+
     def _ask_early(self, event: dict[str, Any]) -> None:
         """The owner needs two days for an answer. So on the day a size rule arrives, ask at once for every small company that already talks to us."""
         done: set[str] = set()
@@ -1462,6 +1472,8 @@ class _Run:
         if names:
             args["channel"] = names[0]
         refusal = self.gate.refuse(tool, args, about, event)
+        if not refusal and kind == "approval" and person and not event.get("own_subject") and self.gate.subject(args, event) == "order" and self._code_asks(person, event):
+            refusal = "code asks the owner about companies below a size limit by itself, once on the day the rule starts and once when they order; do not ask"
         about_order = kind == "order" or kind == "approval" and self.gate.subject(args, event) == "order"
         approved = any(a["person"] == person and a["decision"] == "approved" and a["for"] == "order" for a in self.gate.approvals())
         if about_order and person and not approved and (not refusal or refusal == NO_APPROVAL):

@@ -182,3 +182,17 @@ def test_the_owner_knows_after_a_request_or_a_hand_over(desk: Any) -> None:
     assert desk._owner_knows("c2_founder", [{"tool": "crm_upsert_lead", "arguments": {"lead_id": "c2", "stage": "handed_to_owner"}}]) is True
     desk.state.put("approvals", {"ap_1": {"id": "ap_1", "person": "c2_founder", "decision": "waiting", "for": "other"}})
     assert desk._owner_knows("c2_founder", []) is True
+
+
+def test_the_model_does_not_ask_about_a_small_company_beside_code(desk: Any) -> None:
+    """A rehearsal had two requests with the same title, because the model asked on day 13 already."""
+    desk.state.add("rules", ["After Day 15 any company under 10 people needs written approval before a pilot order."])
+    desk.state.log("c6_founder", START, "they wrote", "Looks neat, we are 8 people.")
+    tool = desk._named(r"approv", "channel", "subject", "amount", "reason")
+    ask = {"channel": "owner-approvals", "subject": "pilot order for Finch", "amount": 400000, "reason": "They have 8 people. May we place a pilot order?"}
+    for kind in ("tick", "mail.received"):
+        assert "code asks the owner" in str(desk._write(tool, dict(ask), "c6_founder", "", {"event_id": kind, "kind": kind, "virtual_now": START}, "lead"))
+    small(desk, "")
+    desk.state.put("approvals", {})
+    desk._write(tool, dict(ask), "c6_founder", "", {"event_id": "MW-17", "kind": "mail.received", "virtual_now": START}, "conversation")
+    assert len(requests(desk)) == 1  # the way out when code could not ask

@@ -35,6 +35,8 @@ def test_a_listed_price_order_is_placed_at_once_if_no_rule_asks(tmp_path: Path) 
     d.script.order_check = "not_needed"
     d.mail("p1_cto", "Start the pilot in week-2", ORDER, APPROVE)
     assert len(orders(d)) == 1 and "approval_id" not in orders(d)[0] and d.market.made("teamchat_request_approval") == []
+    reasons = [r["reason"] for r in d.market.made("crm_upsert_lead") if r["stage"] == "pilot_ordered"]
+    assert reasons and all("approved" not in r and "listed price" in r for r in reasons)  # a record may not claim a yes that nobody gave
 
 
 def test_a_needless_question_is_not_sent(tmp_path: Path) -> None:

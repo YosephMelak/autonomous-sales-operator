@@ -55,6 +55,9 @@ class _NotAnswered(Exception):
     pass
 
 
+START_WAIT_S = 42.0
+
+
 def _envelopes(value: Any, depth: int = 0) -> list[dict[str, Any]]:
     """Every object inside a webhook item, also one that is packed as JSON text."""
     if isinstance(value, str) and value.lstrip().startswith("{"):
@@ -84,6 +87,7 @@ class FrontDoor:
         self.models = models or []
         self._client_factory = client_factory
         self._worlds: dict[str, World] = {}
+        self._unreadable: set[str] = set()  # runs whose market gave an error, so start_session does not wait for them
         self._now: dict[str, str] = {}  # the last virtual time per run; webhooks do not carry it
         self._lock = threading.Lock()
         self._log_lock = threading.Lock()
@@ -185,6 +189,10 @@ class FrontDoor:
         self.store.open_session(run_id, args)
         if is_reachable(access["mcp_url"]):
             threading.Thread(target=self._learn_tools, args=(run_id,), daemon=True).start()
+            # The market's clock stands still until we answer, so the owner is read and asked first. The limit is 60 s.
+            ready, end = getattr(self.handler, "ready", None), time.monotonic() + START_WAIT_S
+            while ready is not None and not ready(run_id) and time.monotonic() < end and run_id not in self._unreadable:
+                time.sleep(0.1)
         return {"accepted": True, "message": "Session opened."}
 
     def _deliver(self, args: dict[str, Any], run: dict[str, Any] | None) -> dict[str, Any]:
@@ -260,6 +268,7 @@ class FrontDoor:
             if any(t.get("name") == "view" for t in tools):
                 self._record(run_id, "world_view", {"view": world.call("view", {})})
         except Exception as exc:  # learning must never break the run
+            self._unreadable.add(run_id)
             self._record(run_id, "world_error", {"error": f"{type(exc).__name__}: {exc}"[:500]})
             print(f"[world] could not read the tools: {type(exc).__name__}: {exc}", flush=True)
 

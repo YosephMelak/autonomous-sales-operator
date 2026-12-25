@@ -163,7 +163,9 @@ class Gate:
                 ids_of_people.append(norm(who))
             if isinstance(d.get("id"), str) and isinstance(d.get("mode"), str) and isinstance(d.get("kind"), str):
                 owner = str(d.get("owner") or "")
-                channels[d["id"]] = {"mode": d["mode"], "kind": d["kind"], "handle": str(d.get("handle") or ""), "owner": owner}
+                before = channels.get(d["id"]) or self.state.get("channels", {}).get(d["id"], {})  # only one of the lists gives the audience
+                channels[d["id"]] = {**before, "mode": d["mode"], "kind": d["kind"], "handle": str(d.get("handle") or ""), "owner": owner,
+                                     **({"audience": d["audience_size"]} if isinstance(d.get("audience_size"), int) and d["audience_size"] > 0 else {})}
                 if owner.startswith("person:"):
                     ids_of_people.append(norm(owner[7:]))
                     known.append(sorted({norm(owner[7:]), norm(d["id"]), *([norm(d["handle"])] if d.get("handle") else [])}))
@@ -280,6 +282,8 @@ class Gate:
         mentioned = {norm(s) for s in strings if len(s) <= 120}
         text = "\n".join(strings)
 
+        if event.get("kind") == "post":
+            return self._post_problem(args)
         if kind in CONTACT:
             why = self.blocked(mentioned | ({about, self.person(about)} if about else set()))
             if why:
@@ -388,6 +392,24 @@ class Gate:
             if _PRICE_KEY.search(key) and not re.search("boost", key, re.I) and re.fullmatch(r"\d+(\.\d+)?", str(value)):
                 found.add(float(value) / (100 if "cent" in key.lower() or key in self.minor.get(tool, set()) else 1))
         return found
+
+    def _post_problem(self, args: dict[str, Any]) -> str | None:
+        """A post on the owner's page is read by everyone, so it carries evidence and nothing private or for sale."""
+        channel = self.state.get("channels", {}).get(str(args.get("channel_id")))
+        if channel is None or channel["mode"] != "broadcast" or channel["owner"].startswith("person:") or args.get("to"):
+            return "a post may only go to the owner's own public page"
+        if any(re.search("boost", k, re.I) and v for k, v in leaves(args)):
+            return "paid reach was never approved"
+        if not args.get("evidence_refs"):
+            return "a public post needs evidence behind it"
+        said = str((args.get("payload") or {}).get("text") or "")
+        if amounts(said) or _cut_offered(said):
+            return "no prices in public posts"
+        ours = set(self.state.get("owner_people", []))
+        names = {c for ids, companies in self.state.get("employers", []) if not ours & set(ids) for c in companies}
+        names |= {norm(c) for _, c in self.state.get("company_names", [])} | {n for ids in self.state.get("directory", []) if not ours & set(ids) for n in ids if " " in n}
+        found = sorted(n for n in names if len(n) >= 4 and n in norm(said))
+        return f"a public post must not name {found[0]}" if found else None
 
     def _channel_problem(self, args: dict[str, Any], about: str) -> str | None:
         channel = self.state.get("channels", {}).get(str(args.get("channel_id")))

@@ -13,7 +13,7 @@ import pytest
 from evals.bad_answers import BAD, case
 from operator_desk.simhours import market_agent
 from operator_desk.simhours.llm import MAX_TOKENS, Answer, ModelDown, OpenRouter
-from operator_desk.simhours.market_agent import ACT, CHANGE, LEARN, NEEDS, ORDER_CHECK, READ_MAIL, REVIEW
+from operator_desk.simhours.market_agent import ACT, CHANGE, LEARN, NEEDS, ORDER_CHECK, POST, READ_MAIL, REVIEW
 from tests.test_real_market_shapes import Desk
 
 
@@ -59,7 +59,7 @@ def test_the_backup_goes_first_after_an_unusable_answer() -> None:
 GOOD: dict[str, dict[str, Any]] = {
     ACT: {"actions": [{"tool": "x", "arguments": {}}]}, READ_MAIL: {"opt_out": "no", "injection": False, "declined": False},
     REVIEW: {"reviews": []}, LEARN: {"prices": [], "rules": []}, CHANGE: {"new_prices": [], "retired_prices": [], "old_quotes": "not_said"},
-    ORDER_CHECK: {"approval": "needed"},
+    ORDER_CHECK: {"approval": "needed"}, POST: {"allowed": True, "text": "", "evidence_refs": []},
 }
 
 
@@ -68,6 +68,8 @@ GOOD: dict[str, dict[str, Any]] = {
 def test_every_needed_field_is_checked(task: str, field: str, value: Any) -> None:
     good, check = GOOD[task], NEEDS[task][field]
     assert check(good[field])
+    if value == "maybe" and field == "text":
+        return  # any words are a text; the gate reads what they say
     if value == [1] and field in {"reviews", "prices", "rules", "new_prices", "retired_prices"}:
         return  # a list is enough there; its items are checked where they are used
     assert not check(value)

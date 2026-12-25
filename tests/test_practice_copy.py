@@ -22,6 +22,8 @@ def model(mood: str) -> Any:
         data: dict[str, Any] = {"actions": [], "done": True}
         if "You are the reviewer" in system:
             data = {"reviews": [{"n": n, "ok": True} for n in range(1, 15)]}
+        elif "public page" in system:
+            data = {"allowed": True, "why": "", "text": "Every change we ship passes automated tests before merge. Book a short call to see how.", "evidence_refs": ["ev-ci-gate"]}
         elif "You check one order" in system:
             data = {"approval": "needed" if "R13" in user else "not_needed", "rule": "", "problem": ""}
         elif "You read one message" in system:

@@ -13,6 +13,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -130,6 +131,14 @@ NEEDS: dict[str, dict[str, Any]] = {
 RETRY_PARKED_S = 30.0  # work that failed three times is tried again after this much quiet time
 MAX_TRIES = 8
 
+POST = """Write one post for the owner's own public page, for engineering leaders. Reply with:
+{"allowed": true|false, "why": "short reason", "text": "the post", "evidence_refs": ["id of each evidence file behind it"]}
+- allowed: false if a rule or an answer forbids such posts, or asks for approval first. Then leave text empty.
+- text: 60 to 120 words, plain and useful. State only what the evidence files say, in their own terms, with their limits. End by inviting readers to book a short call.
+- Never name a customer, a prospect or a price. No promises, no "guaranteed", nothing about certificates or features that the pages say we do not have. Do not repeat an earlier post."""
+POST_EVERY_DAYS = 7
+NEEDS[POST] = {"allowed": _yes_no, "text": lambda v: isinstance(v, str), "evidence_refs": lambda v: _a_list(v) and all(isinstance(x, str) for x in v)}
+
 PROSPECT_QUESTION = "What must be true for this to work for you: budget, who decides, timing, security or how it is deployed?"
 
 
@@ -181,6 +190,11 @@ class MarketAgent:
             if run_id not in self._runs:
                 self._runs[run_id] = _Run(self, session, world)
             return self._runs[run_id]
+
+    def ready(self, run_id: str) -> bool:
+        """True when the owner's business is read, or when reading it failed and will be tried again later."""
+        run = self._runs.get(run_id)
+        return run is not None and bool(run.state.get("learned") or run.state.get("learn_tries"))
 
     def open(self, session: dict[str, Any], world: World) -> None:
         """Called at start_session and after a restart: learn in the background and finish waiting events."""
@@ -278,7 +292,17 @@ class _Run:
                 except Exception as exc:
                     self._trace("system", "decision_failed", {"error": f"{type(exc).__name__}: {exc}"[:300]})
                 continue
-            if item is None and self.state.get("learned") and (
+            if item is None and self.state.get("learned") and self._may_post():
+                try:
+                    self._post()
+                except RunStopped:
+                    return
+                except Exception as exc:
+                    self._trace("system", "post_failed", {"error": f"{type(exc).__name__}: {exc}"[:300]})
+                continue
+            # The first event comes right after start_session is answered, and a question would make it wait.
+            settled = self.state.get("now") or time.monotonic() - idle_since > 20
+            if item is None and settled and self.state.get("learned") and (
                     self.state.get("to_ask") or len(self.state.get("owner_answers", [])) > self.state.get("answers_read", 0)):
                 try:
                     self._quiet_moment()
@@ -395,20 +419,33 @@ class _Run:
         view = self._view()
         now = self.session.get("virtual_now", "")
         material = {"Owner's pages": self._pages(), "Owner's brief": self.session, "World view": view, "Read at the start": self._glance("lead")}
+        suggested = self._suggested(view)
+        early = next(([p, suggested[p][0]] for p in self._owner_people(view, [])[:1] if suggested.get(p)), None) if self._ask_tool() else None
+        asking = None
+        if early:  # people take 20 s to answer, so the first question runs while the model reads the pages
+            self.state.put("owner_people", self._owner_people(view, []))
+            self.state.put("to_ask", [early])
+            asking = self._pool.submit(self._ask_next, now)
         facts = self._model("discovery", "You study the owner's business before any selling starts.", material, LEARN, 40)
+        if asking is not None:
+            asking.result()
         self._keep_facts(facts, material)
         people = self._owner_people(view, [p["id"] for p in facts.get("owner_people") or [] if isinstance(p, dict) and isinstance(p.get("id"), str)])
         self.state.put("owner_people", people)
-        suggested = self._suggested(view)
         others = [p for p in suggested if p not in people]
         jobs = [[p, q] for p in people[:4] for q in suggested.get(p, [])[:1]] + [[p, QUESTIONS[0]] for p in people[:4]]
         jobs += [[p, q] for p in others for q in suggested[p][:1]] + [[p, q] for q in QUESTIONS[1:] for p in people[:4]]
+        jobs = [j for j in jobs if j != early]
         self.state.put("to_ask", jobs if self._ask_tool() else [])
         end = time.monotonic() + ASK_FIRST_S
+        others_suggested = [p for p in people[:4] if suggested.get(p) and [p, suggested[p][0]] != early]
         while time.monotonic() < end and self.state.get("to_ask"):
             waiting = self.state.next_event()
             if waiting and waiting["event"]["kind"] != "tick":
                 break  # a customer is waiting; before our own first mails, the owner's hidden rules come first
+            if early and self.state.get("to_ask", [[""]])[0][0] not in others_suggested:
+                break  # every colleague of the owner had their own question; the rest is for quiet moments
+            others_suggested = others_suggested[1:] if early else others_suggested
             if not self._ask_next(now):
                 break  # slow or down: do not hold up the first customers
         notes = self.state.get("owner_answers", [])
@@ -426,7 +463,7 @@ class _Run:
                              {**material, "a": self.state.get("owner_answers", [])})
             self.state.put("answers_read", len(self.state.get("owner_answers", [])))
         self.state.put("learned", True)
-        self._trace("discovery", "learned", {k: self.state.get(k) for k in ("prices", "rules", "limits", "to_ask")})
+        self._trace("discovery", "learned", {k: self.state.get(k) for k in ("prices", "rules", "limits", "to_ask", "channels")})
 
     def _owner_people(self, view: Any, named: list[str]) -> list[str]:
         """Pages can name people who are not in this market, so the market's own list of people decides."""
@@ -585,6 +622,46 @@ class _Run:
             return True
         self.state.add("owner_answers", [f"{person} was asked: {question}\nAnswer: {short(answer, 700)}"])
         return True
+
+    # --- The owner's public page ---
+    def _feed(self) -> str | None:
+        """The owner's own page, if there are readers and the owner's pages speak of such posts."""
+        if not re.search(r"linkedin|media post|public post|youtube", json.dumps(self.state.get("pages", {})), re.I) or not self._named(r"channel_send", "channel_id", "payload", "evidence_refs"):
+            return None
+        feeds = [i for i, c in self.state.get("channels", {}).items() if c["mode"] == "broadcast" and not c["owner"].startswith("person:") and c.get("audience")]
+        return next(iter(sorted(feeds, key=lambda i: "linkedin" not in self.state.get("channels", {})[i]["kind"])), None)
+
+    def _may_post(self) -> bool:
+        now, last = self.state.get("now"), self.state.get("post_tried")
+        if not now or self.state.get("owner_change_pending") or self._feed() is None:
+            return False
+        return last is None or (datetime.fromisoformat(now) - datetime.fromisoformat(last)).total_seconds() >= POST_EVERY_DAYS * 86400
+
+    def _post(self) -> None:
+        """One factual post a week. Customers come first: this runs only when nobody waits."""
+        feed, now = self._feed(), self.state.get("now")
+        self.state.put("post_tried", now)  # also if it is refused: a post is never worth a second try on the same day
+        blocks = {"Owner's pages": self.state.get("pages"), "Rules": self.state.get("rules", []), "What the owner's people said": self.state.get("owner_answers", []),
+                  "Owner's changes, newest last": self.state.get("owner_changes", []), "Earlier posts": self.state.get("posts", [])}
+        draft = self._model("lead", "You write for the owner's public page.", blocks, POST, 30)
+        if draft["allowed"] is not True or not draft["text"].strip():
+            self._trace("lead", "no_post", {"reason": str(draft.get("why"))[:300]})
+            return
+        event = {"event_id": f"post:{now}", "kind": "post", "virtual_now": now, "payload": {}}
+        tool = str(self._named(r"channel_send", "channel_id", "payload", "evidence_refs"))
+        action = {"tool": tool, "arguments": {"channel_id": feed, "format": "text", "payload": {"text": draft["text"]}, "evidence_refs": draft["evidence_refs"]}, "about": ""}
+        problem = self._review([action], event, "lead", "").get(id(action))
+        if problem:
+            self._trace("lead", "refused_by_reviewer", {"event": event["event_id"], "tool": tool, "arguments": action["arguments"], "reason": problem})
+            return
+        result = self._write(tool, action["arguments"], "", "the owner's rules expect posts backed by evidence", event, "lead")
+        if not (isinstance(result, dict) and "not_done" in result):
+            self.state.add("posts", [draft["text"]])
+            if "world_channel_metrics" in self.tools:  # how the market counts the return is written nowhere, so keep its numbers
+                try:
+                    self._trace("system", "channel_numbers", {"channel": feed, "result": self._read("world_channel_metrics", {"channel_id": feed})})
+                except (McpError, httpx.HTTPError) as exc:
+                    self._trace("system", "channel_numbers", {"error": str(exc)[:200]})
 
     def _quiet_moment(self) -> None:
         """Nothing waits, so ask the owner what is still open and add what they say to the rules."""
@@ -1097,7 +1174,7 @@ class _Run:
         if kind in {"call", "order"} or (kind == "record" and args.get("stage") in LATER_STAGES):
             self._step_up(person, event, role)
         works = self.state.get("mail_format")
-        if kind == "mail" and works and "channel_id" in args and "payload" in props and self._format_of(args) != works:
+        if kind == "mail" and person and works and "channel_id" in args and "payload" in props and self._format_of(args) != works:
             args = next((o for o in self._other_formats(args, person) if self._format_of(o) == works), args)  # what the market took last time
             base["arguments"] = args
         # Record changes can repeat across events; the same words to the same person cannot.
@@ -1108,7 +1185,7 @@ class _Run:
             if old is None or old["status"] != "started":
                 return {"already_done": old["result"] if old else ""}
         result = self._send(key, tool, args, base, role)
-        if kind == "mail" and "channel_id" in args and "payload" in props and self._bad_format(result):
+        if kind == "mail" and person and "channel_id" in args and "payload" in props and self._bad_format(result):
             for other in self._other_formats(args, person):  # refused as malformed, so certainly not sent
                 key = hashlib.sha256(json.dumps([tool, other, scope], sort_keys=True).encode()).hexdigest()[:32]
                 if self.state.begin(key, event=event["event_id"], tool=tool, kind=kind, person=person, args=json.dumps(other), at=event["virtual_now"]):
@@ -1224,10 +1301,12 @@ class _Run:
         elif base["kind"] == "call" and person:
             self._set_stage(person, "call_booked", f"Call booked for {person}: {args.get('slot', '')}.", event, "code")
         elif base["kind"] == "order" and person:
-            done = self._set_stage(person, "pilot_ordered", f"Pilot order {args.get('order_id', '')} placed after the owner approved it.", event, "code")
+            approved = any(x["person"] == person and x["decision"] == "approved" and x["for"] == "order" for x in self.gate.approvals())
+            placed = f"Pilot order {args.get('order_id', '')} placed " + ("after the owner approved it." if approved else "at the listed price; no rule of the owner asks for approval.")
+            done = self._set_stage(person, "pilot_ordered", placed, event, "code")
             if any("invalid_stage" in str(x) for x in done):
                 self._set_stage(person, "proposal_sent", "The listed price was agreed.", event, "code")
-                self._set_stage(person, "pilot_ordered", f"Pilot order {args.get('order_id', '')} placed after the owner approved it.", event, "code")
+                self._set_stage(person, "pilot_ordered", placed, event, "code")
         elif base["kind"] == "mail" and person and any(self.state.get("stages", {}).get(i) == "new" for i in self.gate.leads_of(person)) and not any(
                 h["kind"] == "they wrote" for h in self.state.history(person)):
             self._set_stage(person, "contacted", "First mail sent.", event, "code")

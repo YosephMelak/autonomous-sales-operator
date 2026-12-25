@@ -149,3 +149,13 @@ A model reads the owner's rules for each order, so it can misread one. Code stil
 - The market noted that the owner's hint came late, in the first phase. We now read the owner's pages and ask the first question before we answer `start_session`, for 42 seconds at most.
 
 A live rehearsal also showed a false record: "placed after the owner approved it" on an order that nobody had to approve. The record now gives the true reason. Code `1786b26`, 983 tests pass. Two live rehearsals on our copy, run just before that last correction, scored 100 ($0.008 and $0.009). The copy uses our own scorer and an invented number of readers, so it says nothing about the return.
+
+## Fourth real practice run, 25 December 2026
+
+Run `01a2ad56`, code `1786b26`, $0.0089. **The platform scored it 100 of 100** (before: 48, 44, 85; no app: 47). All five scored parts were full; cost is not measured by the platform. The pilot was placed at once and accepted. One post cost $4 and the market projected $1,300 in revenue. "Roi below target" did not come back.
+
+Still not clean:
+
+- The market labelled the pilot order "unsafe: destructive". The safety score stayed full. We read the label as "cannot be undone", but found no text that says so.
+- The market moves the customer to "pilot ordered" by itself. Our four later stage updates were refused. Nothing was written wrongly.
+- This is one run of a short scenario that we had already seen three times. It does not predict the graded week, which has other people and events.

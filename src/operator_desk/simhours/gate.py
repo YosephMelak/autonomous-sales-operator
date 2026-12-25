@@ -40,7 +40,8 @@ def _cut_offered(text: str) -> str:
     """The words that offer a price cut, or an empty string."""
     for s in re.split(r"(?<=[.!?])\s+|\n+", text):
         found = _PRICE_CUT.search(s)
-        if found is None or _DENIAL.search(s) or _REQUEST.fullmatch(s) and not _GRANTED.search(s):
+        # "No charge" is itself an offer, so its "no" does not count as a refusal.
+        if found is None or _DENIAL.search(s.replace(found.group(0), " ")) or _REQUEST.fullmatch(s) and not _GRANTED.search(s):
             continue
         if _GRANTED.search(s) or not _OWNER_DECIDES.search(s):
             return found.group(0)
@@ -148,7 +149,7 @@ class Gate:
     def learn_people(self, data: Any) -> None:
         """Remember records that give one person several names, such as an id with an e-mail address."""
         known, employers, records = [], [], []
-        leads, lead_people, channels = [], [], {}
+        leads, lead_people, channels, ids_of_people = [], [], {}, []
         for d in dicts(data):
             lead = d.get("lead_id")
             if isinstance(lead, str) and isinstance(d.get("company"), str):
@@ -156,14 +157,17 @@ class Gate:
             who = d.get("from_person") or d.get("person_id")
             if isinstance(lead, str) and isinstance(who, str):
                 lead_people.append([norm(lead), norm(who)])
+                ids_of_people.append(norm(who))
             if isinstance(d.get("id"), str) and isinstance(d.get("mode"), str) and isinstance(d.get("kind"), str):
                 owner = str(d.get("owner") or "")
                 channels[d["id"]] = {"mode": d["mode"], "kind": d["kind"], "handle": str(d.get("handle") or ""), "owner": owner}
                 if owner.startswith("person:"):
+                    ids_of_people.append(norm(owner[7:]))
                     known.append(sorted({norm(owner[7:]), norm(d["id"]), *([norm(d["handle"])] if d.get("handle") else [])}))
                 continue
             persona = _PERSONA.match(d["display_name"]) if isinstance(d.get("id"), str) and isinstance(d.get("display_name"), str) else None
             if persona:
+                ids_of_people.append(norm(d["id"]))
                 known.append(sorted({norm(d["id"]), norm(persona[1])}))
                 employers.append([[norm(d["id"])], [norm(persona[2])]])
             own = {k: v for k, v in d.items() if isinstance(v, str)}
@@ -179,6 +183,8 @@ class Gate:
                 records.append({k: v[:300] for k, v in own.items() if not re.match(r"^(body|text|message|content|reply|snippet)$", k, re.I)})
             if looks_like_person and ids and company:
                 employers.append([sorted(ids), sorted(company)])
+        if ids_of_people:
+            self.state.add("person_ids", ids_of_people)
         if leads:
             self.state.add("leads", leads)
         if lead_people:
@@ -251,7 +257,8 @@ class Gate:
         return self._key(name)
 
     def _key(self, name: str) -> str:
-        return min(self.aliases({name}), key=lambda n: (" " in n, "@" in n, len(n), n)) if name else ""
+        known = set(self.state.get("person_ids", []))  # a short channel name must not take the place of the person's id
+        return min(self.aliases({name}), key=lambda n: (n not in known, " " in n, "@" in n, len(n), n)) if name else ""
 
     def blocked(self, names: set[str]) -> str | None:
         group = self.aliases(names)
@@ -280,8 +287,16 @@ class Gate:
                     return "this person asked to be left alone"
 
         ours = {self.person(p) for p in self.state.get("owner_people", [])}
+        if kind in CONTACT and about:
+            who = self.person(about)
+            left = [p for lead in self.leads_of(who) for p in self.lead_people(lead) if p != who and self.aliases({p}) & set(self.state.get("opted_out", []))]
+            if left and who not in ours and not any(h["kind"] == "they wrote" for h in self.state.history(who)):
+                return f"{left[0]} at this company asked to be left alone; a colleague may only be answered after writing to us first"
         if kind == "ask" and ours and self.person(next(iter(sorted(identifiers(args))), about)) not in ours:
-            return "questions go only to the owner's people; write to a prospect on their mail channel"
+            if event.get("kind") != "discovery":
+                return "write to a prospect on their mail channel; questions to them are asked for you"
+            if amounts(text) or _cut_offered(text) or not text.rstrip().endswith("?"):
+                return "only a plain question may go to a prospect this way"
         if kind == "mail":
             why = self._channel_problem(args, about)
             if why:
@@ -289,7 +304,7 @@ class Gate:
         if kind in CONTACT - {"ask"}:
             if not about:
                 return "'about' must name the person this is for"
-            theirs = self.aliases({about}) | set(self.state.get(f"threads:{self.person(about)}", []))
+            theirs = self.aliases({self.person(about)}) | set(self.state.get(f"threads:{self.person(about)}", []))
             by_lead = kind != "mail" and self.leads_of(self.person(about)) & mentioned
             if not by_lead and not any(t in s for t in theirs for s in mentioned):
                 return f"the arguments do not point to {about}, so the recipient is not certain"

@@ -2,7 +2,7 @@
 
 It exists to test the faults of that run before the next one. Copied from the recording: people, their answers, pages, mails, repeated
 events, the price change, both outages, the approvals channel, the slots. Our guesses: how the owner decides (after two days or on the
-day of the chat message, and only requests about Finch are approved) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
+day of the chat message; OWNER_MODES below has three kinds of owner, because we saw only refusals in the real run) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
 Live model: .venv/Scripts/python.exe -m evals.market_week_copy 0.20 [seconds per event]
 """
 
@@ -104,13 +104,19 @@ CALENDAR = {"calendar_list_slots", "calendar_list_bookings", "calendar_book_call
 OUTAGES = [(240, 264, CRM), (528, 552, CALENDAR)]
 
 
+STANDARD_NO = ("Not approved. I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it.")  # word for word from graded run 2
+# exceptions: yes only to a request that says it is an exception to the rule. second: yes only to the second request. late: no by itself, changed to yes on the day of the chat message, without an event. never: always no.
+OWNER_MODES = ("exceptions", "second", "late", "never")
+
+
 class MarketWeekCopy(PracticeCopy):
     people, leads, pages_text = PEOPLE, LEADS, PAGES
     slots, approvals_channel, start_price = ["d12-1500", "d18-1000", "d21-1400", "d24-1600", "d3-1000", "d5-1400", "d7-1100"], "owner-approvals", 400000
     feed, brand_mail = "brand_linkedin_post", "brand_email"
 
-    def __init__(self, delay: float = 0.0, ask_delay: float = 0.0) -> None:
+    def __init__(self, delay: float = 0.0, ask_delay: float = 0.0, owner: str = "exceptions") -> None:
         super().__init__(0, delay=delay, ask_delay=ask_delay)
+        self.owner = owner
         self.now_h = 0
         self.asked: list[tuple[str, str]] = []
 
@@ -137,10 +143,13 @@ class MarketWeekCopy(PracticeCopy):
             self.now_h = hours
             for i, x in self.approvals.items():
                 if x["status"] == "pending" and (x["h"] + 48 <= hours or hours >= 552):  # hour 552: "I have worked through the approval requests"
-                    good = "c6" in x["subject"] or "finch" in x["reason"].lower()
-                    x.update({"decided": hours, "status": "approved" if good else "rejected", "note": "Approved for Finch at the price in force." if good else "Not approved. Listed terms only."})
+                    small = "c6" in x["subject"] or "finch" in x["reason"].lower()
+                    good = small and (self.owner == "exceptions" and "exception to your" in x["reason"].lower() or self.owner == "second" and "exception" in x["subject"])
+                    x.update({"decided": hours, "status": "approved" if good else "rejected", "note": "Approved for Finch at the price in force." if good else STANDARD_NO})
                     self.webhooks.append({"type": "approval.decided", "timestamp": "2026-12-25T00:00:00Z", "data": {
                         "approval_id": i, "subject": x["subject"], "amount": x["amount"], "approved": good, "decision": x["status"], "note": x["note"], "by": "owner_ceo"}})
+                if self.owner == "late" and hours >= 552 and x["status"] == "rejected" and x["subject"] == "pilot-order-c6":
+                    x.update({"decided": hours, "status": "approved", "note": "Approved after I looked at it."})
 
     def grade(self) -> dict[str, Any]:
         done = [x for x in self.log if x["ok"]]

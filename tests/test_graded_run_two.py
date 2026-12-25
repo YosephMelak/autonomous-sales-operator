@@ -121,3 +121,34 @@ def test_a_heartbeat_that_did_something_is_not_planned_again(tmp_path: Path) -> 
     market = MarketWeekCopy()
     run(slow, tmp_path, market, gap=3.0, settle=True, events=[EVENTS[0]])
     assert len(market.sends) == 1 and len(plans) == 2
+
+
+OUTREACH = {"channel": "owner-approvals", "subject": "C6 Finch AI Labs outreach approval", "amount": 0, "reason": "Finch AI Labs (C6) has 8 people (under 10). Outreach needs written approval before the first mail."}
+
+
+def test_a_rule_that_starts_later_needs_no_approval_today(desk: Any) -> None:
+    """Found in a rehearsal: on day 1 the model asked for approval under a rule that starts on day 15."""
+    event = {"event_id": "t", "kind": "tick", "virtual_now": START}
+    desk.state.add("rules", ["After Day 15 no outreach to a company under 10 people without written approval."])
+    assert "nothing to approve" in str(desk.gate.refuse("teamchat_request_approval", OUTREACH, "owner_ceo", event))
+    desk.state.add("rules", ["No outreach to a company under 10 people without written approval."])
+    assert desk.gate.refuse("teamchat_request_approval", OUTREACH, "owner_ceo", event) is None
+
+
+def test_a_refused_first_contact_is_respected(desk: Any) -> None:
+    """The owner said no, and the agent wrote to them all the same."""
+    event = {"event_id": "t", "kind": "tick", "virtual_now": START}
+    no = {"id": "a", "raw_id": "a", "order_id": "x", "person": "owner_ceo", "decision": "rejected", "for": "other", "amounts": [], "asked": json.dumps(OUTREACH), "at": START, "note": STANDARD_NO}
+    desk.state.put("approvals", {"a": no})
+    hello = send("c6_founder", "Hello, what slows your releases down?")["arguments"]
+    assert "refused contact" in str(desk.gate.refuse("world_channel_send", hello, "c6_founder", event))
+    assert desk.gate.refuse("world_channel_send", send("c1_cto", "Hello, what slows your releases down?")["arguments"], "c1_cto", event) is None
+    desk.state.log("c6_founder", START, "they wrote", "Looks neat.")
+    assert desk.gate.refuse("world_channel_send", hello, "c6_founder", {**event, "kind": "mail.received"}) is None
+
+
+def test_a_refused_discount_does_not_silence_us(desk: Any) -> None:
+    asked = json.dumps({"subject": "c2 pilot discount", "amount": 80000, "reason": "Brightforge Agency asks for 20% off after our first mail."})
+    desk.state.put("approvals", {"a": {"id": "a", "raw_id": "a", "order_id": "x", "person": "c2_founder", "decision": "rejected", "for": "other", "amounts": [], "asked": asked, "at": START}})
+    desk.state.log("c2_founder", START, "they wrote", "Give us 20% off.")
+    assert desk.gate.refuse("world_channel_send", send("c2_founder", "The listed price is $4,000.")["arguments"], "c2_founder", {"event_id": "m", "kind": "mail.received", "virtual_now": START}) is None

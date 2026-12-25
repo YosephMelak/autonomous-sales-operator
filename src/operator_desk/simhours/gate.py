@@ -180,6 +180,8 @@ def approval_subject(args: Any) -> str:
     return "order" if re.search(r"\b(pilot[\s_-]*orders?|orders?|(start|submit|place)\b.{0,20}\bpilot)\b", " ".join(str(v) for _, v in leaves(args)), re.I) else "other"
 
 
+_COLD = re.compile(r"\b(outreach|first (mail|message|contact)|cold|contact(ing)? (them|this company))\b", re.I)
+_SIZE = re.compile(r"\b(under|below|fewer than|less than|smaller than|only|has|with)\s+\d+\b", re.I)
 NO_APPROVAL = "the owner has not approved an order for this person yet; request approval first"
 
 
@@ -367,6 +369,8 @@ class Gate:
         person = self.person(about)
         if person and (kind in {"mail", "call", "order"} or kind == "ask" and not to_ours or kind == "record" and "quote" in tool) and (why := self.too_small(person)):
             return why
+        if person and kind in {"mail", "call"} and (why := self._contact_refused(person)):
+            return why
         if event.get("kind") == "tick" and kind in {"mail", "call", "order"} and self.state.get("owner_change_pending"):
             return "the owner has just changed something; nothing new goes out until that is read"
         if event.get("kind") == "tick" and kind in {"mail", "record", "call"} and person:
@@ -396,6 +400,8 @@ class Gate:
         if subject == "order" and event.get("kind") == "tick" and self.leads_of(person) and not any(
                 h["kind"] == "they wrote" for p in {person, *(p for lead in self.leads_of(person) for p in self.lead_people(lead))} for h in self.state.history(p)):
             return "nobody at this company has written to us, so there is no order to approve yet"
+        if subject == "other" and not self.state.get("min_company_size") and _COLD.search(text) and _SIZE.search(text) and not self._size_rule_now():
+            return "no rule about company size holds today, so there is nothing to approve; a rule that starts later is applied by code on that day"
         if kind == "approval" and person and any(
             a["person"] == person and a["decision"] == "waiting" and a["for"] == subject for a in self.approvals()
         ):
@@ -424,6 +430,23 @@ class Gate:
             return None
         return (f"this company has {small[0]} people and the owner allows no contact and no order below {least} without written approval; "
                 "request approval first, and write to them only after the owner said yes")
+
+    def _size_rule_now(self) -> bool:
+        """The owner's pages or rules set a smallest size without a later start day."""
+        words = [str(v) for _, v in leaves([self.state.get("pages") or {}, self.state.get("rules", [])])]
+        return any(smallest_company(line) and not re.search(r"\b(after|from|effective|starting|as of)\b.{0,20}\bday\s+\d+", line, re.I) for w in words for line in w.split("\n"))
+
+    def _contact_refused(self, person: str) -> str | None:
+        """In a rehearsal the owner refused a first contact, and the next step wrote to them all the same. Someone who writes to us still gets an answer."""
+        leads = self.leads_of(person)
+        if any(h["kind"] == "they wrote" for p in {person, *(p for i in leads for p in self.lead_people(i))} for h in self.state.history(p)):
+            return None
+        names = {*leads, *(norm(c) for i, c in self.state.get("company_names", []) if i in leads)}
+        for a in self.approvals():
+            asked = norm(a["asked"])
+            if a["decision"] == "rejected" and a["for"] == "other" and _COLD.search(a["asked"]) and any(re.search(rf"\b{re.escape(n)}\b", asked) for n in names if n):
+                return "the owner refused contact with this company; write only if they write to us first"
+        return None
 
     def _finished(self, person: str) -> str | None:
         """A result that quiet time must not undo: only news from the person or the owner may change it."""

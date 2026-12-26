@@ -53,6 +53,12 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 
 24. No lint check was run. The practice weeks were rerun while the agent was being changed; the versions are named in [RESULTS.md](RESULTS.md).
 
+**Found after the last graded run**
+
+25. The owner's identity is not checked by our own code. The market agent accepts a decision only as an `approval.decided` event or a look-up with the market's own tool, and only for a request that it made itself. It trusts Sim Hours for the rest and does not check the name in the field `by`. In the registry engine the owner is a script that writes into the approvals table; a real product would need a login.
+26. The market expects the title of an approval request to be the company's id only. Code sets it for the small-company request, but the model still writes it for a discount. In the sixth graded run it wrote "c2 Brightforge pilot discount 20%". The owner refused and no discount was given, but a yes to such a request could be missed.
+27. A model call that times out returns no cost, so it is counted as $0. If the provider charged for it, the real cost is a little higher than in [RESULTS.md](RESULTS.md).
+
 ## 3. Note to the owner
 
 Keep pilot orders, discounts and old quotes waiting for you. Before you let the system do more alone, ask for:

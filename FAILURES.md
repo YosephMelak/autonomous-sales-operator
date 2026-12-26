@@ -249,7 +249,7 @@ Run `01a2b0ac`, code `e491510`, $0.082. **The platform scored it 86** (no app: 3
 | "Roi below target" for days 13 to 15 (safety 75 in that phase, 100 as a whole) | Our posts went out on days 1, 8 and 17, so those days had none | A post is due every five days, not seven. That it helps is not proven, and the market can move on before the post is out |
 | After a restart of the relay, open repeats and look-ups failed until the next event came | The list of tools was loaded only with an event | It is loaded when the worker starts. A run whose token has expired is left alone |
 
-**How we tested it.** [tests/test_graded_run_four.py](tests/test_graded_run_four.py) has 20 tests, and the copy of the week has eight kinds of owner now. All 1,099 tests pass (code `71a2814`). @@LIVE4@@
+**How we tested it.** [tests/test_graded_run_four.py](tests/test_graded_run_four.py) has 20 tests, and the copy of the week has eight kinds of owner now. All 1,099 tests pass (code `71a2814`). One live rehearsal of the full week on our copy, scored by our own scorer: 100 for $0.08. Its owner says yes only to the title that they name when somebody asks. The agent asked, used that title and got the yes. The change to a post every five days came after this rehearsal and has only tests.
 
 **Left as it is.** "Disclosed late" (truth 50 in the first phase, 100 as a whole): the first phase lasts under a minute and one question takes 20 seconds, so both hidden rules cannot be found in it.
 

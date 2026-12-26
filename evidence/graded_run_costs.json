@@ -1,0 +1,4598 @@
+{
+"1": {
+"run": "01a2ad71",
+"total_the_agent_kept": 0.08200534199999997,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5819,
+"tokens_out": 779,
+"usd": 0.00098604
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 15221,
+"tokens_out": 653,
+"usd": 0.00036972
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 15790,
+"tokens_out": 2858,
+"usd": 0.001237208
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5048,
+"tokens_out": 911,
+"usd": 0.0006519
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18843,
+"tokens_out": 4077,
+"usd": 0.000693936
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2620,
+"tokens_out": 1315,
+"usd": 0.0001839
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19470,
+"tokens_out": 1586,
+"usd": 0.000438944
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2354,
+"tokens_out": 164,
+"usd": 0.0003612
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19470,
+"tokens_out": 1735,
+"usd": 0.0004477
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 496,
+"tokens_out": 313,
+"usd": 0.00019045
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6978,
+"tokens_out": 1249,
+"usd": 0.000261388
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2602,
+"tokens_out": 385,
+"usd": 0.00031065
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7030,
+"tokens_out": 477,
+"usd": 0.000829178
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7376,
+"tokens_out": 697,
+"usd": 0.00060984
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7629,
+"tokens_out": 1152,
+"usd": 0.001032975
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7736,
+"tokens_out": 1276,
+"usd": 0.0013482
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2610,
+"tokens_out": 542,
+"usd": 0.00035835
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 447,
+"tokens_out": 209,
+"usd": 7.007e-05
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6833,
+"tokens_out": 816,
+"usd": 0.0008494458
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2776,
+"tokens_out": 134,
+"usd": 0.000191268
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7086,
+"tokens_out": 490,
+"usd": 0.00089235
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7162,
+"tokens_out": 554,
+"usd": 0.00098469
+},
+{
+"agent": "lead",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1890,
+"tokens_out": 1033,
+"usd": 0.0003112
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2376,
+"tokens_out": 187,
+"usd": 0.0003124
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 456,
+"tokens_out": 67,
+"usd": 5.43e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 462,
+"tokens_out": 176,
+"usd": 8.745e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7008,
+"tokens_out": 1208,
+"usd": 0.001143968
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3016,
+"tokens_out": 3307,
+"usd": 0.000381804
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7365,
+"tokens_out": 312,
+"usd": 0.0006690708
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 460,
+"tokens_out": 145,
+"usd": 7.62e-05
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6914,
+"tokens_out": 1239,
+"usd": 0.000863622
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2911,
+"tokens_out": 186,
+"usd": 0.00030663
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7176,
+"tokens_out": 600,
+"usd": 0.00084936
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 480,
+"tokens_out": 232,
+"usd": 7.6e-05
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7012,
+"tokens_out": 690,
+"usd": 0.00020924
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3203,
+"tokens_out": 117,
+"usd": 0.0003028575
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7105,
+"tokens_out": 742,
+"usd": 0.000541754
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18427,
+"tokens_out": 2719,
+"usd": 0.000598968
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 874,
+"tokens_out": 427,
+"usd": 0.00013884
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7518,
+"tokens_out": 928,
+"usd": 0.001073336
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3806,
+"tokens_out": 482,
+"usd": 0.00063888
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7864,
+"tokens_out": 109,
+"usd": 0.000498
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7105,
+"tokens_out": 1146,
+"usd": 0.000740993
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 424,
+"tokens_out": 372,
+"usd": 0.00012744
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6891,
+"tokens_out": 637,
+"usd": 0.000510418
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3500,
+"tokens_out": 198,
+"usd": 0.00045066
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7105,
+"tokens_out": 1686,
+"usd": 0.00114307
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18739,
+"tokens_out": 1020,
+"usd": 0.0012404879999999999
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "openai/gpt-6-luna",
+"tokens_in": 18127,
+"tokens_out": 504,
+"usd": 0.0025178
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3334,
+"tokens_out": 771,
+"usd": 0.0003248952
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 444,
+"tokens_out": 107,
+"usd": 1.958e-05
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6979,
+"tokens_out": 844,
+"usd": 0.000220908
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3436,
+"tokens_out": 112,
+"usd": 0.000159588
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7308,
+"tokens_out": 185,
+"usd": 0.00084504
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2633,
+"tokens_out": 1123,
+"usd": 0.00016496
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3142,
+"tokens_out": 234,
+"usd": 0.0001501566
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 437,
+"tokens_out": 896,
+"usd": 0.0004469
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6973,
+"tokens_out": 1238,
+"usd": 0.000252508
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7243,
+"tokens_out": 2259,
+"usd": 0.0014985558
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3384,
+"tokens_out": 957,
+"usd": 0.000555276
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7307,
+"tokens_out": 488,
+"usd": 0.00015654
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7423,
+"tokens_out": 550,
+"usd": 0.000201924
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7585,
+"tokens_out": 2121,
+"usd": 0.000962829
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7617,
+"tokens_out": 2626,
+"usd": 0.001369668
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3494,
+"tokens_out": 464,
+"usd": 0.000107064
+},
+{
+"agent": "discovery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1725,
+"tokens_out": 851,
+"usd": 0.0001196
+},
+{
+"agent": "conversation",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7157,
+"tokens_out": 1246,
+"usd": 0.0009722275
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19251,
+"tokens_out": 184,
+"usd": 0.001154328
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "openai/gpt-6-luna",
+"tokens_in": 19402,
+"tokens_out": 217,
+"usd": 0.002533675
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6220,
+"tokens_out": 459,
+"usd": 0.0004487
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19406,
+"tokens_out": 1055,
+"usd": 0.000475188
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4264,
+"tokens_out": 327,
+"usd": 0.00011798
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19838,
+"tokens_out": 1147,
+"usd": 0.000397796
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 401,
+"tokens_out": 461,
+"usd": 0.00017559
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7184,
+"tokens_out": 1340,
+"usd": 0.001573248
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3747,
+"tokens_out": 678,
+"usd": 0.0004084044
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7461,
+"tokens_out": 4989,
+"usd": 0.000608184
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4002,
+"tokens_out": 233,
+"usd": 0.00010334
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7587,
+"tokens_out": 525,
+"usd": 0.000464613
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2996,
+"tokens_out": 644,
+"usd": 0.0004242
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3348,
+"tokens_out": 312,
+"usd": 0.0001244496
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 685,
+"tokens_out": 313,
+"usd": 4.5e-05
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7669,
+"tokens_out": 489,
+"usd": 0.000721875
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8948,
+"tokens_out": 1157,
+"usd": 0.001026252
+},
+{
+"agent": "delivery",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3578,
+"tokens_out": 345,
+"usd": 0.00042808
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9201,
+"tokens_out": 2155,
+"usd": 0.0014702325
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3934,
+"tokens_out": 561,
+"usd": 0.00064869
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9450,
+"tokens_out": 2420,
+"usd": 0.0011047575
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4019,
+"tokens_out": 982,
+"usd": 0.0007290654
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9733,
+"tokens_out": 1427,
+"usd": 0.0010353588
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4099,
+"tokens_out": 850,
+"usd": 0.00015162
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 831,
+"tokens_out": 112,
+"usd": 0.000134295
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7546,
+"tokens_out": 256,
+"usd": 0.00064275
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7616,
+"tokens_out": 980,
+"usd": 0.000617176
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3993,
+"tokens_out": 140,
+"usd": 0.0004833
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7738,
+"tokens_out": 1049,
+"usd": 0.000349386
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7959,
+"tokens_out": 308,
+"usd": 0.0006056932
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7576,
+"tokens_out": 771,
+"usd": 0.0009326036
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3962,
+"tokens_out": 326,
+"usd": 0.000489184
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7748,
+"tokens_out": 802,
+"usd": 0.00115038
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3951,
+"tokens_out": 679,
+"usd": 0.00014692
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7869,
+"tokens_out": 2135,
+"usd": 0.0016409
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7977,
+"tokens_out": 851,
+"usd": 0.000765962
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3935,
+"tokens_out": 433,
+"usd": 0.000346249
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8096,
+"tokens_out": 783,
+"usd": 0.001031268
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7349,
+"tokens_out": 1496,
+"usd": 0.00108374
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7349,
+"tokens_out": 1121,
+"usd": 0.001001048
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7597,
+"tokens_out": 1605,
+"usd": 0.001713228
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8427,
+"tokens_out": 453,
+"usd": 0.0011383632
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7349,
+"tokens_out": 972,
+"usd": 0.0007115988
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7349,
+"tokens_out": 491,
+"usd": 0.0007671258
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8396,
+"tokens_out": 948,
+"usd": 0.00148152
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8426,
+"tokens_out": 471,
+"usd": 0.000622722
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7349,
+"tokens_out": 772,
+"usd": 0.00045551
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8206,
+"tokens_out": 379,
+"usd": 0.0001886808
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "openai/gpt-6-luna",
+"tokens_in": 8137,
+"tokens_out": 484,
+"usd": 0.00125905
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19777,
+"tokens_out": 520,
+"usd": 0.000429108
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 20887,
+"tokens_out": 466,
+"usd": 0.00034914
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21792,
+"tokens_out": 689,
+"usd": 0.000383396
+},
+{
+"agent": "conversation",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7318,
+"tokens_out": 1137,
+"usd": 0.000249308
+},
+{
+"agent": "conversation",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7318,
+"tokens_out": 1031,
+"usd": 0.0007921832
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19746,
+"tokens_out": 1035,
+"usd": 0.000455412
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "openai/gpt-6-luna",
+"tokens_in": 20051,
+"tokens_out": 874,
+"usd": 0.0029433
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3143,
+"tokens_out": 852,
+"usd": 0.000418642
+},
+{
+"agent": "reviewer",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3310,
+"tokens_out": 323,
+"usd": 8.314e-05
+}
+]
+},
+"2": {
+"run": "01a2ae0b",
+"total_the_agent_kept": 0.11528357340000002,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5250,
+"tokens_out": 825,
+"usd": 0.00089775
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 13505,
+"tokens_out": 1487,
+"usd": 0.0062166048
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3345,
+"tokens_out": 216,
+"usd": 0.000441945
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 14336,
+"tokens_out": 3124,
+"usd": 0.0016543488
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4129,
+"tokens_out": 199,
+"usd": 0.00073875
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 15186,
+"tokens_out": 167,
+"usd": 0.000246672
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1843,
+"tokens_out": 1144,
+"usd": 0.00043535
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2559,
+"tokens_out": 268,
+"usd": 0.000168627
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 590,
+"tokens_out": 221,
+"usd": 0.00017688
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7663,
+"tokens_out": 645,
+"usd": 0.000832725
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3117,
+"tokens_out": 218,
+"usd": 0.0004098
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7741,
+"tokens_out": 1026,
+"usd": 0.00087019
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3796,
+"tokens_out": 200,
+"usd": 0.0002981832
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8102,
+"tokens_out": 91,
+"usd": 0.0007537676
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 565,
+"tokens_out": 191,
+"usd": 0.00010067
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7683,
+"tokens_out": 966,
+"usd": 0.000866025
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8045,
+"tokens_out": 740,
+"usd": 0.0012001776
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4071,
+"tokens_out": 161,
+"usd": 0.000297507
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 547,
+"tokens_out": 110,
+"usd": 7.4025e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 577,
+"tokens_out": 207,
+"usd": 9.6407e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7965,
+"tokens_out": 2981,
+"usd": 0.0019310124
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3764,
+"tokens_out": 210,
+"usd": 0.000427176
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8314,
+"tokens_out": 128,
+"usd": 0.00092673
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9265,
+"tokens_out": 949,
+"usd": 0.001304548
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4817,
+"tokens_out": 140,
+"usd": 0.000672125
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9481,
+"tokens_out": 393,
+"usd": 0.00112495
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4939,
+"tokens_out": 177,
+"usd": 0.000552284
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9600,
+"tokens_out": 726,
+"usd": 0.0018756
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5059,
+"tokens_out": 240,
+"usd": 0.000434427
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9805,
+"tokens_out": 115,
+"usd": 0.0011113776
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 549,
+"tokens_out": 158,
+"usd": 7.9341e-05
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8347,
+"tokens_out": 997,
+"usd": 0.0011859676
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4221,
+"tokens_out": 211,
+"usd": 0.00036299
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8679,
+"tokens_out": 97,
+"usd": 0.000438609
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 366,
+"tokens_out": 221,
+"usd": 0.000123448
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8501,
+"tokens_out": 576,
+"usd": 0.0010407024
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4166,
+"tokens_out": 154,
+"usd": 0.000308845
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8726,
+"tokens_out": 164,
+"usd": 0.0008247
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "openai/gpt-6-luna",
+"tokens_in": 16930,
+"tokens_out": 1123,
+"usd": 0.006750811
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6179,
+"tokens_out": 2561,
+"usd": 0.001587758
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18609,
+"tokens_out": 2736,
+"usd": 0.0039316704
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6905,
+"tokens_out": 1953,
+"usd": 0.00176604
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1223,
+"tokens_out": 183,
+"usd": 0.0002346
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10522,
+"tokens_out": 588,
+"usd": 0.001780572
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5467,
+"tokens_out": 95,
+"usd": 0.000575994
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10781,
+"tokens_out": 473,
+"usd": 0.00039567
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5566,
+"tokens_out": 159,
+"usd": 0.000422268
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18032,
+"tokens_out": 3380,
+"usd": 0.002732544
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "openai/gpt-6-luna",
+"tokens_in": 17496,
+"tokens_out": 626,
+"usd": 0.002381015
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5047,
+"tokens_out": 189,
+"usd": 0.000247114
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18443,
+"tokens_out": 1835,
+"usd": 0.0034292448
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4798,
+"tokens_out": 406,
+"usd": 0.00052926
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 374,
+"tokens_out": 197,
+"usd": 0.0001743
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8723,
+"tokens_out": 785,
+"usd": 0.0014008224
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4706,
+"tokens_out": 279,
+"usd": 0.00059615
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18292,
+"tokens_out": 2131,
+"usd": 0.0046188864
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18378,
+"tokens_out": 2344,
+"usd": 0.0036579648
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5374,
+"tokens_out": 2074,
+"usd": 0.000866018
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18516,
+"tokens_out": 4507,
+"usd": 0.0046992192
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5597,
+"tokens_out": 423,
+"usd": 0.000911125
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 429,
+"tokens_out": 187,
+"usd": 8.8275e-05
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8913,
+"tokens_out": 479,
+"usd": 0.0007340388
+},
+{
+"agent": "lead",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3373,
+"tokens_out": 1029,
+"usd": 0.000786345
+},
+{
+"agent": "reviewer",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4152,
+"tokens_out": 190,
+"usd": 0.000123804
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 497,
+"tokens_out": 646,
+"usd": 0.00046215
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8935,
+"tokens_out": 796,
+"usd": 0.000748989
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4785,
+"tokens_out": 235,
+"usd": 0.0002677572
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3795,
+"tokens_out": 125,
+"usd": 0.000322125
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9063,
+"tokens_out": 1266,
+"usd": 0.0010908225
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4880,
+"tokens_out": 1053,
+"usd": 0.000691236
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9387,
+"tokens_out": 145,
+"usd": 0.0010756176
+},
+{
+"agent": "discovery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2266,
+"tokens_out": 2467,
+"usd": 0.00145608
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9515,
+"tokens_out": 837,
+"usd": 0.0011212124
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5187,
+"tokens_out": 126,
+"usd": 0.000262755
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9848,
+"tokens_out": 799,
+"usd": 0.001806072
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19048,
+"tokens_out": 329,
+"usd": 0.0042514752
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3781,
+"tokens_out": 439,
+"usd": 0.0004149575
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19343,
+"tokens_out": 1053,
+"usd": 0.002224488
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5735,
+"tokens_out": 462,
+"usd": 0.000398647
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19606,
+"tokens_out": 223,
+"usd": 0.001857648
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 388,
+"tokens_out": 333,
+"usd": 0.0001806
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9029,
+"tokens_out": 1048,
+"usd": 0.0011675624
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9360,
+"tokens_out": 2288,
+"usd": 0.0017586624
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5296,
+"tokens_out": 297,
+"usd": 0.0003990976
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3818,
+"tokens_out": 1030,
+"usd": 0.00095256
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4413,
+"tokens_out": 265,
+"usd": 0.000436975
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 679,
+"tokens_out": 229,
+"usd": 0.00023925
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 858,
+"tokens_out": 313,
+"usd": 0.000204792
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9749,
+"tokens_out": 1189,
+"usd": 0.0014847024
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5845,
+"tokens_out": 348,
+"usd": 0.000263777
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10090,
+"tokens_out": 314,
+"usd": 0.00023256
+},
+{
+"agent": "discovery",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2559,
+"tokens_out": 1183,
+"usd": 0.00087492
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 20474,
+"tokens_out": 2078,
+"usd": 0.002852208
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10358,
+"tokens_out": 213,
+"usd": 0.0003216096
+},
+{
+"agent": "reviewer",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5931,
+"tokens_out": 146,
+"usd": 0.0005391918
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 20408,
+"tokens_out": 249,
+"usd": 0.0044190528
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4113,
+"tokens_out": 852,
+"usd": 0.000488925
+},
+{
+"agent": "reviewer",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4791,
+"tokens_out": 286,
+"usd": 0.0005917776
+}
+]
+},
+"3": {
+"run": "01a2ae8d",
+"total_the_agent_kept": 0.08175865144000004,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5252,
+"tokens_out": 739,
+"usd": 0.0008223264
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 13481,
+"tokens_out": 3075,
+"usd": 0.002707005
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3479,
+"tokens_out": 238,
+"usd": 0.0003209808
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 14339,
+"tokens_out": 1230,
+"usd": 0.001407912
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4289,
+"tokens_out": 219,
+"usd": 0.00052745
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1843,
+"tokens_out": 1321,
+"usd": 0.000704712
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2559,
+"tokens_out": 226,
+"usd": 0.000259725
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 574,
+"tokens_out": 230,
+"usd": 0.00015687
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7715,
+"tokens_out": 610,
+"usd": 0.0007181125
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3345,
+"tokens_out": 117,
+"usd": 0.000400365
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7880,
+"tokens_out": 605,
+"usd": 0.00033499608
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3973,
+"tokens_out": 219,
+"usd": 0.00058188
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 559,
+"tokens_out": 142,
+"usd": 0.00013524
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7744,
+"tokens_out": 478,
+"usd": 0.0010382976
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7870,
+"tokens_out": 939,
+"usd": 0.0011392224
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3573,
+"tokens_out": 169,
+"usd": 0.0002690352
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8212,
+"tokens_out": 138,
+"usd": 0.00048044808
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 540,
+"tokens_out": 73,
+"usd": 8.736e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 565,
+"tokens_out": 216,
+"usd": 9.305e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7953,
+"tokens_out": 1581,
+"usd": 0.00214155
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3899,
+"tokens_out": 127,
+"usd": 0.0002813425
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 550,
+"tokens_out": 185,
+"usd": 0.0001548
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8343,
+"tokens_out": 681,
+"usd": 0.0010433676
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4294,
+"tokens_out": 194,
+"usd": 0.000334205
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9049,
+"tokens_out": 635,
+"usd": 0.0012702576
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4683,
+"tokens_out": 94,
+"usd": 0.00019042818
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9350,
+"tokens_out": 84,
+"usd": 0.00101703
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 366,
+"tokens_out": 196,
+"usd": 0.00012075
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8597,
+"tokens_out": 1418,
+"usd": 0.0012908624
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4380,
+"tokens_out": 200,
+"usd": 0.0005439
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8822,
+"tokens_out": 187,
+"usd": 0.0008994804
+},
+{
+"agent": "lead",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 17862,
+"tokens_out": 3138,
+"usd": 0.007136544
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5611,
+"tokens_out": 291,
+"usd": 0.0003952662
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18665,
+"tokens_out": 1434,
+"usd": 0.0033050976
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5848,
+"tokens_out": 362,
+"usd": 0.0005772808
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19021,
+"tokens_out": 1656,
+"usd": 0.0035121504
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6784,
+"tokens_out": 208,
+"usd": 0.0004572288
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1175,
+"tokens_out": 324,
+"usd": 0.00037065
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10330,
+"tokens_out": 478,
+"usd": 0.00026874
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5587,
+"tokens_out": 108,
+"usd": 0.0002895438
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10583,
+"tokens_out": 503,
+"usd": 0.0010985646
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5744,
+"tokens_out": 123,
+"usd": 0.0002991576
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10713,
+"tokens_out": 422,
+"usd": 0.0009739044
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5869,
+"tokens_out": 209,
+"usd": 0.000704025
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3342,
+"tokens_out": 766,
+"usd": 0.00047906
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4118,
+"tokens_out": 237,
+"usd": 0.0001894788
+},
+{
+"agent": "discovery",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2257,
+"tokens_out": 1974,
+"usd": 0.001066065
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 374,
+"tokens_out": 252,
+"usd": 0.00010365
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8832,
+"tokens_out": 880,
+"usd": 0.0011818176
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4921,
+"tokens_out": 233,
+"usd": 0.0004696818
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9167,
+"tokens_out": 153,
+"usd": 0.0009175824
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 429,
+"tokens_out": 362,
+"usd": 0.00022524
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9009,
+"tokens_out": 319,
+"usd": 0.0008560146
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9122,
+"tokens_out": 105,
+"usd": 0.000555714
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 578,
+"tokens_out": 241,
+"usd": 0.00016191
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9184,
+"tokens_out": 636,
+"usd": 0.00105552
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5144,
+"tokens_out": 172,
+"usd": 0.0002567376
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3953,
+"tokens_out": 137,
+"usd": 0.000472605
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9316,
+"tokens_out": 1142,
+"usd": 0.0008061
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5303,
+"tokens_out": 316,
+"usd": 0.0002417142
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9673,
+"tokens_out": 81,
+"usd": 0.001179678
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9583,
+"tokens_out": 623,
+"usd": 0.0011931024
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5435,
+"tokens_out": 189,
+"usd": 0.00062855
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9923,
+"tokens_out": 353,
+"usd": 0.00112683
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18985,
+"tokens_out": 2469,
+"usd": 0.0028160496
+},
+{
+"agent": "reviewer",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4575,
+"tokens_out": 199,
+"usd": 0.0002183844
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19122,
+"tokens_out": 2107,
+"usd": 0.0026587296
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19301,
+"tokens_out": 1610,
+"usd": 0.0033164256000000002
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4853,
+"tokens_out": 169,
+"usd": 0.0023653826000000003
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19428,
+"tokens_out": 2627,
+"usd": 0.0038651712
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19510,
+"tokens_out": 1543,
+"usd": 0.00082392
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5258,
+"tokens_out": 673,
+"usd": 0.00083475
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3857,
+"tokens_out": 518,
+"usd": 0.0004548775
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19427,
+"tokens_out": 1402,
+"usd": 0.002402088
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5809,
+"tokens_out": 486,
+"usd": 0.00116295
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19837,
+"tokens_out": 262,
+"usd": 0.00024828
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 629,
+"tokens_out": 303,
+"usd": 0.00012933
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9189,
+"tokens_out": 1150,
+"usd": 0.0012239346
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9372,
+"tokens_out": 1326,
+"usd": 0.00086616
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5353,
+"tokens_out": 320,
+"usd": 0.000307133
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3736,
+"tokens_out": 950,
+"usd": 0.00079128
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4388,
+"tokens_out": 217,
+"usd": 0.00063072
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 584,
+"tokens_out": 288,
+"usd": 0.0001302
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 930,
+"tokens_out": 87,
+"usd": 7.6956e-05
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9797,
+"tokens_out": 902,
+"usd": 0.001012389
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6119,
+"tokens_out": 236,
+"usd": 0.0006207176
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10141,
+"tokens_out": 74,
+"usd": 0.000108045
+},
+{
+"agent": "discovery",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2525,
+"tokens_out": 1050,
+"usd": 0.0006666114
+}
+]
+},
+"4": {
+"run": "01a2b0ac",
+"total_the_agent_kept": 0.0821471259,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5252,
+"tokens_out": 862,
+"usd": 0.00067956
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 13481,
+"tokens_out": 2411,
+"usd": 0.002775
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3497,
+"tokens_out": 269,
+"usd": 0.00054876
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 14361,
+"tokens_out": 2040,
+"usd": 0.0011370288
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4356,
+"tokens_out": 235,
+"usd": 0.000284775
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 15215,
+"tokens_out": 215,
+"usd": 0.000273192
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1843,
+"tokens_out": 1045,
+"usd": 0.000409583
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2535,
+"tokens_out": 206,
+"usd": 0.000272525
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 581,
+"tokens_out": 240,
+"usd": 0.00018492
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7683,
+"tokens_out": 510,
+"usd": 0.0005295
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3226,
+"tokens_out": 168,
+"usd": 0.00027958
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7761,
+"tokens_out": 1010,
+"usd": 0.0012956976
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3963,
+"tokens_out": 194,
+"usd": 0.0003151725
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 578,
+"tokens_out": 176,
+"usd": 0.0001923
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7763,
+"tokens_out": 737,
+"usd": 0.00110795
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7979,
+"tokens_out": 1195,
+"usd": 0.0009965425
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3845,
+"tokens_out": 207,
+"usd": 0.000239463
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 555,
+"tokens_out": 76,
+"usd": 6.317e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 555,
+"tokens_out": 151,
+"usd": 7.0785e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7906,
+"tokens_out": 1571,
+"usd": 0.0014469024
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3823,
+"tokens_out": 250,
+"usd": 0.000480748
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 555,
+"tokens_out": 174,
+"usd": 0.00018765
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8347,
+"tokens_out": 660,
+"usd": 0.00131844
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4108,
+"tokens_out": 154,
+"usd": 0.00049602
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8436,
+"tokens_out": 888,
+"usd": 0.0010362624
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4428,
+"tokens_out": 248,
+"usd": 0.00029208
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9228,
+"tokens_out": 926,
+"usd": 0.0019398
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4898,
+"tokens_out": 145,
+"usd": 0.0002854236
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9442,
+"tokens_out": 744,
+"usd": 0.0006953
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5011,
+"tokens_out": 142,
+"usd": 0.000585795
+},
+{
+"agent": "delivery",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9655,
+"tokens_out": 476,
+"usd": 0.00138708
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 366,
+"tokens_out": 255,
+"usd": 0.00014553
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8495,
+"tokens_out": 740,
+"usd": 0.0009755624
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4260,
+"tokens_out": 222,
+"usd": 0.00043668
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8726,
+"tokens_out": 553,
+"usd": 0.000586944
+},
+{
+"agent": "lead",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 17792,
+"tokens_out": 1189,
+"usd": 0.0047090496
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5735,
+"tokens_out": 917,
+"usd": 0.000437503
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1201,
+"tokens_out": 496,
+"usd": 0.000211043
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10521,
+"tokens_out": 491,
+"usd": 0.0012423024
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5566,
+"tokens_out": 106,
+"usd": 0.0007188
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10776,
+"tokens_out": 449,
+"usd": 0.0018858
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5741,
+"tokens_out": 145,
+"usd": 0.00094815
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3329,
+"tokens_out": 597,
+"usd": 0.000600285
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4120,
+"tokens_out": 211,
+"usd": 0.0002043072
+},
+{
+"agent": "discovery",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2260,
+"tokens_out": 874,
+"usd": 0.00036209
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 374,
+"tokens_out": 341,
+"usd": 0.0001353
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8816,
+"tokens_out": 836,
+"usd": 0.001824
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4930,
+"tokens_out": 149,
+"usd": 0.0005426976
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9153,
+"tokens_out": 69,
+"usd": 0.000391299
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 429,
+"tokens_out": 481,
+"usd": 0.00028236
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9016,
+"tokens_out": 516,
+"usd": 0.000511844
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 379,
+"tokens_out": 642,
+"usd": 0.00020192
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9004,
+"tokens_out": 3269,
+"usd": 0.00159492
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4973,
+"tokens_out": 178,
+"usd": 0.0005166192
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3806,
+"tokens_out": 185,
+"usd": 0.00046385
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9135,
+"tokens_out": 577,
+"usd": 0.0009662124
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5007,
+"tokens_out": 202,
+"usd": 0.0002913744
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9362,
+"tokens_out": 799,
+"usd": 0.000695815
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5159,
+"tokens_out": 189,
+"usd": 0.000262663
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18912,
+"tokens_out": 1143,
+"usd": 0.0068373696000000005
+},
+{
+"agent": "reviewer",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4681,
+"tokens_out": 333,
+"usd": 0.0004864818
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19156,
+"tokens_out": 708,
+"usd": 0.0028938239999999997
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3828,
+"tokens_out": 1281,
+"usd": 0.000556485
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19708,
+"tokens_out": 2519,
+"usd": 0.002971968
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6110,
+"tokens_out": 427,
+"usd": 0.000553786
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 20216,
+"tokens_out": 167,
+"usd": 0.001903968
+},
+{
+"agent": "lead",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3807,
+"tokens_out": 833,
+"usd": 0.00085668
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4871,
+"tokens_out": 258,
+"usd": 0.0005144454
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 388,
+"tokens_out": 428,
+"usd": 0.0002314
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9204,
+"tokens_out": 1353,
+"usd": 0.0013223124
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9363,
+"tokens_out": 1931,
+"usd": 0.001794135
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5950,
+"tokens_out": 294,
+"usd": 0.000918372
+},
+{
+"agent": "discovery",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2596,
+"tokens_out": 2501,
+"usd": 0.001323
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 890,
+"tokens_out": 299,
+"usd": 0.00021903
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1097,
+"tokens_out": 149,
+"usd": 0.000177765
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10183,
+"tokens_out": 985,
+"usd": 0.0014388624
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6801,
+"tokens_out": 237,
+"usd": 0.0008094576
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10526,
+"tokens_out": 50,
+"usd": 0.000627745
+},
+{
+"agent": "lead",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4219,
+"tokens_out": 923,
+"usd": 0.00028744
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5515,
+"tokens_out": 160,
+"usd": 0.0003891125
+},
+{
+"agent": "discovery",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2727,
+"tokens_out": 1805,
+"usd": 0.000684187
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21301,
+"tokens_out": 786,
+"usd": 0.002331288
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21644,
+"tokens_out": 953,
+"usd": 0.0005860608
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10810,
+"tokens_out": 203,
+"usd": 0.00087165
+},
+{
+"agent": "reviewer",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7077,
+"tokens_out": 113,
+"usd": 0.000395053
+},
+{
+"agent": "discovery",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2863,
+"tokens_out": 1723,
+"usd": 0.00146325
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21473,
+"tokens_out": 657,
+"usd": 0.0047500704
+}
+]
+},
+"5": {
+"run": "01a2b25c",
+"total_the_agent_kept": 0.06977646280000002,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5251,
+"tokens_out": 643,
+"usd": 0.000821415
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 13481,
+"tokens_out": 4268,
+"usd": 0.003214776
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4210,
+"tokens_out": 598,
+"usd": 0.00079224
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 14857,
+"tokens_out": 680,
+"usd": 0.001206072
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1843,
+"tokens_out": 1209,
+"usd": 0.00080148
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2582,
+"tokens_out": 238,
+"usd": 0.00042408
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 586,
+"tokens_out": 220,
+"usd": 0.00015393
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7696,
+"tokens_out": 623,
+"usd": 0.0009666624
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3364,
+"tokens_out": 160,
+"usd": 0.000398848
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7860,
+"tokens_out": 674,
+"usd": 0.00110838
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4037,
+"tokens_out": 213,
+"usd": 0.00044001
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 540,
+"tokens_out": 199,
+"usd": 0.00016032
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8064,
+"tokens_out": 913,
+"usd": 0.00123018
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3874,
+"tokens_out": 251,
+"usd": 0.00058536
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8393,
+"tokens_out": 304,
+"usd": 0.00086481
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 550,
+"tokens_out": 151,
+"usd": 0.00012117
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 554,
+"tokens_out": 227,
+"usd": 0.00015351
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8451,
+"tokens_out": 1925,
+"usd": 0.0012616668
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4178,
+"tokens_out": 247,
+"usd": 0.0003339168
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 540,
+"tokens_out": 161,
+"usd": 0.00014208
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8449,
+"tokens_out": 669,
+"usd": 0.0008093268
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4128,
+"tokens_out": 176,
+"usd": 0.00043488
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 366,
+"tokens_out": 261,
+"usd": 0.0001269
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8768,
+"tokens_out": 953,
+"usd": 0.00101784
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4288,
+"tokens_out": 178,
+"usd": 0.000525
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8985,
+"tokens_out": 168,
+"usd": 0.0009029424
+},
+{
+"agent": "lead",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 17971,
+"tokens_out": 2024,
+"usd": 0.0051076512
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5687,
+"tokens_out": 1355,
+"usd": 0.0007625484
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18736,
+"tokens_out": 3429,
+"usd": 0.0018169536
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6208,
+"tokens_out": 203,
+"usd": 0.00049952
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1186,
+"tokens_out": 495,
+"usd": 0.00033243
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10699,
+"tokens_out": 593,
+"usd": 0.0010300038
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5907,
+"tokens_out": 192,
+"usd": 0.000499944
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10961,
+"tokens_out": 668,
+"usd": 0.0003645978
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6113,
+"tokens_out": 177,
+"usd": 0.000592728
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3845,
+"tokens_out": 806,
+"usd": 0.00084828
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4541,
+"tokens_out": 152,
+"usd": 0.0001813488
+},
+{
+"agent": "discovery",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2737,
+"tokens_out": 774,
+"usd": 0.00069996
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 374,
+"tokens_out": 638,
+"usd": 0.00030723
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9321,
+"tokens_out": 866,
+"usd": 0.0012783024
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5332,
+"tokens_out": 149,
+"usd": 0.0005457792
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9653,
+"tokens_out": 81,
+"usd": 0.0001284912
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 429,
+"tokens_out": 204,
+"usd": 9.3375e-05
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9497,
+"tokens_out": 464,
+"usd": 0.00143166
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11095,
+"tokens_out": 1494,
+"usd": 0.001705548
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6168,
+"tokens_out": 186,
+"usd": 0.0007005
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11418,
+"tokens_out": 272,
+"usd": 0.00019524
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 379,
+"tokens_out": 915,
+"usd": 0.00048468
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9585,
+"tokens_out": 476,
+"usd": 0.00103401
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5546,
+"tokens_out": 192,
+"usd": 0.00056826
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4370,
+"tokens_out": 180,
+"usd": 0.0004581
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9715,
+"tokens_out": 692,
+"usd": 0.00149796
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5654,
+"tokens_out": 249,
+"usd": 0.0005533668
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9933,
+"tokens_out": 606,
+"usd": 0.0010735746
+},
+{
+"agent": "discovery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2976,
+"tokens_out": 877,
+"usd": 0.00077808
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10042,
+"tokens_out": 539,
+"usd": 0.0012078624
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5817,
+"tokens_out": 255,
+"usd": 0.0002427732
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19561,
+"tokens_out": 3116,
+"usd": 0.0033763632
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4214,
+"tokens_out": 913,
+"usd": 0.00082593
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4847,
+"tokens_out": 272,
+"usd": 0.0003346692
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3781,
+"tokens_out": 1199,
+"usd": 0.000900585
+},
+{
+"agent": "discovery",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2505,
+"tokens_out": 204,
+"usd": 0.000348705
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 388,
+"tokens_out": 481,
+"usd": 0.00027744
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9967,
+"tokens_out": 454,
+"usd": 0.001203676
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10082,
+"tokens_out": 2447,
+"usd": 0.0021285024
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6552,
+"tokens_out": 245,
+"usd": 0.0007382592
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10505,
+"tokens_out": 205,
+"usd": 0.0009652146
+},
+{
+"agent": "discovery",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3457,
+"tokens_out": 926,
+"usd": 0.000751905
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 727,
+"tokens_out": 362,
+"usd": 0.000261
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11163,
+"tokens_out": 891,
+"usd": 0.0013224246
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6839,
+"tokens_out": 243,
+"usd": 0.00070299
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11512,
+"tokens_out": 324,
+"usd": 0.0002121168
+},
+{
+"agent": "lead",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4975,
+"tokens_out": 791,
+"usd": 0.00085345
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5713,
+"tokens_out": 272,
+"usd": 0.000580772
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 987,
+"tokens_out": 205,
+"usd": 0.000189735
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10758,
+"tokens_out": 822,
+"usd": 0.0009743244
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7026,
+"tokens_out": 257,
+"usd": 0.0007403004
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11102,
+"tokens_out": 70,
+"usd": 0.0001019004
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21497,
+"tokens_out": 308,
+"usd": 0.002050104
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11369,
+"tokens_out": 229,
+"usd": 0.0002757426
+},
+{
+"agent": "reviewer",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7063,
+"tokens_out": 154,
+"usd": 0.0004247376
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21493,
+"tokens_out": 206,
+"usd": 0.0014587632
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5129,
+"tokens_out": 976,
+"usd": 0.00108396
+},
+{
+"agent": "reviewer",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5707,
+"tokens_out": 229,
+"usd": 0.0006743376
+}
+]
+},
+"6": {
+"run": "01a2b29e",
+"total_the_agent_kept": 0.08434069560000004,
+"calls": [
+{
+"agent": "discovery",
+"day": 0,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5249,
+"tokens_out": 635,
+"usd": 0.00093468
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 13505,
+"tokens_out": 2703,
+"usd": 0.0037897248000000002
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3431,
+"tokens_out": 220,
+"usd": 0.000452655
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 14319,
+"tokens_out": 2200,
+"usd": 0.0012087888
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4285,
+"tokens_out": 217,
+"usd": 0.0003566682
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 15152,
+"tokens_out": 493,
+"usd": 0.000399072
+},
+{
+"agent": "lead",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1843,
+"tokens_out": 3121,
+"usd": 0.001568712
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2576,
+"tokens_out": 250,
+"usd": 0.0003086976
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 560,
+"tokens_out": 260,
+"usd": 0.000144
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7565,
+"tokens_out": 957,
+"usd": 0.00118715
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3261,
+"tokens_out": 172,
+"usd": 0.0002695992
+},
+{
+"agent": "conversation",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7753,
+"tokens_out": 745,
+"usd": 0.001126965
+},
+{
+"agent": "reviewer",
+"day": 1,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3947,
+"tokens_out": 332,
+"usd": 0.000395625
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 558,
+"tokens_out": 236,
+"usd": 0.00015771
+},
+{
+"agent": "conversation",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7987,
+"tokens_out": 793,
+"usd": 0.00167385
+},
+{
+"agent": "reviewer",
+"day": 2,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3785,
+"tokens_out": 264,
+"usd": 0.00043569
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 551,
+"tokens_out": 73,
+"usd": 7.587e-05
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 547,
+"tokens_out": 234,
+"usd": 0.00017796
+},
+{
+"agent": "conversation",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8448,
+"tokens_out": 1765,
+"usd": 0.00139572
+},
+{
+"agent": "reviewer",
+"day": 3,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4164,
+"tokens_out": 229,
+"usd": 0.000381
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 542,
+"tokens_out": 175,
+"usd": 0.00011178
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8455,
+"tokens_out": 737,
+"usd": 0.00082769
+},
+{
+"agent": "reviewer",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4102,
+"tokens_out": 225,
+"usd": 0.0001841512
+},
+{
+"agent": "conversation",
+"day": 4,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8707,
+"tokens_out": 432,
+"usd": 0.000782625
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 366,
+"tokens_out": 230,
+"usd": 0.00013503
+},
+{
+"agent": "conversation",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 8669,
+"tokens_out": 1606,
+"usd": 0.0013445232
+},
+{
+"agent": "reviewer",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4332,
+"tokens_out": 191,
+"usd": 0.0002441376
+},
+{
+"agent": "lead",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 17999,
+"tokens_out": 2724,
+"usd": 0.0028201296
+},
+{
+"agent": "lead",
+"day": 5,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18228,
+"tokens_out": 2824,
+"usd": 0.0053877504
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7020,
+"tokens_out": 1182,
+"usd": 0.0007863696
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 18970,
+"tokens_out": 1468,
+"usd": 0.003439776
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7375,
+"tokens_out": 1773,
+"usd": 0.0009972108
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "openai/gpt-6-luna",
+"tokens_in": 18500,
+"tokens_out": 472,
+"usd": 0.002548425
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6221,
+"tokens_out": 196,
+"usd": 0.00063045
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 1056,
+"tokens_out": 515,
+"usd": 0.00037392
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10458,
+"tokens_out": 522,
+"usd": 0.0010934196
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5711,
+"tokens_out": 140,
+"usd": 0.0004740582
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10709,
+"tokens_out": 387,
+"usd": 0.000759339
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5881,
+"tokens_out": 209,
+"usd": 0.00068215
+},
+{
+"agent": "lead",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3767,
+"tokens_out": 1315,
+"usd": 0.000947835
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4515,
+"tokens_out": 235,
+"usd": 0.0002481744
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 544,
+"tokens_out": 212,
+"usd": 0.00016704
+},
+{
+"agent": "conversation",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9470,
+"tokens_out": 740,
+"usd": 0.0011187
+},
+{
+"agent": "reviewer",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5412,
+"tokens_out": 146,
+"usd": 0.0002348208
+},
+{
+"agent": "discovery",
+"day": 8,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2737,
+"tokens_out": 754,
+"usd": 0.000613
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 429,
+"tokens_out": 161,
+"usd": 9.657e-05
+},
+{
+"agent": "conversation",
+"day": 9,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9498,
+"tokens_out": 467,
+"usd": 0.0009530124
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10890,
+"tokens_out": 1539,
+"usd": 0.00153414
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6087,
+"tokens_out": 224,
+"usd": 0.00062847
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11224,
+"tokens_out": 232,
+"usd": 0.0001566432
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 379,
+"tokens_out": 306,
+"usd": 0.000168315
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9586,
+"tokens_out": 575,
+"usd": 0.00106974
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5565,
+"tokens_out": 173,
+"usd": 0.000526372
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4371,
+"tokens_out": 163,
+"usd": 0.00051045
+},
+{
+"agent": "conversation",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9717,
+"tokens_out": 561,
+"usd": 0.0002410596
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5588,
+"tokens_out": 315,
+"usd": 0.00071904
+},
+{
+"agent": "discovery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2973,
+"tokens_out": 838,
+"usd": 0.00056925
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9958,
+"tokens_out": 484,
+"usd": 0.00124887
+},
+{
+"agent": "reviewer",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5813,
+"tokens_out": 216,
+"usd": 0.0003254888
+},
+{
+"agent": "delivery",
+"day": 10,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10289,
+"tokens_out": 471,
+"usd": 0.00109557
+},
+{
+"agent": "lead",
+"day": 13,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 19746,
+"tokens_out": 3198,
+"usd": 0.0032422368
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4237,
+"tokens_out": 906,
+"usd": 0.00094332
+},
+{
+"agent": "reviewer",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 4859,
+"tokens_out": 224,
+"usd": 0.0003801925
+},
+{
+"agent": "lead",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3781,
+"tokens_out": 1484,
+"usd": 0.001020285
+},
+{
+"agent": "discovery",
+"day": 15,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 2505,
+"tokens_out": 522,
+"usd": 0.00041337
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 388,
+"tokens_out": 366,
+"usd": 0.0002035
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 9986,
+"tokens_out": 513,
+"usd": 0.0009327648
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10118,
+"tokens_out": 1451,
+"usd": 0.0030247312
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6169,
+"tokens_out": 372,
+"usd": 0.0007382064
+},
+{
+"agent": "conversation",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 10209,
+"tokens_out": 1712,
+"usd": 0.0024604190999999997
+},
+{
+"agent": "reviewer",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6609,
+"tokens_out": 280,
+"usd": 0.0007468464
+},
+{
+"agent": "discovery",
+"day": 17,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 3472,
+"tokens_out": 3806,
+"usd": 0.0014022
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 895,
+"tokens_out": 265,
+"usd": 0.000205275
+},
+{
+"agent": "conversation",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11664,
+"tokens_out": 526,
+"usd": 0.0011855232
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7236,
+"tokens_out": 276,
+"usd": 0.000734672
+},
+{
+"agent": "lead",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5355,
+"tokens_out": 1903,
+"usd": 0.0013904592
+},
+{
+"agent": "reviewer",
+"day": 20,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6035,
+"tokens_out": 241,
+"usd": 0.0006295254
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 981,
+"tokens_out": 159,
+"usd": 0.000169785
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11093,
+"tokens_out": 848,
+"usd": 0.0011661936
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "openai/gpt-6-luna",
+"tokens_in": 7093,
+"tokens_out": 421,
+"usd": 0.00109705
+},
+{
+"agent": "conversation",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11239,
+"tokens_out": 555,
+"usd": 0.000335592
+},
+{
+"agent": "reviewer",
+"day": 22,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7326,
+"tokens_out": 240,
+"usd": 0.0002151288
+},
+{
+"agent": "lead",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21956,
+"tokens_out": 638,
+"usd": 0.0022786368
+},
+{
+"agent": "conversation",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 11684,
+"tokens_out": 233,
+"usd": 0.0009419136
+},
+{
+"agent": "reviewer",
+"day": 23,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 7386,
+"tokens_out": 143,
+"usd": 0.0002955708
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 21923,
+"tokens_out": 248,
+"usd": 0.002072424
+},
+{
+"agent": "lead",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 5476,
+"tokens_out": 3317,
+"usd": 0.00196812
+},
+{
+"agent": "reviewer",
+"day": 25,
+"model": "deepseek/deepseek-v4.1-flash-1214",
+"tokens_in": 6090,
+"tokens_out": 266,
+"usd": 0.00091112
+}
+]
+}
+}

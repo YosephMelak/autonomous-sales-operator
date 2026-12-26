@@ -56,7 +56,7 @@ You need Python 3.12 or newer, `git` and [`uv`](https://docs.astral.sh/uv/). The
    .venv/Scripts/python.exe -m pytest -v
    ```
 
-   There are 1,099 tests, and the full run can take half an hour or more. For a quick check of the registry engine, run only `tests/test_operator_desk.py`.
+   There are 1,101 tests, and the full run can take half an hour or more. For a quick check of the registry engine, run only `tests/test_operator_desk.py`.
 
 5. **Connect to Sim Hours (Operator contract v1).** Relay needs no public address. Register an endpoint with contract `operator@1.0.0` and transport Relay, put the key in `.env` as `SIMHOURS_RELAY_KEY=...`, then keep this running:
 

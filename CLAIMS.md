@@ -12,6 +12,7 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 | A second product runs from its registry entry through the same agents (registry engine) | [schema-audit-pack.yaml](registries/entries/products/schema-audit-pack.yaml), [traces/sales_week_summary.json](traces/sales_week_summary.json) |
 | A crash and duplicate events cause no double mail or order in our tests | [traces/sales_week_summary.json](traces/sales_week_summary.json), [tests/](tests/) |
 | Seven interim scenarios and eight other cases pass 5 of 5 (no model) | [evals/pass_k_results.json](evals/pass_k_results.json) |
+| The model cost of graded run 6 adds up per agent and per simulated day | [evidence/graded_run_costs.json](evidence/graded_run_costs.json), [evals/graded_run_costs.py](evals/graded_run_costs.py) |
 | Three of five models were compared on real calls | [evals/model_comparison.json](evals/model_comparison.json) |
 
 ## 2. Known gaps
@@ -33,7 +34,7 @@ Two runners are described in [ARCHITECTURE.md](ARCHITECTURE.md): the **market ag
 10. Colleagues are recognised only if the market's records name their company. The owner learns of a disagreement through the pipeline record and the order request; a call can still be booked before the owner reacts.
 11. If one person speaks for the whole company ("nobody here wants mail"), only that person is blocked by code.
 12. Whether a price change covers old quotes is read by a model. If it is unsure, the owner is asked, which delays the correction.
-13. If a tool takes no key and its answer is lost, we do not send again, so one mail can be missing.
+13. If a tool takes no key and its answer is lost, we do not send again, so one mail can be missing. The same can happen if the program stops just before a mail leaves: its ledger row already counts as sent ([tests/test_crash_midwrite.py](tests/test_crash_midwrite.py) covers the other half, no second mail).
 14. If every model is down or gives only unusable answers, nothing is sent; the event is parked, tried up to 8 times in all, and that customer waits (`evals/bad_answers.py`). Opt-outs in clear words still work, because code reads them. The largest event is near the time limits: in two of seven weeks on 25 December both models timed out once and the event was tried again. The run also stops calling models at its spending limit.
 
 **Registry engine**

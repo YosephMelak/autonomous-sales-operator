@@ -9,7 +9,7 @@ Designed from [interim/world.yaml](interim/world.yaml) and the seven failure sce
 | Facts come from | The run's brief, the world's tools and the owner's people | [registries/entries/](registries/entries/) |
 | Decides with | A live model, then a reviewer, then code | Fixed logic by default; a model is optional |
 
-They are separate because the market's tools and rules are only known once a run starts, while the engine's are declared in advance. The cost is two code paths to keep in step.
+The market's tools and rules are known only once a run starts; the engine's are declared in advance. The cost is two code paths to keep in step.
 
 ## 1. Agents, roles and tools
 
@@ -33,7 +33,7 @@ Registry engine: lead -> pipeline queue -> research -> outreach queue -> outreac
                  reply -> conversation (lock per thread) -> approvals queue -> owner -> pilot delivery -> delivery channel
 ```
 
-An opt-out and an owner change take effect in code the moment the event arrives, before the queue. While an owner change is unread, no price can be sent. Heartbeats go behind customers and decisions. When no event waits, the agent repeats writes that met an outage and keeps open promises to come back to someone.
+In the market agent, an opt-out and an owner change take effect in code the moment the event arrives, before the queue. While an owner change is unread, no price can be sent. Heartbeats go behind customers and decisions.
 
 ## 3. One agent or several
 
@@ -44,10 +44,21 @@ An opt-out and an owner change take effect in code the moment the event arrives,
 | One `outreach-agent` drafts **and** sends (the interim world had two) | No queue between them where a price or company can go stale | A larger agent | Not measured; an earlier figure was withdrawn because the two-agent version was never run |
 | Price, opt-out and approval in code, not in an agent | A model can be talked round | Sometimes too strict | Practice rounds before and after: [FAILURES.md](FAILURES.md) |
 
-## 4. Persistence and recovery
+## 4. Persistence, recovery and control: two implementations
 
-- **Market agent:** events, history, approvals and a ledger of every write are in SQLite ([agent_state.py](src/operator_desk/simhours/agent_state.py)). Events are stored before work starts and duplicates are ignored. Each write gets a fixed key. If a tool accepts a key, a retry reuses it; if not and the answer was lost, it is not sent again. A cut-off or incomplete model answer counts as a failure: asked again, then the backup model, then parked and reopened.
-- **Registry engine:** checkpoints, idempotency records, locks, queues and the kill switch are in SQLite ([checkpoints.py](src/operator_desk/persistence/checkpoints.py)). One job is claimed at a time, so a crash strands nothing.
+The runners share no database, memory store or recovery code.
+
+| | Market agent | Registry engine |
+| :--- | :--- | :--- |
+| Saved state | One SQLite file per run ([agent_state.py](src/operator_desk/simhours/agent_state.py)): `facts`, `history`, `ledger` (one row per write), `events` | `operator.db` ([checkpoints.py](src/operator_desk/persistence/checkpoints.py)): checkpoints, queue, locks, approvals, orders; plus JSON memory files |
+| Checkpoint | None; each event is stored before work starts | Saved before a mail or pilot order; for a mail with key, person, product, price and full text |
+| After a crash | The event is still `waiting` and is planned again. A write in the ledger, even only `started`, counts as made: no second mail for that event, no second order for that person | Old leases end at startup. The next heartbeat finishes the saved step with the same text and key; a mail already sent is only recorded |
+| After an outage | The gate judges the write again and it is repeated with its key. If the tool takes no key and the answer was lost, it is not repeated | An order is sent again under the same order id |
+| Weak point | A mail cut off before it left also counts as sent, so it can be missing | Only one process may use the data folder |
+| Opt-out | A name in the run's `facts`; [gate.py](src/operator_desk/simhours/gate.py) checks every contact | An entry in the person's memory file; [policy/engine.py](src/operator_desk/policy/engine.py) checks every send |
+| Stop | The market's stop call | A kill switch in `operator.db` |
+
+In the market agent, a cut-off model answer is asked again, then goes to the backup model, then is parked and reopened.
 
 ## 5. Policy tiers
 

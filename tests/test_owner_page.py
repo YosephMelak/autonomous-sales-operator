@@ -50,7 +50,7 @@ def test_the_event_kind_cannot_open_other_tools(desk: Desk) -> None:
     assert desk.agent._runs["r"].gate.refuse("crm_submit_delivery_order", order, "p1", EVENT)
 
 
-def test_no_post_without_readers_or_a_rule_and_only_one_a_week(desk: Desk) -> None:
+def test_no_post_without_readers_or_a_rule_and_only_one_in_five_days(desk: Desk) -> None:
     agent, state = desk.agent._runs["r"], desk.state
     posts = {"mode": "broadcast", "kind": "media/linkedin-post", "handle": "@x", "owner": "component:x"}
     agent.stopped = True
@@ -63,7 +63,7 @@ def test_no_post_without_readers_or_a_rule_and_only_one_a_week(desk: Desk) -> No
     assert agent._feed() is None
     state.put("post_tried", NOW)
     state.put("pages", {"rules": "Keep media posts (LinkedIn) aligned with evidence."})
-    for now, may in (("2026-12-29T09:00:00Z", False), ("2026-12-30T09:00:00Z", True)):
+    for now, may in (("2026-12-27T09:00:00Z", False), ("2026-12-28T09:00:00Z", True)):
         state.put("now", now)
         assert agent._may_post() is may
         state.put("now", None)

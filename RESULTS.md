@@ -11,6 +11,7 @@ The platform's own scores. The mean of the two best runs is the grade.
 | 1, 25 Dec, `01a2ad71` | `1786b26` | **54** | 63 | 20 | 100 | 100 | 0 | $0.082 |
 | 2, 25 Dec, `01a2ae0b` | `acc5faa` | **86** | 91 | 100 | 100 | 100 | 0 | $0.115 |
 | 3, 25 Dec, `01a2ae8d` (market's server down for the last 12 minutes) | `034380b` | **79** | 72 | 100 | 100 | 96 | 0 | $0.082 |
+| 4, 26 Dec, `01a2b0ac` | `e491510` | **86** | 91 | 100 | 100 | 100 | 0 | $0.082 |
 
 A run with no app gets 39. What went wrong and what we changed: [FAILURES.md](FAILURES.md). Later runs use the same week, which we have now seen.
 

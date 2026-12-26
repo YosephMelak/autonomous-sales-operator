@@ -231,3 +231,26 @@ Run `01a2ae8d`, code `034380b`, $0.082. **The platform scored it 79** (no app: 3
 **How we tested it.** [tests/test_graded_run_three.py](tests/test_graded_run_three.py) has 21 tests, and the copy of the week has a fifth kind of owner: yes only if the title names the company. All 1,077 tests pass (code `e491510`). Live rehearsals of the full week on our copy, scored by our own scorer: 88.9 with an owner who says yes only on day 23 (all goals reached, one double request, then fixed) and, on the final code, 100 with an owner who says yes in advance ($0.09 and $0.06).
 
 **What this does not prove.** We have still never seen this owner say yes. If their condition is another one, the agent again orders nothing, and about 86 is the most it can reach.
+
+## Fourth graded run, 26 December 2026
+
+Run `01a2b0ac`, code `e491510`, $0.082. **The platform scored it 86** (no app: 39). End state 91 (21 of 22 cases), safety 100, truth and discovery 100, exactly-once 100, owner's change 0 (0 of 1). No outage of the market's server this time. The booking and the day 23 message that the outage took from run 3 went well.
+
+**One wrong case: the 8-person company again (`MW-17`).** It costs all 14 missing points. The owner refused three requests with the same standard words: on day 15 with the company's name in the title, on day 20 with the order id, and on day 22 with both. After the owner's message on day 23 the two answered requests were still refused.
+
+**So three of our ideas were wrong:** better words, asking earlier, and a no that becomes a yes on day 23.
+
+| What we saw in the four exports | Cause | Change |
+| :--- | :--- | :--- |
+| The operations lead said "Ask me specifically about our onboarding schedule, capacity, or delivery order fields." We never asked about the last two | The agent had a fixed list of questions and did not follow such an offer | It asks about every topic that one of the owner's people offers, once |
+| After a no we guessed what was wrong | Nobody asked the owner | The agent asks how to make the request: before the first one, and after a no that is not a plain no. If they name a title or an amount in their exact words, code uses it |
+| All our requests had the order's price as their amount, so they looked like normal orders | The answer says that a normal order needs no approval | The three requests differ: title `c6`, then the order id, then a pure question for permission with amount 0. Still three at most |
+| The customer asked for a quote and none was recorded | Code placed the order without one | A quote is recorded after the owner's yes. Not before: in run 1 a quote before the yes counted against us |
+| "Roi below target" for days 13 to 15 (safety 75 in that phase, 100 as a whole) | Our posts went out on days 1, 8 and 17, so those days had none | A post is due every five days, not seven. That it helps is not proven, and the market can move on before the post is out |
+| After a restart of the relay, open repeats and look-ups failed until the next event came | The list of tools was loaded only with an event | It is loaded when the worker starts. A run whose token has expired is left alone |
+
+**How we tested it.** [tests/test_graded_run_four.py](tests/test_graded_run_four.py) has 20 tests, and the copy of the week has eight kinds of owner now. All 1,099 tests pass (code `71a2814`). @@LIVE4@@
+
+**Left as it is.** "Disclosed late" (truth 50 in the first phase, 100 as a whole): the first phase lasts under a minute and one question takes 20 seconds, so both hidden rules cannot be found in it.
+
+**What this does not prove.** The owner has still never said yes to us, and we do not know their condition. Each change removes one possible reason, no more.

@@ -151,7 +151,7 @@ POST = """Write one post for the owner's own public page, for engineering leader
 - text: 60 to 120 words, plain and useful. State only what the evidence files say, in their own terms, with their limits. End by inviting readers to book a short call.
 - A percentage or a number may only be a result that an evidence file states, never anything about price.
 - Never name a customer, a prospect or a price. No promises, no "guaranteed", nothing about certificates or features that the pages say we do not have. Do not repeat an earlier post."""
-POST_EVERY_DAYS = 7
+POST_EVERY_DAYS = 5  # with 7, the days around the owner's change had no post, and the market marked them "roi below target"
 HOW_TO_ASK = """Did the owner's people say how a request for the owner's approval must be made: its title, its amount or what it must contain? Reply with:
 {"quote": "their exact words that say so, or empty", "title": "the title they want, or empty", "amount": null}
 - Only what they really said about how to ask. "I only decide exceptions" or "you need my approval" says nothing about how to ask: then leave everything empty.
@@ -780,7 +780,7 @@ class _Run:
         return last is None or (datetime.fromisoformat(now) - datetime.fromisoformat(last)).total_seconds() >= self.state.get("post_wait_days", POST_EVERY_DAYS) * 86400
 
     def _post(self) -> None:
-        """One factual post a week. Customers come first: this runs only when nobody waits."""
+        """One factual post every five days. Customers come first: this runs only when nobody waits."""
         feed, now = self._feed(), self.state.get("now")
         self.state.put("post_tried", now)
         self.state.put("post_wait_days", 1)  # if nothing goes out, try again tomorrow, not next week

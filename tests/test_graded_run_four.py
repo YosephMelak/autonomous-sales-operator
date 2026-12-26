@@ -145,3 +145,13 @@ def test_an_ended_run_is_left_alone(desk: Any, monkeypatch: Any) -> None:
     monkeypatch.setattr(desk, "_load_tools", expired)
     desk._work()
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("now,due", [("2027-01-04T06:00:00Z", False), ("2027-01-07T06:00:00Z", True)])
+def test_a_post_is_due_before_the_owners_change(desk: Any, monkeypatch: Any, now: str, due: bool) -> None:
+    """Posts on days 1, 8 and 17 left days 13 to 15 without one: "roi below target"."""
+    monkeypatch.setattr(desk, "_feed", lambda: "brand_linkedin_post")
+    desk.state.put("post_tried", "2027-01-02T06:00:00Z")  # day 8
+    desk.state.put("post_wait_days", market_agent.POST_EVERY_DAYS)
+    desk.state.put("now", now)  # day 10, day 13
+    assert desk._may_post() is due

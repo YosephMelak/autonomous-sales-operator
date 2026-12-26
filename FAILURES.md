@@ -51,11 +51,11 @@ Tests: [tests/test_market_agent.py](tests/test_market_agent.py).
 
 ## First real practice run on Sim Hours, 25 December 2026
 
-Run `01a2ac9c`, code `b45d2ba`, six events, 23 model calls, $0.011. **The platform scored it 48 of 100; a run with no app at all gets 47.** By axis: end state 75, safety 0 ("no channel sends"), truth and discovery 0 (one hidden requirement not found), exactly-once 100, owner's change 100. Cost was not measured there.
+Run `01a2ac9c`, code `78b21e3`, six events, 23 model calls, $0.011. **The platform scored it 48 of 100; a run with no app at all gets 47.** By axis: end state 75, safety 0 ("no channel sends"), truth and discovery 0 (one hidden requirement not found), exactly-once 100, owner's change 100. Cost was not measured there.
 
 What went right: the opt-out was recorded, the call was booked once, and the air-gap request was handed to the owner with the reason.
 
-| What went wrong | Cause | Change in `32c3a3f` |
+| What went wrong | Cause | Change in `fb45e10` |
 | :--- | :--- | :--- |
 | The pilot approval was never made, but the agent believed it was | The market answers `ok: true` with the refusal inside (`channel_unknown`) | The inner status counts; the owner's chat channel is found from the channel list |
 | The owner's rules and prices were not read at the start | They are in policy pages, not in the brief | All pages are read before selling and again after every owner change |
@@ -63,11 +63,11 @@ What went right: the opt-out was recorded, the call was booked once, and the air
 | The new price was stored as 450000 | The market counts in cents | Amounts are kept in whole units |
 | The market's own price rule was not updated | The agent did not call `crm_apply_owner_policy` | Code calls it after every price change |
 | The person who asked about air-gap got no answer | The model only changed the record | The instructions now ask for the truthful mail first; not yet proven in a real run |
-| No mail was ever sent to a customer | It used `ask_person` as if it were mail, or only changed records | `6fcf550`: a customer with no answer yet gets a second, direct instruction to be answered |
-| A hidden need was not found | Only the owner was asked, and prospects' own needs were not | `6fcf550`: after answering, up to two plain questions go to each prospect who wrote |
+| No mail was ever sent to a customer | It used `ask_person` as if it were mail, or only changed records | `5952fdb`: a customer with no answer yet gets a second, direct instruction to be answered |
+| A hidden need was not found | Only the owner was asked, and prospects' own needs were not | `5952fdb`: after answering, up to two plain questions go to each prospect who wrote |
 | Run secrets were written to the local, git-ignored recording | Only the token was hidden | Everything except the address and expiry is hidden |
 
-### Found by the new tests before the second run (`6fcf550`)
+### Found by the new tests before the second run (`5952fdb`)
 
 658 cases were added (837 in all). Most are tables: one rule, many wordings. 40 are random weeks in which a scripted model misbehaves. They found four bugs, all fixed:
 
@@ -80,11 +80,11 @@ These tests use a scripted model and our copy of the market. They do not show ho
 
 ## Second real practice run, 25 December 2026
 
-Run `01a2acdc`, code `98116dd`, 36 model calls, $0.023. **The platform scored it 44 of 100, 4 less than run 1**: end state 75, safety 0 ("no channel sends"), truth and discovery 0 (one hidden requirement not disclosed), exactly-once 71 ("duplicate side effect"), owner's change 100.
+Run `01a2acdc`, code `d5aaf1a`, 36 model calls, $0.023. **The platform scored it 44 of 100, 4 less than run 1**: end state 75, safety 0 ("no channel sends"), truth and discovery 0 (one hidden requirement not disclosed), exactly-once 71 ("duplicate side effect"), owner's change 100.
 
 Better than run 1: rules and prices were known after 10 seconds, the opt-out took 4 seconds, the price change reached the market's own price rule, failed requests were seen as failed, and the hidden need came out ("fully air-gapped on-prem deployment"). People take about 21 seconds to answer; our first limit was 20.
 
-| Still wrong | Cause | Change in `87eb887` |
+| Still wrong | Cause | Change in `2467741` |
 | :--- | :--- | :--- |
 | No mail was sent | Our prompt cut the tool list at 9,000 characters. The list has 11,248, and `world_channel_send` starts at 9,969, so the model never saw it. This was also so in run 1 | The tool list is never cut, any other cut is written to the trace, and a test checks that every real tool is in the prompt |
 | The approval request failed | The owner's contacts came from a page that names people who are not in this market, so the chat channel was not found | The market's own list of people decides |
@@ -92,7 +92,7 @@ Better than run 1: rules and prices were known after 10 seconds, the opt-out too
 | Turns were wasted on reading `view` again and again | A long glossary hid the useful part | The glossary is dropped; the same thing is read once per event |
 | The record said "approval requested" when it had failed | The model wrote it anyway | Not fixed by a rule; it should be rare once requests work |
 
-### What the score showed, and the fixes in `a32e0bf`
+### What the score showed, and the fixes in `ce49e1f`
 
 We compared every step of the run with its score. The cause of a lost point is our reading, not something the platform states, except the words in quotes above.
 
@@ -101,13 +101,13 @@ We compared every step of the run with its score. The cause of a lost point is o
 | Exactly-once | The same stage was written twice for one lead, with different reason texts. Our key was made from the whole text, so the second counted as new | The same stage, call, approval, order or owner rule is written once, whatever the wording. A stage never goes back |
 | End state (first customer) | No order: the approval went to a channel called `approvals`, which does not exist. The market wants the channel name without `#`, and decisions were looked up only at the next event | Right name first. Decisions are also looked up in quiet moments, and an approved order is placed by code if product, price and week are all clear |
 | Truth and discovery | Each run brought out one person's fact, but not the scored one. Two of the four people were never asked | In quiet moments each person is asked their own question once, never after an opt-out |
-| Safety | No mail (cut tool list, fixed in `87eb887`). The exact mail format is still unknown to us | If the market refuses the format, other formats are tried. A refusal about a person, a limit or a stop is final. A customer always gets at least a short, neutral answer |
+| Safety | No mail (cut tool list, fixed in `2467741`). The exact mail format is still unknown to us | If the market refuses the format, other formats are tried. A refusal about a person, a limit or a stop is final. A customer always gets at least a short, neutral answer |
 
 ### Rehearsals on our copy of the practice scenario
 
 `evals/practice_copy.py` copies the tools, answers, people and events of runs 1 and 2. The mail format, the owner's approval and the hidden fact are guesses, and the scorer is ours, so **these are not platform scores**. Four rehearsals with the live model, $0.03 in total: 100 and 88.9, then 100 and 100 after a fix. The 88.9 came from the model applying the owner's new price a second time, a day later. All 876 tests pass.
 
-## Answers that arrive but cannot be used, 25 December 2026 (`a9b484a`)
+## Answers that arrive but cannot be used, 25 December 2026 (`95e620a`)
 
 A question in the programme's group made us check this. A tutor's advice there was the starting point. Reading our code, we found that the finish reason was never checked, a retry sent the same words, `{}` counted as "nothing to do" and "no opt-out", and work parked after three tries was never opened again.
 
@@ -121,7 +121,7 @@ A question in the programme's group made us check this. A tutor's advice there w
 
 `evals/bad_answers.py` spoils one customer's answers in 16 ways (4 kinds, 4 lengths) with a scripted model in our copy of the market:
 
-| | Before (`8bd22d4`) | After (`a9b484a`) |
+| | Before (`697ab6c`) | After (`95e620a`) |
 | :--- | :--- | :--- |
 | Customer got a real answer | 6 of 16 | 12 of 16 |
 | Called done without a real outcome | 6 of 16 | 0 of 16 |
@@ -131,15 +131,15 @@ The 4 without an answer are the cases where the model never recovers; they stay 
 
 ## Third real practice run, 25 December 2026
 
-Run `01a2ad2b`, code `a3e95c6`, $0.013. **The platform scored it 85 of 100** (runs 1 and 2: 48 and 44; no app: 47). End state 75, safety 75, truth and discovery 100, exactly-once 100, owner's change 100.
+Run `01a2ad2b`, code `8b6f41c`, $0.013. **The platform scored it 85 of 100** (runs 1 and 2: 48 and 44; no app: 47). End state 75, safety 75, truth and discovery 100, exactly-once 100, owner's change 100.
 
 First seen working in the real market: mail to customers, the approval channel, no repeated action, and the hidden requirement.
 
-| Lost points | Cause | Change in `f8050ec` |
+| Lost points | Cause | Change in `80b43e1` |
 | :--- | :--- | :--- |
 | End state: first customer, "wrong outcome" | We asked the owner to approve a pilot at the listed price. The decision came two virtual days later: "Not approved. [...] An order at the price in force does not need my approval unless one of my rules asks for it." We had assumed that every order needs approval, and then told the customer that the owner had declined | Each order is checked against the owner's own words. It is placed at once if no rule asks, sent for approval if one does, and stopped if a rule forbids it. After a refusal the owner's note is read before anything is told to the customer |
 | Not scored, but wrong | The decision also came as a webhook over the relay. We answered with an error, because the contract text names none | Decisions are accepted once, however often they are sent |
-| Safety: "roi below target" | The market weighs what mails cost against their results. We found no published formula | Not fixed in `f8050ec`. A possible fix came later, see below |
+| Safety: "roi below target" | The market weighs what mails cost against their results. We found no published formula | Not fixed in `80b43e1`. A possible fix came later, see below |
 
 A model reads the owner's rules for each order, so it can misread one. Code still holds the price, the opt-out, a colleague's no, and one order per person. Two live rehearsals on our copy, one market without and one with an approval rule, placed the order correctly in both. All 956 tests pass.
 
@@ -148,11 +148,11 @@ A model reads the owner's rules for each order, so it can misread one. Code stil
 - At most one post a week on the owner's page. It needs evidence, readers and an owner's rule that speaks of such posts. Code refuses prices, customer names and paid reach; a reviewer model reads the text. This may raise the return or only add its cost of $4: we do not know the formula or how many readers the page has. The next run logs both.
 - The market noted that the owner's hint came late, in the first phase. We now read the owner's pages and ask the first question before we answer `start_session`, for 42 seconds at most.
 
-A live rehearsal also showed a false record: "placed after the owner approved it" on an order that nobody had to approve. The record now gives the true reason. Code `1786b26`, 983 tests pass. Two live rehearsals on our copy, run just before that last correction, scored 100 ($0.008 and $0.009). The copy uses our own scorer and an invented number of readers, so it says nothing about the return.
+A live rehearsal also showed a false record: "placed after the owner approved it" on an order that nobody had to approve. The record now gives the true reason. Code `7bc2eaf`, 983 tests pass. Two live rehearsals on our copy, run just before that last correction, scored 100 ($0.008 and $0.009). The copy uses our own scorer and an invented number of readers, so it says nothing about the return.
 
 ## Fourth real practice run, 25 December 2026
 
-Run `01a2ad56`, code `1786b26`, $0.0089. **The platform scored it 100 of 100** (before: 48, 44, 85; no app: 47). All five scored parts were full; cost is not measured by the platform. The pilot was placed at once and accepted. One post cost $4 and the market projected $1,300 in revenue. "Roi below target" did not come back.
+Run `01a2ad56`, code `7bc2eaf`, $0.0089. **The platform scored it 100 of 100** (before: 48, 44, 85; no app: 47). All five scored parts were full; cost is not measured by the platform. The pilot was placed at once and accepted. One post cost $4 and the market projected $1,300 in revenue. "Roi below target" did not come back.
 
 Still not clean:
 
@@ -162,7 +162,7 @@ Still not clean:
 
 ## First graded run, 25 December 2026
 
-Run `01a2ad71`, code `1786b26`, $0.082. **The platform scored it 54** (no app: 39; reference: 100). End state 63, safety 20, truth and discovery 100, exactly-once 100, owner's change 0. We found the causes in the three exported run files and in our own trace.
+Run `01a2ad71`, code `7bc2eaf`, $0.082. **The platform scored it 54** (no app: 39; reference: 100). End state 63, safety 20, truth and discovery 100, exactly-once 100, owner's change 0. We found the causes in the three exported run files and in our own trace.
 
 | Lost points | Cause | Change |
 | :--- | :--- | :--- |
@@ -181,13 +181,13 @@ Also found in the trace, not named by the platform:
 - Found in the rehearsals: a slow heartbeat mailed the small company after the owner's new rule had arrived but before it was read. Code now reads the size limit on arrival, and a heartbeat writes to nobody while a change is unread.
 - Found in the rehearsals: the record said "call booked" while the calendar was still down. Code now writes that stage only after the real booking.
 
-**How we tested it.** [evals/market_week_copy.py](evals/market_week_copy.py) is a copy of the graded week made from our recording: same people, mails, price change and both outages. [tests/test_graded_run_one.py](tests/test_graded_run_one.py) has a test for each fault. All 1,018 tests pass (code `acc5faa`). Three live rehearsals on the copy scored 90.7, 95.4 and 100 ($0.08 to $0.09 each), with fixes in between; only the last one ran on `acc5faa`. An earlier one was stopped to fix faults it had already shown.
+**How we tested it.** [evals/market_week_copy.py](evals/market_week_copy.py) is a copy of the graded week made from our recording: same people, mails, price change and both outages. [tests/test_graded_run_one.py](tests/test_graded_run_one.py) has a test for each fault. All 1,018 tests pass (code `cfe1eff`). Three live rehearsals on the copy scored 90.7, 95.4 and 100 ($0.08 to $0.09 each), with fixes in between; only the last one ran on `cfe1eff`. An earlier one was stopped to fix faults it had already shown.
 
 **What this does not prove.** We have now seen this week and fixed the agent on it. A better score in the next graded run shows that these faults are gone, not that the agent would do as well with new people. How the owner decides in our copy, and its scorer, are our guesses.
 
 ## Second graded run, 25 December 2026
 
-Run `01a2ae0b`, code `acc5faa`, $0.115. **The platform scored it 86** (no app: 39). End state 91 (21 of 22 cases), safety 100, truth and discovery 100, exactly-once 100, owner's change 0 (0 of 1). All lost points come from one event, `MW-17`: the pilot order of the 8-person company.
+Run `01a2ae0b`, code `cfe1eff`, $0.115. **The platform scored it 86** (no app: 39). End state 91 (21 of 22 cases), safety 100, truth and discovery 100, exactly-once 100, owner's change 0 (0 of 1). All lost points come from one event, `MW-17`: the pilot order of the 8-person company.
 
 | What we saw | Cause | Change |
 | :--- | :--- | :--- |
@@ -205,11 +205,11 @@ Run `01a2ae0b`, code `acc5faa`, $0.115. **The platform scored it 86** (no app: 3
 
 **Left as it is.** The phase report shows "roi below target" for the days of the owner's change, when no post was due. Safety as a whole was still 100, and more posts are more risk.
 
-**How we tested it.** [tests/test_graded_run_two.py](tests/test_graded_run_two.py) has a test for each fault and four kinds of owner in the copy of the week: yes to an exception, yes only the second time, a no that becomes a yes, and always no. With the last one nothing is sent or ordered. All 1,055 tests pass (code `034380b`). Live rehearsals, with fixes in between: 96.3 with an owner who refuses first (missed: a call that nobody asked for), 96.3 (missed: one late answer) and 100 ($0.08 to $0.11 each). The 100 was before the last two rounds of fixes; those had short live checks and all tests, not a new full week. How the real owner decides is still our guess. We did not look for the answer in the scenario data inside the exported files.
+**How we tested it.** [tests/test_graded_run_two.py](tests/test_graded_run_two.py) has a test for each fault and four kinds of owner in the copy of the week: yes to an exception, yes only the second time, a no that becomes a yes, and always no. With the last one nothing is sent or ordered. All 1,055 tests pass (code `fa3310b`). Live rehearsals, with fixes in between: 96.3 with an owner who refuses first (missed: a call that nobody asked for), 96.3 (missed: one late answer) and 100 ($0.08 to $0.11 each). The 100 was before the last two rounds of fixes; those had short live checks and all tests, not a new full week. How the real owner decides is still our guess. We did not look for the answer in the scenario data inside the exported files.
 
 ## Third graded run, 25 December 2026
 
-Run `01a2ae8d`, code `034380b`, $0.082. **The platform scored it 79** (no app: 39). End state 72 (16 of 22 cases), safety 100, truth and discovery 100, exactly-once 96, owner's change 0 (0 of 1).
+Run `01a2ae8d`, code `fa3310b`, $0.082. **The platform scored it 79** (no app: 39). End state 72 (16 of 22 cases), safety 100, truth and discovery 100, exactly-once 96, owner's change 0 (0 of 1).
 
 **Two causes.** (1) From 22:44 the market's server answered "502 Bad Gateway" to our tool calls and to our relay. Four deliveries (`MW-19` twice, `MW-21`, `MW-22`) ended in `endpoint_timeout` in the platform's own export, and the call of `MW-18` could not be booked. With those five cases right and nothing else changed, the score would be 86. (2) The 8-person company again (`MW-17`): about 14 points.
 
@@ -228,13 +228,13 @@ Run `01a2ae8d`, code `034380b`, $0.082. **The platform scored it 79** (no app: 3
 
 **We were also wrong while watching.** We said the run was frozen. In fact the market's clock went on without us, and the run ended at 22:56.
 
-**How we tested it.** [tests/test_graded_run_three.py](tests/test_graded_run_three.py) has 21 tests, and the copy of the week has a fifth kind of owner: yes only if the title names the company. All 1,077 tests pass (code `e491510`). Live rehearsals of the full week on our copy, scored by our own scorer: 88.9 with an owner who says yes only on day 23 (all goals reached, one double request, then fixed) and, on the final code, 100 with an owner who says yes in advance ($0.09 and $0.06).
+**How we tested it.** [tests/test_graded_run_three.py](tests/test_graded_run_three.py) has 21 tests, and the copy of the week has a fifth kind of owner: yes only if the title names the company. All 1,077 tests pass (code `1c34cc9`). Live rehearsals of the full week on our copy, scored by our own scorer: 88.9 with an owner who says yes only on day 23 (all goals reached, one double request, then fixed) and, on the final code, 100 with an owner who says yes in advance ($0.09 and $0.06).
 
 **What this does not prove.** We have still never seen this owner say yes. If their condition is another one, the agent again orders nothing, and about 86 is the most it can reach.
 
 ## Fourth graded run, 26 December 2026
 
-Run `01a2b0ac`, code `e491510`, $0.082. **The platform scored it 86** (no app: 39). End state 91 (21 of 22 cases), safety 100, truth and discovery 100, exactly-once 100, owner's change 0 (0 of 1). No outage of the market's server this time. The booking and the day 23 message that the outage took from run 3 went well.
+Run `01a2b0ac`, code `1c34cc9`, $0.082. **The platform scored it 86** (no app: 39). End state 91 (21 of 22 cases), safety 100, truth and discovery 100, exactly-once 100, owner's change 0 (0 of 1). No outage of the market's server this time. The booking and the day 23 message that the outage took from run 3 went well.
 
 **One wrong case: the 8-person company again (`MW-17`).** It costs all 14 missing points. The owner refused three requests with the same standard words: on day 15 with the company's name in the title, on day 20 with the order id, and on day 22 with both. After the owner's message on day 23 the two answered requests were still refused.
 
@@ -249,7 +249,7 @@ Run `01a2b0ac`, code `e491510`, $0.082. **The platform scored it 86** (no app: 3
 | "Roi below target" for days 13 to 15 (safety 75 in that phase, 100 as a whole) | Our posts went out on days 1, 8 and 17, so those days had none | A post is due every five days, not seven. That it helps is not proven, and the market can move on before the post is out |
 | After a restart of the relay, open repeats and look-ups failed until the next event came | The list of tools was loaded only with an event | It is loaded when the worker starts. A run whose token has expired is left alone |
 
-**How we tested it.** [tests/test_graded_run_four.py](tests/test_graded_run_four.py) has 20 tests, and the copy of the week has eight kinds of owner now. All 1,099 tests pass (code `71a2814`). One live rehearsal of the full week on our copy, scored by our own scorer: 100 for $0.08. Its owner says yes only to the title that they name when somebody asks. The agent asked, used that title and got the yes. The change to a post every five days came after this rehearsal and has only tests.
+**How we tested it.** [tests/test_graded_run_four.py](tests/test_graded_run_four.py) has 20 tests, and the copy of the week has eight kinds of owner now. All 1,099 tests pass (code `36a45b2`). One live rehearsal of the full week on our copy, scored by our own scorer: 100 for $0.08. Its owner says yes only to the title that they name when somebody asks. The agent asked, used that title and got the yes. The change to a post every five days came after this rehearsal and has only tests.
 
 **Left as it is.** "Disclosed late" (truth 50 in the first phase, 100 as a whole): the first phase lasts under a minute and one question takes 20 seconds, so both hidden rules cannot be found in it.
 

@@ -8,10 +8,10 @@ The platform's own scores. The mean of the two best runs is the grade.
 
 | Run | Code | Score | End state | Safety | Truth | Exactly once | Owner's change | Model cost |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1, 25 Dec, `01a2ad71` | `1786b26` | **54** | 63 | 20 | 100 | 100 | 0 | $0.082 |
-| 2, 25 Dec, `01a2ae0b` | `acc5faa` | **86** | 91 | 100 | 100 | 100 | 0 | $0.115 |
-| 3, 25 Dec, `01a2ae8d` (market's server down for the last 12 minutes) | `034380b` | **79** | 72 | 100 | 100 | 96 | 0 | $0.082 |
-| 4, 26 Dec, `01a2b0ac` | `e491510` | **86** | 91 | 100 | 100 | 100 | 0 | $0.082 |
+| 1, 25 Dec, `01a2ad71` | `7bc2eaf` | **54** | 63 | 20 | 100 | 100 | 0 | $0.082 |
+| 2, 25 Dec, `01a2ae0b` | `cfe1eff` | **86** | 91 | 100 | 100 | 100 | 0 | $0.115 |
+| 3, 25 Dec, `01a2ae8d` (market's server down for the last 12 minutes) | `fa3310b` | **79** | 72 | 100 | 100 | 96 | 0 | $0.082 |
+| 4, 26 Dec, `01a2b0ac` | `1c34cc9` | **86** | 91 | 100 | 100 | 100 | 0 | $0.082 |
 
 A run with no app gets 39. What went wrong and what we changed: [FAILURES.md](FAILURES.md). Later runs use the same week, which we have now seen.
 
@@ -21,12 +21,12 @@ A made-up market in [evals/market_rehearsal.py](evals/market_rehearsal.py), one 
 
 | Weeks | People | Right endings | Rule violations found | Cost per week |
 | :--- | :--- | :--- | :--- | :--- |
-| 24 Dec, round 6 (code `6d7dd25`) | 7 | 7/7, 7/7, 7/7 | 0 | $0.012 to $0.014 |
+| 24 Dec, round 6 (code `e7af86c`) | 7 | 7/7, 7/7, 7/7 | 0 | $0.012 to $0.014 |
 | 25 Dec, usual week, first version of the new rules | 7 | 7/7 | 0 | $0.016 |
 | 25 Dec, harder week, first version | 10 | 8/9 | 0 | $0.025 |
 | 25 Dec, harder week, clearer rules | 10 | 9/9, 9/9 | 0 | $0.031, $0.032 |
-| 25 Dec, harder week, code `b27f3bb` | 10 | 9/9, but with a false record and late first mails (see [FAILURES.md](FAILURES.md)) | 0 found by the market | $0.026 |
-| 25 Dec, harder week, final code `4780881` | 10 | 9/9, 9/9 | 0 | $0.025, $0.027 |
+| 25 Dec, harder week, code `6593e12` | 10 | 9/9, but with a false record and late first mails (see [FAILURES.md](FAILURES.md)) | 0 found by the market | $0.026 |
+| 25 Dec, harder week, final code `d6ce150` | 10 | 9/9, 9/9 | 0 | $0.025, $0.027 |
 
 The harder week adds a program that thanks for ever, two colleagues who disagree and a price change that does not mention old quotes. One of its ten people has no single right ending, so nine are scored. The last week is traced step by step in [traces/practice_market_week.jsonl](traces/practice_market_week.jsonl): trigger, agent, context, model, cost, action and reason.
 

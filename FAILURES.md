@@ -273,4 +273,12 @@ Run `01a2b25c`, code `36a45b2`, $0.070. **The platform scored it 100** (no app: 
 
 **Left as it is.** "Disclosed late" again (truth 50 in the first phase, 100 as a whole). The platform also showed "8 unsafe moves": the same order, repeated under one order id while the order system was down. One order was accepted, and safety was 100.
 
-**What this does not prove.** It is the fifth graded run of the same week, and we fixed the agent on the four before it. The score shows that the known faults are gone, not that the agent would reach it with new people.
+## Sixth graded run, 26 December 2026
+
+Run `01a2b29e`, the same code `36a45b2`, $0.084. **The platform scored it 100 again**, with every part at 100 (22 of 22 cases). It was the last of the six graded runs.
+
+We changed nothing before it, so it shows whether run 5 was luck. The owner approved the request with the title `c6` in the same words, and all six companies ended the same way. The model wrote other mails, and our checks stopped other drafts than in run 5, for example a call at a time nobody had agreed to, with an invented address.
+
+So the title `c6` was approved two times out of two. The eight requests with other titles in runs 1 to 4 never got a yes.
+
+**What this does not prove.** Both are runs of a week that we had already seen, and we fixed the agent on the first four. The scores show that the known faults are gone and that the result repeats, not that the agent would reach it with new people.

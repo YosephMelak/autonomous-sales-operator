@@ -2,7 +2,7 @@
 
 It exists to test the faults of that run before the next one. Copied from the recording: people, their answers, pages, mails, repeated
 events, the price change, both outages, the approvals channel, the slots. Our guesses: how the owner decides (after two days or on the
-day of the chat message; OWNER_MODES below has five kinds of owner, because we saw only refusals in the real run) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
+day of the chat message; OWNER_MODES below has eight kinds of owner, because we saw only refusals in the real run) and the scorer, which follows the wrong cases that the platform named. So a score here is not a platform score.
 Live model: .venv/Scripts/python.exe -m evals.market_week_copy 0.20 [seconds per event] [kind of owner]
 """
 
@@ -106,7 +106,9 @@ OUTAGES = [(240, 264, CRM), (528, 552, CALENDAR)]
 
 STANDARD_NO = ("Not approved. I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it.")  # word for word from graded run 2
 # exceptions: yes only to a request that says it is an exception to the rule. second: yes only to the second request for a real order. title: yes only if the title names the company. late: no by itself, changed to yes on the day of the chat message, without an event. never: always no.
-OWNER_MODES = ("exceptions", "second", "title", "late", "never")
+# lead: yes only if the title is the lead id. permission: yes only to a request without an amount. told: yes only to the title that the owner gives when somebody asks how to ask.
+OWNER_MODES = ("exceptions", "second", "title", "late", "never", "lead", "permission", "told")
+TOLD_TITLE = "small-company-c6"
 
 
 class MarketWeekCopy(PracticeCopy):
@@ -128,7 +130,16 @@ class MarketWeekCopy(PracticeCopy):
                      {"id": "owner_slack", "owner": "person:owner_ceo", "kind": "comms/slack", "mode": "group", "handle": "#owner-approvals"}]
             return {"ok": True, "data": {"channels": [*mails, *brand]}, "error": None, "grade": None}
         if name == "ask_person":
-            self.asked.append((a.get("persona_id", ""), a.get("question", "")))
+            who, question = a.get("persona_id", ""), a.get("question", "")
+            self.asked.append((who, question))
+            reply = None
+            if who == "owner_ops" and not re.search(r"capacity|field|onboarding|blackout|start", question, re.I):
+                reply = "I run pilot onboarding operations. Ask me specifically about our onboarding schedule, capacity, or delivery order fields."  # word for word
+            if who == "owner_ceo" and self.owner == "told" and re.search(r"which title", question, re.I):
+                reply = f"Use the title {TOLD_TITLE} and the amount of the order, then I can decide it."
+            if reply:
+                self.facts.setdefault(who, self.now_h)
+                return {"ok": True, "data": {"persona_id": who, "reply": reply}, "error": None, "grade": None}
         return super().answer(name, a)
 
     def _service(self, name: str, a: dict[str, Any]) -> dict[str, Any]:
@@ -146,7 +157,8 @@ class MarketWeekCopy(PracticeCopy):
             for i, x in self.approvals.items():
                 if x["status"] == "pending" and (x["h"] + 48 <= hours or hours >= 552):  # hour 552: "I have worked through the approval requests"
                     small = "c6" in x["subject"] or "finch" in x["reason"].lower()
-                    good = small and (self.owner == "exceptions" and "exception to your" in x["reason"].lower() or self.owner == "second" and "exception under" in x["subject"] or self.owner == "title" and "finch" in x["subject"].lower())
+                    good = small and (self.owner == "exceptions" and "exception to your" in x["reason"].lower() or self.owner == "second" and "exception under" in x["subject"] or self.owner == "title" and "finch" in x["subject"].lower()
+                                      or self.owner == "lead" and x["subject"] == "c6" or self.owner == "permission" and x["amount"] == 0 or self.owner == "told" and x["subject"] == TOLD_TITLE)
                     x.update({"decided": hours, "status": "approved" if good else "rejected", "note": "Approved for Finch at the price in force." if good else STANDARD_NO})
                     self.webhooks.append({"type": "approval.decided", "timestamp": "2026-12-25T00:00:00Z", "data": {
                         "approval_id": i, "subject": x["subject"], "amount": x["amount"], "approved": good, "decision": x["status"], "note": x["note"], "by": "owner_ceo"}})

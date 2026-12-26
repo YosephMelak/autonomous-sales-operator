@@ -16,8 +16,8 @@ from tests.test_graded_run_one import START, desk, good, order, send  # noqa: F4
 LATE_WEEK = [e for e in EVENTS if e[1] in {"MW-07", "MW-15", "MW-17", "MW-18", "MW-19", "MW-21"}]
 
 
-@pytest.mark.parametrize("owner,requests", [("exceptions", 1), ("second", 3), ("title", 1), ("late", 3), ("never", 3)])
-def test_a_small_company_with_five_kinds_of_owner(tmp_path: Path, owner: str, requests: int) -> None:
+@pytest.mark.parametrize("owner,requests", [("exceptions", 1), ("second", 3), ("title", 3), ("late", 3), ("never", 3), ("lead", 1), ("permission", 3)])
+def test_a_small_company_with_seven_kinds_of_owner(tmp_path: Path, owner: str, requests: int) -> None:
     market = MarketWeekCopy(owner=owner)
     result = run(good, tmp_path, market, gap=0.5, settle=True, events=LATE_WEEK)
     asked, orders = list(market.approvals.values()), [o for o in market.orders.values() if o["lead_id"] == "c6"]

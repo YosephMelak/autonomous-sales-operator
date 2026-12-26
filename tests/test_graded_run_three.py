@@ -38,7 +38,7 @@ def test_the_owner_is_asked_on_the_day_the_rule_arrives(desk: Any) -> None:
     a = asked_early(desk, "waiting", "")
     [args] = requests(desk)
     assert a["early"] is True and a["person"] == "c6_founder" and a["for"] == "order"
-    assert "Finch" in args["subject"] and "exception" in args["subject"] and "under 10 people" in args["subject"]
+    assert args["subject"] == "c6" and args["amount"] == 500000 and "Finch" in args["reason"] and args["reason"].startswith("Exception to your small-company rule")
     assert "They have not ordered yet" in args["reason"] and "$5,000" in args["reason"]
 
 

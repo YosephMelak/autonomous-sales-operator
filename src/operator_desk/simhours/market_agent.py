@@ -152,6 +152,11 @@ POST = """Write one post for the owner's own public page, for engineering leader
 - A percentage or a number may only be a result that an evidence file states, never anything about price.
 - Never name a customer, a prospect or a price. No promises, no "guaranteed", nothing about certificates or features that the pages say we do not have. Do not repeat an earlier post."""
 POST_EVERY_DAYS = 7
+HOW_TO_ASK = """Did the owner's people say how a request for the owner's approval must be made: its title, its amount or what it must contain? Reply with:
+{"quote": "their exact words that say so, or empty", "title": "the title they want, or empty", "amount": null}
+- Only what they really said about how to ask. "I only decide exceptions" or "you need my approval" says nothing about how to ask: then leave everything empty.
+- title: filled in for the company named below, if they gave a pattern. amount: the number they want in the amount field, in whole currency units, or null."""
+_ASK_ME = re.compile(r"\bask me (?:\w+ly |more )?about ([^.!?\n]+)", re.I)
 NEEDS[POST] = {"allowed": _yes_no, "text": lambda v: isinstance(v, str), "evidence_refs": lambda v: _a_list(v) and all(isinstance(x, str) for x in v)}
 
 OWED = ("We only told this person that we got their message and would come back to them. Now give the real answer to what they wrote, and do what they asked for, "
@@ -300,6 +305,8 @@ class _Run:
         idle_since = time.monotonic()
         while time.monotonic() - idle_since < (IDLE_WITH_WORK_S if self._open_work() else IDLE_S):
             try:
+                if not self.tools:  # after a restart the repeats and look-ups below need them before any event comes
+                    self._load_tools()
                 if not self.state.get("learned"):
                     self._learn()
                 item = self.state.next_event()
@@ -307,6 +314,8 @@ class _Run:
                 return
             except Exception as exc:  # a service or model is down: wait and try again
                 self._trace("system", "learn_failed", {"error": f"{type(exc).__name__}: {exc}"[:300]})
+                if re.search(r"HTTP 401|token is expired", str(exc)):
+                    return  # this run is over; a new event would wake the worker again
                 item = None if self.state.get("learn_tries", 0) < 3 else self.state.next_event()
                 self.state.put("learn_tries", self.state.get("learn_tries", 0) + 1)
                 if item is None:
@@ -563,6 +572,11 @@ class _Run:
             self.state.put("carried_out", {**done, key: event["event_id"]})
         person = decision.get("person", "")
         refused = decision.get("decision") != "approved"
+        if refused and person and decision.get("for") == "order" and self.gate.too_small(person) and self._only_exceptions(decision):
+            lead = next(iter(sorted(self.gate.leads_of(person))), "")
+            company = next((c for i, c in self.state.get("company_names", []) if i == lead), lead)
+            self._ask_decider(f"You did not approve my request {decision.get('raw_id') or decision['id']} for {company} ({lead.upper()}). Your rule for small companies asks for your explicit written approval. "
+                              "How must I make the request so that you can decide it: which title, which amount, and what must it say?", event["virtual_now"])
         since = self._wrote_since(person, decision["at"]) if decision.get("early") else ""
         if decision.get("early") and not self._ordered(person) and not since:
             if refused and not self._only_exceptions(decision):
@@ -618,6 +632,9 @@ class _Run:
         if not tool or len(products) != 1 or len(leads) != 1 or len(weeks) != 1 or len(price) != 1:
             return
         company = next((c for i, c in self.state.get("company_names", []) if i == leads[0]), leads[0])
+        quote = self._named(r"quote", "lead_id", "product_id", "price_cents", "discount_pct")
+        if quote and re.search(r"\bquote\b", request, re.I) and decision.get("decision") == "approved":  # they asked for one; before the yes it would break the owner's rule
+            self._write(quote, {"lead_id": leads[0], "product_id": products[0], "price_cents": int(round(min(price) * 100)), "discount_pct": 0, **({"approval_id": ""} if "approval_id" in self._props(quote) else {})}, person, "they asked for a quote and the owner agreed", event, "delivery")
         self._write(tool, {"order_id": decision["order_id"], "lead_id": leads[0], "product_id": products[0], "client_name": company, "request_text": request,
                            "start_week": weeks.pop(), "price_cents": int(round(price.pop() * 100)),
                            **({"approval_id": decision.get("raw_id") or decision["id"]} if decision.get("decision") == "approved" else {})},
@@ -709,7 +726,44 @@ class _Run:
                 self.state.log(self.gate.person(person), now, "they told us", said)
             return True
         self.state.add("owner_answers", [f"{person} was asked: {question}\nAnswer: {short(answer, 700)}"])
+        self._ask_what_they_offer(person, answer)
         return True
+
+    def _ask_what_they_offer(self, person: str, answer: Any) -> None:
+        """In four graded runs the operations lead said "ask me specifically about our onboarding schedule, capacity, or delivery order fields", and nobody did."""
+        said = " ".join(str(v) for _, v in leaves(answer) if isinstance(v, str))
+        known, new = self.state.get("topics_asked", []), []
+        for m in _ASK_ME.finditer(said):
+            for topic in re.split(r",\s*(?:or |and )?|\s+(?:or|and)\s+", m[1])[:4]:
+                topic = re.sub(r"^(our|your|my|the)\s+", "", topic.strip(), flags=re.I)
+                if topic and f"{person}:{topic}" not in known + new:
+                    new.append(f"{person}:{topic}")
+        self.state.add("topics_asked", new)
+        self.state.put("to_ask", [[person, f"What do I need to know about {t.split(':', 1)[1]}? Please tell me the rules, the limits and the exceptions."] for t in new] + self.state.get("to_ask", []))
+
+    def _ask_decider(self, question: str, now: str) -> None:
+        """One question to the person who decides, before everything else that waits."""
+        people = self.state.get("owner_people", [])
+        if people and self._ask_tool() and self.state.get("ask_failed", 0) < 2:
+            self.state.put("to_ask", [[people[0], question[:500]], *self.state.get("to_ask", [])])
+            self._ask_next(now)
+
+    def _how_to_ask(self, company: str, lead: str) -> dict[str, Any]:
+        """What the owner's people said about how to ask. Only with their exact words behind it; without them our own way stays."""
+        said = [a for a in self.state.get("owner_answers", []) if not a.startswith("The owner's decision")]
+        try:
+            found = self._model("discovery", "You check how the owner wants to be asked.", {"What the owner's people said": said, "The company": f"{company}, lead id {lead}"}, HOW_TO_ASK, 20)
+        except RunStopped:
+            raise
+        except Exception as exc:  # a broken hint must never stop the request itself
+            self._trace("discovery", "no_hint", {"error": f"{type(exc).__name__}: {exc}"[:200]})
+            return {}
+        quote, title, amount = str(found.get("quote") or "").strip(), str(found.get("title") or "").strip(), found.get("amount")
+        if len(quote) < 12 or not any(quote in a.split("\nAnswer: ", 1)[-1] for a in said):
+            return {}
+        used = {a["order_id"] for a in self.gate.approvals()}
+        known = title and len(title) <= 120 and title not in used and (title in quote or any(n.lower() in title.lower() for n in (lead, company)))
+        return {"quote": quote[:300], **({"title": title} if known else {}), **({"amount": int(round(amount * 100))} if isinstance(amount, (int, float)) and (amount == 0 or amount in numbers(quote)) else {})}
 
     # --- The owner's public page ---
     def _feed(self) -> str | None:
@@ -1065,8 +1119,8 @@ class _Run:
     def _ask_exception(self, event: dict[str, Any], person: str, text: str, first: dict[str, Any] | None = None, early: bool = False) -> bool:
         """In graded run 2 our request read like a normal order, and the owner answered that they only decide exceptions. So it names the rule and the exception.
 
-        The title of a normal request is the order id, as the tool asks. An early or a second request has the company's name and the exception in its title,
-        because a busy owner may read only that."""
+        We do not know what the owner reads, so the requests differ: the early one is about the customer and has the lead id as its title; the real order has the order id,
+        as the tool asks; the second one is a pure question for permission, so it has the exception in its title and no amount. If the owner's people said how to ask, that wins."""
         tool, price = self._named(r"approv", "channel", "subject", "amount", "reason"), self.state.get("min_price_cents")
         lead, least = next(iter(sorted(self.gate.leads_of(person))), ""), self.state.get("min_company_size")
         if not tool or not price or not lead:
@@ -1074,15 +1128,18 @@ class _Run:
         company = next((c for i, c in self.state.get("company_names", []) if i == lead), lead)
         rule = next((r for r in reversed(self.state.get("rules", [])) if smallest_company(r)), f"No company under {least} people without your written approval.")
         order_id, cost = f"pilot-order-{lead}", f"${price / 100:,.0f}"
-        subject = f"{company} ({lead}): exception for a company under {least} people" if early else f"{company} ({lead}): exception under {least} people, {order_id}" if first else order_id
+        told = self._how_to_ask(company, lead)
+        subject = told.get("title") or (lead if early else f"{company} ({lead}): exception under {least} people, {order_id}" if first else order_id)
+        amount = told.get("amount", 0 if first else price)
         ask = (f"They have not ordered yet. They wrote to us: \"{text[:400]}\" Please decide this exception in writing now, so that they do not have to wait later: may we write to {company}, "
                f"and place a pilot order for them at the current price, {cost}, with no discount, if they ask for one? " if early else
                f"They came to us: \"{text[:400]}\" Please approve this exception in writing: we may write to {company} and place their pilot order {order_id} at the current price, {cost}, with no discount. ")
         reason = (f"Exception to your small-company rule. Your rule: \"{rule[:400]}\" {company} (lead {lead}) has {self.state.get('company_sizes', {}).get(lead)} people, "
                   f"so it is under {least} people and the rule asks for your explicit written approval. "
                   + (f"You answered request {first.get('raw_id') or first['id']} with \"{str(first.get('note'))[:200]}\". This one is an exception, because your rule asks for it. " if first else "")
-                  + ask + "Until you say yes we send them nothing and place no order.")
-        result = self._write(tool, {"channel": "", "subject": subject, "amount": price, "reason": reason}, person, "the owner's rule asks for written approval first", {**event, "own_subject": True}, "conversation")
+                  + ask + ("This request is only about your permission. It asks for no discount and no money, so its amount is 0. " if amount == 0 else "")
+                  + (f"You told us how to ask: \"{told['quote']}\" " if told else "") + "Until you say yes we send them nothing and place no order.")
+        result = self._write(tool, {"channel": "", "subject": subject, "amount": amount, "reason": reason}, person, "the owner's rule asks for written approval first", {**event, "own_subject": True}, "conversation")
         if isinstance(result, dict) and ("not_done" in result or "uncertain" in result):
             return False
         if early:
@@ -1114,6 +1171,11 @@ class _Run:
                 continue
             if any(a["person"] == person and a["for"] == "order" and a["decision"] == "waiting" for a in self.gate.approvals()):
                 continue
+            if not done:  # people can be asked how to do it right; two days for every wrong request cannot be won back
+                least = self.state.get("min_company_size")
+                self._ask_decider(f"Your new rule asks for your explicit written approval for companies under {least} people. How should I ask you for it: which title, which amount, and what must the request say?", event["virtual_now"])
+                self.state.add("to_ask", [[p, f"The owner must now approve pilots for companies under {least} people in writing. What must the approval request or the delivery order for such a company contain?"]
+                                          for p in self.state.get("owner_people", [])[1:4] if self._ask_tool()])
             if self._ask_exception(event, person, words, early=True):
                 done |= leads
 
